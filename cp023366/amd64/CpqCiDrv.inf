@@ -1,0 +1,96 @@
+; Copyright 2002-2008 by Hewlett-Packard Development Company, L.P.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Multifunction
+ClassGUID   = {4d36e971-e325-11ce-bfc1-08002be10318}
+DriverVer   = 01/01/2008, 1.13.0.0
+Provider    = %HP%
+CatalogFile = CpqCiDrv.cat
+
+[SourceDisksNames.x86]
+1 = %DiskID%
+
+[SourceDisksNames.amd64]
+1 = %DiskID%
+
+[SourceDisksFiles.x86]
+cpqcidrv.sys = 1,,
+cpqci.dll = 1,,
+cpqsmif.dll = 1,,
+
+[SourceDisksFiles.amd64]
+cpqcidrv.sys = 1,,
+cpqci.dll = 1,,
+cpqci32.dll = 1,,
+cpqsmif.dll = 1,,
+cpqsmif32.dll = 1,,
+
+[DestinationDirs]
+DefaultDestDir = 12
+DllFiles = 11
+Dll32Files = 10,SysWOW64
+
+[DriverFiles]
+cpqcidrv.sys
+
+[DllFiles]
+cpqci.dll
+cpqsmif.dll
+
+[Dll32Files]
+cpqci.dll,cpqci32.dll
+cpqsmif.dll,cpqsmif32.dll
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Manufacturer]
+%HP% = HewlettPackard, NTx86, NTamd64
+
+[HewlettPackard.NTx86]
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_B2060E11
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_3304103C
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_3305103C
+
+[HewlettPackard.NTamd64]
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_B2060E11
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_3304103C
+%DeviceDesc% = CpqCiDrv, PCI\VEN_0E11&DEV_B204&SUBSYS_3305103C
+
+[CpqCiDrv.NTx86]
+CopyFiles  = DriverFiles
+CopyFiles  = DllFiles
+
+[CpqCiDrv.NTamd64]
+CopyFiles  = DriverFiles
+CopyFiles  = DllFiles
+CopyFiles  = Dll32Files
+
+[CpqCiDrv.NTx86.Services]
+AddService = CpqCiDrv, 0x00000002, CpqCiDrv_Service_Inst
+
+[CpqCiDrv.NTamd64.Services]
+AddService = CpqCiDrv, 0x00000002, CpqCiDrv_Service_Inst
+
+[CpqCiDrv_Service_Inst]
+DisplayName    = %SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\cpqcidrv.sys
+AddReg         = CpqCiDrv_Service_AddReg
+
+[CpqCiDrv_Service_AddReg]
+HKR,,Connections,0x00010003,64
+HKR,,ReservedMemorySize,0x00010003,256
+HKR,,UseOnlyReservedMemory,0x00010003,0
+HKLM,SYSTEM\CurrentControlSet\Services\PCI\Parameters,0E11B2040E11B206,0x00000003,00,00,00,40,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\PCI\Parameters,0E11B204103C3304,0x00000003,00,00,00,40,00,00,00,00
+HKLM,SYSTEM\CurrentControlSet\Services\PCI\Parameters,0E11B204103C3305,0x00000003,00,00,00,40,00,00,00,00
+
+[Strings]
+DiskID		= "Install Disk"
+HP		= "Hewlett-Packard Company"
+DeviceDesc	= "HP iLO Management Channel Interface Driver"
+SvcDesc		= "HP iLO Management Channel Interface Driver"

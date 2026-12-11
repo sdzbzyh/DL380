@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cpq_package version="2.0.1.0">
+  <filename>cp023366.exe</filename>
+  <divisions>
+    <division key="64">
+      <division_xlate lang="en">Lights Out</division_xlate>
+      <division_xlate lang="ja">Lights Out</division_xlate>
+    </division>
+    <division key="6">
+      <division_xlate lang="en">Server</division_xlate>
+      <division_xlate lang="ja">サーバ</division_xlate>
+    </division>
+  </divisions>
+  <operating_systems>
+    <operating_system key="69">
+      <operating_system_xlate>Microsoft Windows Server 2003</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1098">
+      <operating_system_xlate>Microsoft Windows Storage Server 2003</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1111">
+      <operating_system_xlate>Microsoft Windows Server 2003 x64 Edition</operating_system_xlate>
+    </operating_system>
+    <operating_system key="20">
+      <operating_system_xlate>Microsoft Windows 2000</operating_system_xlate>
+    </operating_system>
+    <operating_system key="89">
+      <operating_system_xlate>Novell NetWare 6.5</operating_system_xlate>
+    </operating_system>
+    <operating_system key="32">
+      <operating_system_xlate>Novell NetWare 5.1</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1136">
+      <operating_system_xlate>Microsoft Windows Server 2008 x64</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1134">
+      <operating_system_xlate>Microsoft Windows Server 2008 W32</operating_system_xlate>
+    </operating_system>
+  </operating_systems>
+  <products>
+    <product rom="I10"/>
+    <product rom="I04"/>
+    <product rom="I01"/>
+    <product rom="P47"/>
+    <product rom="A01"/>
+    <product rom="P38"/>
+    <product rom="P27"/>
+    <product rom="P20"/>
+    <product rom="P30"/>
+    <product rom="P51"/>
+    <product rom="P29"/>
+    <product rom="P50"/>
+    <product rom="P31"/>
+    <product rom="P26"/>
+    <product rom="P37"/>
+    <product rom="P28"/>
+    <product rom="D17"/>
+    <product rom="D18"/>
+    <product rom="A05"/>
+    <product rom="A02"/>
+    <product rom="A03"/>
+    <product rom="I02"/>
+    <product rom="P52"/>
+    <product rom="A02"/>
+    <product rom="P51"/>
+    <product rom="P50"/>
+    <product rom="I08"/>
+    <product rom="D19"/>
+    <product rom="P54"/>
+    <product rom="D19"/>
+    <product rom="P51"/>
+  </products>
+  <category key="2900213">
+    <category_xlate lang="en">Firmware - Lights-Out Management</category_xlate>
+    <category_xlate lang="ja">ファームウェア - Lights-Outマネジメント</category_xlate>
+  </category>
+  <id product="6214" version="67000c253fa74bf59f21f08af0a35e37"/>
+  <name>
+    <name_xlate lang="en">Online ROM Flash Component for Windows - HP Integrated Lights-Out</name_xlate>
+    <name_xlate lang="ja">オンラインROMフラッシュ コンポーネント for Windows - HP内蔵Lights-Out</name_xlate>
+  </name>
+  <alt_name>
+    <alt_name_xlate lang="en">Online ROM Flash Component for Windows - HP Integrated Lights-Out</alt_name_xlate>
+    <alt_name_xlate lang="ja">Online ROM Flash Component for Windows - HP Integrated Lights-Out</alt_name_xlate>
+  </alt_name>
+  <version value="1.96" revision="" type_of_change="1"/>
+  <manufacturer_name>
+    <manufacturer_name_xlate lang="en">Hewlett-Packard Development Company, L.P.</manufacturer_name_xlate>
+    <manufacturer_name_xlate lang="ja">Hewlett-Packard Development Company, L.P.</manufacturer_name_xlate>
+  </manufacturer_name>
+  <languages langlist="en">
+    <languages_xlate lang="en">English (US)</languages_xlate>
+    <languages_xlate lang="ja">英語（US）</languages_xlate>
+  </languages>
+  <release_date year="2014" month="5" day="24" hour="14" minute="56" second="45"/>
+  <description>
+    <description_xlate lang="en">
+<![CDATA[The Online ROM Flash Component for Windows - HP Integrated Lights-Out provides an updated version of firmware for the iLO Management Processor that allows for continued management support of your Server.]]>
+</description_xlate>
+    <description_xlate lang="ja">
+<![CDATA[オンラインROMフラッシュ コンポーネント for Windows - HP内蔵Lights-Outは、iLOマネジメント プロセッサがお使いのサーバを継続してサポートできるようにファームウェアのアップデート バージョンを提供します。]]>
+</description_xlate>
+  </description>
+  <prerequisite_notes/>
+  <installation_notes>
+    <installation_notes_xlate lang="en">
+      <installation_notes_xlate_part>
+<![CDATA[Place the Smart Component in a temporary directory, then double-click it to run.<p>Select "Install" to start the component installer. The component files will then be extracted to a temporary location on the hard drive.   <p>Click on the "Install" button to Flash updated firmware to iLO.]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+    <installation_notes_xlate lang="ja">
+      <installation_notes_xlate_part>
+<![CDATA[スマート コンポーネントをテンポラリ ディレクトリにコピーし、ダブルクリックして実行します。<p>[インストール]を選択して、コンポーネント インストーラを開始します。 コンポーネント ファイルは、ハード ドライブの一時位置に解凍されます。   <p>[インストール]ボタンをクリックしてiLOのアップデート ファームウェアを書き換えます。]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+  </installation_notes>
+  <availability_notes/>
+  <documentation_notes>
+    <documentation_notes_xlate lang="en">
+      <documentation_notes_xlate_part>
+<![CDATA[<P><STRONG>Documentation</STRONG><BR>HP Integrated Lights-Out 1.92 Addendum available can be found by following the <BR>link at: <BR><A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A><BR>HP Integrated Lights-Out User Guide and HP Integrated Lights-Out Scripting and Command Line Resource Guide can also<BR>be found by following the link at:<STRONG> <BR></STRONG><A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A> <BR>New XML and CLP commands are detailed in the HP Integrated Lights-Out Scripting &amp; Command Line Resource Guide Addendum available at: <BR><A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A>.<BR></P>
+<P></P>]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+    <documentation_notes_xlate lang="ja">
+      <documentation_notes_xlate_part>
+<![CDATA[<P><STRONG>ドキュメント</STRONG><BR>HP Integrated Lights-Out 1.92 Addendumは、以下のリンクから入手可能です。 <BR><A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A><BR>『HP Integrated Lights-Outユーザ ガイド』および『HP Integrated Lights-Outスクリプティングおよびコマンドライン リソース ガイド』は、以下のリンク先にあります。<STRONG> <BR></STRONG><A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A> <BR>新しいXMLおよびCLPコマンドについて詳しくは、<A href="http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html">http://h18013.www1.hp.com/products/servers/management/ilo/documentation.html</A>に掲載されている、『HP Integrated Lights-Out Scripting &amp; Command Line Resource Guide Addendum』を参照してください。<BR></P>
+<P></P>]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+  </documentation_notes>
+  <revision_history>
+    <revision>
+      <version value="1.96" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[iLO&nbsp;might stop responding after security scanners run the Heartbleed OpenSSL bug detection scan.
+<ul>
+ <li>
+  <strong>Note: </strong>iLO&nbsp;is not vulnerable to the HeartBleed OpenSSL bug because the iLO&nbsp;RSA SSLC library does not support the TLS Heartbeat extension.</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[iLO&nbsp;might stop responding after security scanners run the Heartbleed OpenSSL bug detection scan.
+<ul>
+ <li>
+  <strong>Note: </strong>iLO&nbsp;is not vulnerable to the HeartBleed OpenSSL bug because the iLO&nbsp;RSA SSLC library does not support the TLS Heartbeat extension.</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.95" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>Fixed an issue where iLO was not returning proper value when ICMB address had leading 0 (Zero)</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>ICMBアドレスが0（ゼロ）から始まっているとiLOが正しい値を返さない問題を修正しました。</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.94" revision="" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>&nbsp;&nbsp; Fixed an issue where iLO used to stop servicing a port when specially formatted network packet was sent.</LI>
+<LI>&nbsp;&nbsp;&nbsp;Fixed an issue with where nested group user failed to login to iLO.</LI>
+<LI>&nbsp;&nbsp; Fixed an issue where iLO was crashing when firmware upgrade was initiated simultaneously by multiple SSH/Telnet clients&nbsp;</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>&nbsp;&nbsp; 特別なフォーマットのネットワーク パケットが送信されると、iLOがポートのサービスを停止していた問題を修正しました。</LI>
+<LI>&nbsp;&nbsp;&nbsp;階層化されたグループ ユーザがiLOへのログインに失敗する問題を修正しました。</LI>
+<LI>&nbsp;&nbsp; ファームウェア アップグレードが複数のSSH/Telnetクライアントより同時に起動されると、iLOがクラッシュする問題を修正しました。&nbsp;</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.93" revision="" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>&nbsp;&nbsp; Added a force power off feature to SM-CLP (Server Management-CommandLineProtocol) server&nbsp;&nbsp; <BR>&nbsp;&nbsp; power-off command.</LI>
+<LI>&nbsp;&nbsp;&nbsp;Updated guidelines in iLO directory Test settings help page.</LI>
+<LI>&nbsp;&nbsp; Fixed an issue wherein running HPONCFG using Import_2Factor_Certs.xml crashes iLO.&nbsp;</LI>
+<LI>&nbsp;&nbsp; Fixed an issue wherein the iLO virtual media crashes randomly.</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<UL>
+<LI>&nbsp;&nbsp; SM-CLP（Server Management-CommandLineProtocol）サーバのpower-offコマンドに強制電源オフの機能を追加しました。</LI>
+<LI>&nbsp;&nbsp;&nbsp;iLOディレクトリ テスト設定ヘルプ ページのガイドラインをアップデートしました。</LI>
+<LI>&nbsp;&nbsp; Import_2Factor_Certs.xmlを使用してHPONCFGを実行するとiLOがクラッシュする問題を修正しました。&nbsp;</LI>
+<LI>&nbsp;&nbsp; iLO仮想メディアが不規則にクラッシュする問題を修正しました。</LI></UL>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.92" revision="" type_of_change="2"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[iLO now supports&nbsp;USB keys of size greater than 2 GB.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[iLOは、2GBを超えるサイズのUSBキーをサポートしました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Fixed an issue wherein the VSP would hang when the command "ls / -lR" is executed.<BR>Fixed an issue wherein the user is not able to logon to iLO with openssh 4.2p1.<BR>Fixed an issue wherein the user is not able to configure VSP raw port.<BR>Fixed an issue wherein the tab key does not work in Remote Console with JRE 1.50 or greater and when the client browser is Internet Explorer.<BR>Fixed an issue wherein VSP applet displays corrupted output while displaying specific characters.<BR>Fixed an issue wherein an HP ProLiant BL25p displays Red Health LED when power is applied to Enclosure.</P>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>command &quot;ls / -lR&quot;コマンドを実行したときに、VSPがハングアップする問題を修正しました。<BR>openssh 4.2p1でiLOにログインできない問題を修正しました。<BR>VSP rawポートを設定できない問題を修正しました。<BR>JRE 1.50以降がインストールされていて、クライアント ブラウザがInternet Explorerの場合に、リモート コンソールでタブ キーが動作しない問題を修正しました。<BR>特殊文字を表示しているとVSPアプレットの表示が崩れる問題を修正しました。<BR>電力をエンクロージャに供給していると、HP ProLiant BL25pのヘルスLEDが赤く点灯する問題を修正しました。 </P>
+<P>&nbsp;</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.91" revision="B" type_of_change="2"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P style="MARGIN: 0in 0in 0pt">Added DVD-ROM support for Virtual Media<?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" /><o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">Added support for Nested Groups&nbsp;in Schema-free directory environments <o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">Added support for Select License<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">Added support for Remote Console Computer Lock<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">Added support for remote Windows kernel debugger<BR>&nbsp;<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt"><BR>&nbsp;<o:p></o:p></P>
+<P align=left>&nbsp;</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P style="MARGIN: 0in 0in 0pt">仮想メディアでDVD-ROMのサポートを追加しました<?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" /><o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">スキーマ フリー ディレクトリ環境のネストされたグループのサポートを追加しました <o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">Selectライセンスのサポートを追加しました<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">リモート コンソール コンピュータ ロックのサポートを追加しました<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt">リモートWindowsカーネル デバッガのサポートを追加しました<BR>&nbsp;<o:p></o:p></P>
+<P style="MARGIN: 0in 0in 0pt"><BR>&nbsp;<o:p></o:p></P>
+<P align=left>&nbsp;</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>&nbsp;Fixed an issue wherein the Directory authentication fails with&nbsp; 2-factor authentication SAN <BR>&nbsp;setting due to incorrect parsing of UPN.<BR>&nbsp;Fixed an issue wherein the iLO does not issue a trap alert when the server soft reboots.<BR>&nbsp;Fixed an issue wherein the iLO displays "Invalid Rack Topology" when ICMB address of Blade <BR>&nbsp;P-class enclosure/management module has a leading zero.<BR>&nbsp;Fixed an issue wherein &lt;COLD_BOOT_SERVER/&gt; command results in two boots to virtual floppy <BR>&nbsp;instead of one.<BR>&nbsp;Fixed an issue wherein POST Diagnostic results on iLO are not updated after the third reboot.<BR>&nbsp;Fixed an issue wherein the telnet sequence numbers were predictable while&nbsp; using a Remote Console<BR>&nbsp;java applet.<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>&nbsp;UPNの構文解析が間違っているためSAN設定のTwo-Factor認証でディレクトリ認証に失敗する問題を修正しました。 <BR>&nbsp;サーバをソフト リブートしたときにiLOがトラップ アラートを発行しない問題を修正しました。<BR>&nbsp;Blade P-classエンクロージャ/マネジメント モジュールのICMBアドレスが0で始まる場合、iLOが「Invalid Rack Topology」と表示する問題を修正しました。<BR>&nbsp;&lt;COLD_BOOT_SERVER/&gt;コマンドが1度ではなく2度仮想ディスケットで起動する問題を修正しました。<BR>&nbsp;iLO上でのPOST Diagnosticの結果が3回の再起動後アップデートされない問題を修正しました。<BR>&nbsp;リモート コンソールjavaアプレットを使用するとtelnetシーケンス番号が予測可能な問題を修正しました。<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.89" revision="" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>The video acquisition thread has been modified to run only during a Remote Console session.<BR>Earlier versions of iLO firmware initiated the video acquisition thread during the boot <BR>process, and allowed the thread to run continuously during server operation, even though <BR>the thread was only needed during Remote Console sessions. <BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>ビデオ取得スレッドは、リモート コンソール セッション中のみ実行されるように変更されました。<BR>以前のバージョンのiLOファームウェアは、リモート コンソール セッション中でのみ必要な場合でも、起動プロセス中にビデオ取得スレッドを起動し、サーバ動作中も継続的にスレッドを実行していました。 <BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.88" revision="A" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>iLO v1.88A</P>
+<UL>
+<LI>Corrected a rare condition that caused the flash operation to fail.</LI></UL>
+<P>iLO v1.88</P>
+<UL>
+<LI>Corrected a problem with the SSH key comparison. 
+<LI>Corrected virtual media handling of USB keys larger than 2GB.&nbsp; Note: Only USB keys 2GB and smaller are supported. 
+<LI>Increased supported size of the DHCP offer packet.</LI></UL>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>iLO v1.88A</P>
+<UL>
+<LI>ごくまれにフラッシュ処理に失敗する問題を修正しました。</LI></UL>
+<P>iLO v1.88</P>
+<UL>
+<LI>SSHキー比較の問題を修正しました。 
+<LI>仮想メディアで2GB以上のUSBキーのハンドリングを修正しました。&nbsp; 注： 2GB以下のUSBキーのみサポートします。 
+<LI>サポートされるDHCP offerパケットのサイズを増やしました。</LI></UL>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.88" revision="" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<LI>Corrected a problem with the SSH key comparison. 
+<LI>Corrected virtual media handling of USB keys larger than 2GB.&nbsp; Note: Only USB keys 2GB and smaller are supported. 
+<LI>Increased supported size of the DHCP offer packet.</LI>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<LI>SSHキー比較の問題を修正しました。 
+<LI>仮想メディアで2GB以上のUSBキーのハンドリングを修正しました。&nbsp;注意: 2GB以下のUSBキーのみサポートします。 
+<LI>サポートされるDHCP offerパケットのサイズを増やしました。</LI>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.87" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Improve performance of virtual serial port when accessed via SSH<BR>allow characters "&lt;" and "&gt;" to be used via the RIBCL/XML scripting interface<BR>prevent iLO lockups when the host is powered-off and iLO is using high-performance mouse and the remote console is manipulated.<BR><BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>SSHを経由したときの仮想シリアル ポートのパフォーマンスが改善されました。<BR>RIBCL/XMLスクリプティング インタフェースを経由して"&lt;"および"&gt;"の文字を使用可能にしました。<BR>ホストの電源がオフで、iLOをハイパフォーマンス マウスを用いて、リモート コンソール操作しているときに、iLOがロックアップすることを防ぎます。<BR><BR></P>
+    ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.84" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Corrected several problems that occur when running some 3rd party vulnerability scanners.<br><p>Modified to prevent iLO 2 firmware from being flashed into an iLO 1 via XML.<br><p>Modified to prevent an iLO 2 image from being flashed into an iLO 1 server.<br><p>Corrected a problem that prevented iLO from correctly registering when configured to use a non-authoritative DDNS server.<br><p>Corrected a problem that caused the user to be unable to mount a virtual floppy on a VMware ESX Server.<br><p>Corrected a problem that prevented a write to a Virtual Floppy that was controlled by an XML script.<br><p>Corrected a problem that caused an incorrect login attempt via an SSL Perl script to cause a subsequent legal login attempt to fail.<br><p>Corrected a problem that caused ESC processing via CLI and VSP to not work correctly sometimes.<br><p>Updated the URL in the VSP help page.<br><p>Corrected a problem where keys typed after typing ESC in a Linux VSP session were not being sent correctly.<br><p>Corrected a problem where the VSP would timeout in a CLP session.<br><p>Corrected a problem that cause SHIFTed characters to be processed incorrectly on BL20P<br>servers when running MS RIS Server for Windows 2003.<br><p>Corrected several problem sthat caused iLO to be unable to obtain an IP address from some DHCP servers.<br><p>Corrected a problem that prevented iLO from working properly when the DHCP server granted iLO an infinite lease.<br><p>Corrected a problem that caused iLO to sometimes be unable to renew its DHCP lease<br>after a SSH session.<br><p>Corrected a problem that caused iLO's Smart Component to report an error under some<br>environments.<br><p>Corrected a problem that caused the user's telnet client session to hang when logging<br>out from iLO.<br><p>Corrected a problem that caused iLO's Web and SSH server to become unresponsive.<br><p>Corrected a problem that prevented the user from setting the DHCP commands to yes via an XML script.<br><p>Corrected a problem that prevented iLO from trying two or more Directory Servers by name when attempting to login a user.<br><p>Corrected a problem that prevented a user from logging in to iLO using a local account<br>when iLO was configured for schemaless directory login.<br><p>Corrected tool tip on power regulator bar graph.<br><p>Corrected a problem that prevented a user from browsing into iLO when iLO was configured for 2 factor authentication and the server was powered off.<br><p>Modified to delete the root certificate for 2 factor authentication when iLO is reset to factory defaults.<br><p>Corrected a problem that caused the percentage to display incorrectly on the Power Regulator Graph.<br><p>Corrected a problem that caused some servers to be displayed incorrectly in the rack view on the BL P Class tab.<br><p>Corrected a problem that prevented the user from renaming a blade enclosure whose number was greater than 9.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[いくつかの他社製の脆弱性スキャンを実行しているときに発生する問題を修正しました。<br><p>XML経由でiLO 1にiLO 2ファームウェアをフラッシュできないように修正しました。<br><p>iLO 1サーバにiLO 2イメージをフラッシュできないように修正しました。<br><p>信頼されていないDDNSサーバを使用するように設定した場合に、iLOに正常に登録されてしまう問題を修正しました。<br><p>VMware ESXサーバに仮想ディスケットをマウントできない問題を修正しました。<br><p>XMLスクリプトによる制御での仮想ディスケットへの書き込みが拒否される問題を修正しました。<br><p>SSL Perlスクリプト経由でログインすると失敗して、その後正常なログインも失敗する問題を修正しました。<br><p>CLIおよびVSP経由でESC処理がときどき正しく動作しない問題を修正しました。<br><p>VSPヘルプ ページのURLをアップデートしました。<br><p>Linux VSPセッションでESCをタイプした後のキー タイプが正しく送信されない問題を修正しました。<br><p>CLPセッションでVSPがタイムアウトになる問題を修正しました。<br><p>MS RISサーバ for Windows 2003を実行していると、BL20Pサーバ上で正しくSHIFT文字が処理されない問題を修正しました。<p><p>iLOが特定のDHCPサーバからIPを取得できない問題を修正しました。<br><p>DHCPサーバがiLOに無限のリースを許可するとiLOが正しく動作しなくなる問題を修正しました。<br><p>iLOがときどきSSHセッション後にDHCPリースの更新ができなくなる問題を修正しました。<p><p>iLOのSmart Componentが特定の環境でエラーを報告する問題を修正しました。<p><p>iLOからログアウトするときにユーザのtelnetクライアント セッションがハングアップする問題を修正しました。<p><p>iLO　WebおよびSSHサーバが応答しなくなる問題を修正しました。<br><p>XMLスクリプト経由でDHCPコマンドを許可に設定できない問題を修正しました。<br><p>ユーザがログインするときに、iLOが名前で2つ以上のディレクトリ サーバから拒否する問題を修正しました。<br><p>iLOがスキーマレス ディレクトリ ログインを設定していると、ローカル アカウントを使用してiLOにログインできない問題を修正しました。<p><p>パワー レギュレータ棒グラフ上のツール チップを修正しました。<br><p>iLOがTwo-Factor認証に設定されていて、サーバの電源がオフの場合、iLOを表示できない問題を修正しました。<br><p>iLOが工場出荷時にリセットされるとTwo-Factor認証のルート証明書が削除されるように修正しました。<br><p>パワー レギュレータ グラフ上のパーセントが間違って表示される問題を修正しました。<br><p>BL P Classタブのラック ビューに特定のサーバが間違って表示される問題を修正しました。<br><p>ブレード エンクロージャの番号が9以上のものの名前をユーザが変更できなかった問題が修正されました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.82" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Power Regulator for ProLiant Power State reporting -  Added a new Command Line Protocol command to return p-state information. P-State reporting was added to the web and scripting interface in the iLO 1.80 release. This feature is available with an iLO Advanced license and is supported on Power Regulator enabled servers running a System ROM dated 6/1/2005 or later. <br><p>Command Syntax:<br>CLP power regulator data module is located under /system1/powerreg_data. The following example displays the property and target information of power regulator module by using "show –a" command. <br><ul>< /system1/powerreg_data>hpiLO- > show -a<br>status=0<br>status_tag=COMMAND COMPLETED<br><p>/system1/powerreg_data<br>&nbsp;Targets<br>&nbsp;&nbsp;pstate_data<br>&nbsp;&nbsp;&nbsp;Targets<br>&nbsp;&nbsp;&nbsp;&nbsp;processor1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_pstate=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate0_avg=100.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate1_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate2_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate3_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate4_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate5_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate6_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate7_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;processor2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_pstate=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate0_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate1_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate2_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate3_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate4_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate5_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate6_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate7_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd version exit show<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;processor_number=2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate_number=1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd version exit show</ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[ProLiantパワー レギュレータ パワー ステート レポート機能 -  p-state情報を返すために新しいコマンド ライン プロトコル コマンドを追加しました。 P-Stateレポート機能は、iLO 1.80リリースでWebおよびスクリプティング インタフェースを追加しました。 この機能は、iLO Advancedライセンスで利用でき、6/1/2005以降のシステムROMを搭載しパワー レギュレータを有効にしているサーバでサポートされます。 <br><p>コマンドライン構文：CLPパワー レギュレータ データ モジュールは、/system1/powerreg_dataにあります。<br> 以下の例は、"show -a"コマンドを使用してパワー レギュレータ モジュールのプロパティとターゲット情報を表示します。 <br><ul>< /system1/powerreg_data>hpiLO- > show -a<br>status=0<br>status_tag=COMMAND COMPLETED<br><p>/system1/powerreg_data<br>&nbsp;Targets<br>&nbsp;&nbsp;pstate_data<br>&nbsp;&nbsp;&nbsp;Targets<br>&nbsp;&nbsp;&nbsp;&nbsp;processor1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_pstate=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate0_avg=100.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate1_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate2_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate3_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate4_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate5_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate6_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate7_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;processor2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_pstate=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate0_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate1_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate2_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate3_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate4_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate5_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate6_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate7_avg=0.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd version exit show<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Properties<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;processor_number=2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstate_number=1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd version exit show</ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[iLO no longer sends Option 54 in our DHCPREQUEST packet during the renewal phase. This problem was causing some DHCP servers not to honor lease renewal request.<br><p>iLO DHCP client now recognizes when its network cable is unplugged for more than 5 seconds. If this occurs, iLO will attempt to contact the DHCP Server that issued the current DHCP lease and renew that lease. If iLO is unsuccessful it will then attempt to contact any DHCP server and attempt to obtain a new lease. If that attempt is unsuccessful, iLO will bring its network stack down and attempt to obtain a new lease at 60 second intervals. Versions 1.80 and earlier had to be rebooted in order to force iLO to obtain a new DHCP lease.<br><p>iLO will no longer respond to ICMP requests when it is in the process of obtaining a new lease from a DHCP server. Some DHCP servers can be configured to check for IP address conflicts by sending out ICMP echo requests to the IP address it is about to allocate to a new device. For this problem to occur, the DHCP server's ARP table had to have an entry for iLO, so the DHCP server did not need to ARP for iLO before sending out an ICMP echo request. iLO would then respond to these ICMP echo requests by sending an ICMP echo reply. This caused some DHCP servers to erroneously conclude the address it was about to allocate was in use and forcing it to issue a new IP address to iLO.<br><p>iLO will now properly use DNS servers it has been configured with to perform name resolution, even when not configured to register with a Dynamic DNS server.<br><p>When accessing text-only remote console through a telnet connection, the command sequence ESC ( now  functions properly to return the user to the hpiLO-> prompt.<br><p>Corrected a potential vulnerability that could result in unauthorized access to the HP ProLiant DL585 server, but ONLY during the time when the server is powered down.  HP is recommending that all ProLiant DL585 servers should be upgraded to the iLO 1.81 firmware release. As a result of this change, any work requiring the removal of the iLO security jumper must be performed with the server powered-on, as iLO will ignore the state of the security jumper while the server is powered-off. This change in behavior applies only to the ProLiant DL585 server.<br><p>Changed to properly detect the current web browser in use when browsing into iLO. iLO will now correctly identify the current web browser and inform the user what the supported version of their current browser is, if that browser is not a recommended version.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[iLOは、更新時にDHCPREQUESTパケットでOption 54を送信しなくなりました。 この問題は、いくつかのDHCPサーバは、リース更新要求を出さないことが原因です。<br><p>iLO DHCPクライアントは、 ネットワーク ケーブルが5秒以上切断された場合に認識できるようになりました。 この状態になると、iLOは現在のDHCPリースとそのリースの更新で問題のあるDHCPサーバにコンタクトを試みます。 iLOがコンタクトに失敗すると、どのDHCPサーバにもコンタクトが取れず、新しいリースの取得に失敗します。 その試みが失敗すると、iLOはネットワーク スタック ダウンとなり、60秒後に新しいリースを取得しようとします。 バージョン1.80以前は、iLOが新しいDHCPリースを入手するために強制的に再起動する必要がありました。<br><p>iLOは、DHCPサーバから新しいリースを入手するプロセス中に、ICMP要求に応答しなくなりました。 IPアドレスへのICMPエコー要求を出すことで、新しいデバイスに割り当てようとしているIPアドレスの競合をいくつかのDHCPサーバで確認するように設定することができます。 この問題が発生するとDHCPサーバのARPテーブルは、iLOのエントリを持つ必要があるため、DHCPサーバはICMPエコー要求を送信する前にiLOのARPを必要としなくなりました。 そのためiLOは、ICMPエコー リプライを送信することでこれらのICMPエコー要求に応答します。 これは、いくつかのDHCPサーバが割り当てようとしていたアドレスが使用中であると誤って結論付け、iLOに新しいIPアドレスを発行する問題の原因となります。<br><p>ダイナミックDNSサーバで登録するために設定されない場合でも、iLOは名前の解決を行うために構成されたDNSサーバを適切に使用するようになりました。<br><p>telnet接続テキストのみのリモート コンソールでアクセスする場合、コマンド シーケンスESC( は、hpiLO->プロンプトにユーザを正しく返すように機能します。<br><p>サーバの電源を落としている間だけHP ProLiant DL585サーバに不正にアクセスする潜在的な脆弱性を修正しました。  すべてのProLiant DL585サーバをiLO 1.81ファームウェア リリースにアップグレードすることをおすすめします。 この変更の結果、サーバの電源がオフのときはiLOがセキュリティ ジャンパの状態を無視するので、サーバの電源を入れている状態で、iLOセキュリティ ジャンパを取り外す必要があります。 この変更は、ProLiant DL585サーバのみに適用されます。<br><p>iLOを表示しているときに、現在のWebブラウザを正しく検出するように変更しました。<br> iLOは、現在のWebブラウザを正しく識別して、ブラウザが推奨されないバージョンの場合、ユーザに現在のブラウザのサポートされるバージョンを通知するようになります。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.80" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added the following:<br><ul><li>Schema-free directory integration for Microsoft Active Directory - iLO can be configured for directory authentication using the standard Active Directory schema. Authorization based on groups and privileges stored in the iLO user database. Configuration available in the Lights-Out Directory Migration utility, web interface, scripting interface, and command line protocol (CLP). This feature is available with an iLO Advanced license.<br><li>Two-factor authentication using a Smart Card or USB Security Key - iLO can be configured for user authentication & authorization using a digital certificate stored on a Smart Card or USB Security Key. This feature is available with an iLO Advanced license and is supported only with Microsoft Internet Explorer.<br><li>Support for USB key drives as a virtual media devices. This feature is available with an iLO Advanced license. Also, the virtual media web interface was updated to more easily enable multi-device connection. <br><li>Power Regulator for ProLiant P-state reporting - iLO will track Power state information on each processor for the last 12 hours. The data is available graphically on the web interface, and available numerically via the scripting interface. This feature is available with an iLO Advanced license and is supported on Power Regulator enabled servers running a System ROM dated 6/1/2005 or later. <br><li>New option to enable acquiring the remote console when it is in use by another user.<br><li>VLAN support for the Shared Network Port - Allow iLO traffic to be isolated from other network traffic.<br><li>iLO Virtual Serial Port (VSP) support for serial BREAK - The serial BREAK event can be transmitted to the host system via VSP by pressing the ESC CTRL-B key sequence. This capability has been added to support the Linux OS feature of Magic SysRq. <br><li>Reduced the delay before redirecting to login screen.<br><li>Simplified web interface for configuring the data transfer between HP SIM and iLO. The Data Return option can now be enabled or disabled. <br><li>Display an error message on the web interface when in flash recovery mode.</ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下が追加されました。<br><ul><li>Microsoftアクティブ ディレクトリのスキーマ フリー ディレクトリ インテグレーション - iLOは標準のアクティブ ディレクトリ スキーマを使用してディレクトリ認証を設定できます。  グループ ベースの認証およびiLOユーザ データベースへの権限の保存。 設定には、Lights-Out Directory Migrationユーティリティ、Webインタフェース、スクリプティング インタフェース、およびコマンド ライン プロトコル（CLP）が利用できます。 この機能は、iLO Advancedライセンスで利用できます。<br><li>Smart CardまたはUSBセキュリティ キーを使用した2通りの認証 - iLOは、ユーザ認証およびSmart CardまたはUSBセキュリティ キーに保存されたデジタル証明を使用した認証の設定ができます。 この機能は、iLO Advancedライセンスで利用でき、Microsoft Internet Explorerのみサポートされます。<br><li>USBキー ドライブを仮想メディア デバイスとしてサポート。 この機能は、iLO Advancedライセンスで利用できます。 仮想メディアWebインタフェースは、複数のデバイス接続がさらに容易になりました。 <br><li>ProLiantパワー レギュレータP-stateレポート機能 - iLOは、12時間分の各プロセッサの電源状態の情報を追跡します。 データは、グラフィカルなWebインタフェースが利用でき、スクリプティング インタフェースから数値で利用できます。 この機能は、iLO Advancedライセンスで利用でき、6/1/2005以降のシステムROMを搭載しパワー レギュレータを有効にしているサーバでサポートされます。 <br><li>他のユーザが使用しているときにリモート コンソールを可能にする新しいオプション。<br><li>VLANは、共有ネットワーク ポートをサポートします - iLOトラフィックは、他のネットワーク トラフィックから分離することができます。<br><li>iLO仮想シリアル ポート（VSP）はシリアルBREAKをサポートします。 - シリアルBREAKイベントは、[ESC] [CTRL+B]キー シーケンスを押すことでVSPからホスト システムに転送することができます。 この機能は、Magic SysRqのLinux OS機能をサポートするために追加されました。 <br><li>ログイン画面のリダイレクトの前の遅延を少なくしました。<br><li>HP SIMとiLO間のデータ転送の設定のWebインタフェースを簡素化しました。 Data Returnオプションは、有効または無効に設定できるようになりました。 <br><li>フラッシュ リカバリ モードのときにWebインタフェースにエラー メッセージが表示されます。</ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Corrected the following:<br><ul><li>Error handling and user authentication in XML sessions.<br><li>Issue that prevented the iLO firmware from maintaining a user defined static IP address for blade servers. This occurs with iLO firmware version 1.55 and greater due to the support of Static Bay IP Configuration.</ul>Updated Power Regulator for ProLiant detection code to work with system ROMs dated 6/1/2005 or later. iLO will now report and allow selection of Power Regulator modes on servers that support Static Low Power Mode only, in addition to the current support for other Power Regulator modes.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[以下が修正されました。<br><ul><li>XMLセッションのエラー ハンドリングおよびユーザ認証。<br><li>3）iLOファームウェアがブレード サーバのユーザ定義静的IPアドレスを保持するのを妨げる問題。  これは、静的ベイIP設定をサポートするためiLOファームウェア バージョン1.55以降で発生します。</ul>ProLiant用のパワー レギュレータ検出コードが6/1/2005以降のシステムROMで動作するようにアップデートしました。<br> iLOは、他のパワー レギュレータ モードの現在のサポートに加えて、スタティック ロー パワー モードのみをサポートしているサーバでパワー レギュレータ モードの報告および選択ができるようになりました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.75" revision="B" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[The installation utility has been updated to support Window Server 2003 SP1 and Windows x64 Edition.<br><p>Added option to enable High Performance Mouse within the remote console. The High Performance Mouse improves mouse response and synchronization and is supported on ProLiant servers running Microsoft Windows 2003 or Windows 2000 Service Pack 3 or later.<br><p>For the best performance, run the HP Online Configuration Utility for Windows 2003/2000 with the /mouse option to optimize the server mouse settings and use the remote console (not dual cursor).<br><p><b>Note</b>: Disable High Performance Mouse support to use remote console during a SmartStart assisted operating system installation.<br><p>The High Performance Mouse option can be enabled or disabled via XML scripting using the following command.<br><p>< RIBCL VERSION="2.0" > <br>< LOGIN USER_LOGIN="adminname" PASSWORD="password" ><br>  < RIB_INFO MODE="write" > <br>    < MOD_GLOBAL_SETTINGS > <br>      < HIGH_PERFORMANCE_MOUSE VALUE="Yes" / ><br>    < /MOD_GLOBAL_SETTINGS ><br>  < /RIB_INFO ><br>< /LOGIN > <br>< /RIBCL ><br><p>Added support for Firefox 1.0 browser running from Red Hat Enterprise Linux Workstation 3.0 or Novell Linux Desktop.<br><p><b>Note</b>: Firefox is very strict when handling website certificates. When using iLO's default self-signed certificate, do not choose "Accept this certificate permanently" on the certificate dialog box.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[インストール ユーティリティは、Window Server 2003 SP1およびWindows x64 Editionをサポートするように修正されました。<br><p>リモート コンソールで高性能マウスを有効にするためのオプションを追加しました。 高性能マウスは、マウスの反応と同期が向上し、Microsoft Windows 2003またはWindows 2000 Service Pack 3以降を実行しているProLiantサーバでサポートされます。<br><p>最高のパフォーマンスを発揮させるには、リモート コンソール（デュアル カーソルではない）を利用したサーバ マウス設定を最適化するために、HPオンライン コンフィギュレーション ユーティリティ for Windows 2003/2000を/mouseオプションで起動します。<br><p><b>注</b>: 高性能マウスを無効にするには、SmartStartの自動オペレーティング システム インストール中にリモート コンソールを使用します。<br><p>高性能マウス オプションは、以下のコマンドを使用してXMLスクリプトで有効/無効に設定できます。<br><p>< RIBCL VERSION="2.0" > <br>< LOGIN USER_LOGIN="adminname" PASSWORD="password" ><br>  &#xA0;&#xA0;< RIB_INFO MODE="write" > <br>    &#xA0;&#xA0;&#xA0;&#xA0;< MOD_GLOBAL_SETTINGS > <br>      &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;< HIGH_PERFORMANCE_MOUSE VALUE="Yes" / ><br>    &#xA0;&#xA0;&#xA0;&#xA0;< /MOD_GLOBAL_SETTINGS ><br>  &#xA0;&#xA0;< /RIB_INFO ><br>< /LOGIN > <br>< /RIBCL ><br><p>Red Hat Enterprise Linux Workstation 3.0またはNovell Linux Desktop上でのFirefox 1.0ブラウザのサポートを追加しました。<br><p><b>注</b>: Firefoxは、Webサイトの証明書の取り扱いが非常に厳密になっています。 iLOのデフォルトの自己証明書を使用する場合、証明書ダイアログ ボックスで[今後この証明書を受け入れる]を選択しないでください。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>Updated the iLO Power Regulator feature on ProLiant servers with Intel XEON processors with EM64T technology to correct the problem where the setting will not work until the option is initially set through RBSU.<br><p>Updated to correctly disable options on iLO Power Regulator web page on servers that do not Support Dynamic Power Regulation.<br><p>Corrected operation of the oemhp_rcport & oemhp_vmport. Previously, the oemhp_rcport was setting the vmport and vice versa.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>RBSUを使用して最初にオプションを設定していないと、設定が有効にならない問題を修正するために、Intel XEONプロセッサのEM64TテクノロジProLiantサーバでのiLOパワー レギュレータ機能をアップデートしました。<br><p>ダイナミック パワー レギュレーションをサポートしていないサーバのiLOパワー レギュレータWebページで、オプションが正しく無効にされるようアップデートしました。<br><p>oemhp_rcporおよびoemhp_vmportの動作を修正しました。 以前は、oemhp_rcportがvmportを設定していました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.70" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for the following:<br><ul><li>Industry standard command line protocol (CLP). HP has worked with key industry partners within the Distributed Management Task Force (DMTF) to define an industry standard set of commands. The implementation is based on the command set defined in the Server Management Command Line Protocol Specification, v1.00 Draft.</li><br><li>Configuration of Power Regulator for ProLiant feature. Power Regulator enables your ProLiant server with policy based power management to save on server power and cooling costs during periods of low application activity. This feature is support on ProLiant servers with Intel XEON processors with EM64T technology and the latest system ROM dated 12/2/2004 or later.</li><br><li>Netscape 7.2 and Mozilla 1.7.3.</li><br><li>RedHat Enterprise Linux WorkStation 3.0 and Novell/SUSE Linux Enterprise Desktop as a client operating systems.</li></ul>Added option to forward p-class infrastructure alerts as SNMP traps. In addition to the recording of p-Class infrastructure alerts in the Integrated Management Log (IML), the alerts generated by the p-Class infrastructure can be configured to generate SNMP traps. This support allows for more complete integration into SNMP standards management tools of the p-Class infrastructure (regardless of OS state).]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下のサポートを追加しました。<br><ul><li>インダストリ スタンダード コマンド ライン プロトコル（CLP）。HPは、キーとなるインダストリ パートナーを共同でコマンドのインダストリ スタンダードを定義するために、分散 マネジメント タスク フォース（DMTF）で作業しました。このインプリメントは、サーバ マネジメント コマンドライン プロトコル仕様v1.00ドラフトとして定義されたコマンドセットを基にしています。</li><br><li>ProLiantの機能のパワー レギュレータの設定。パワー レギュレータは、お使いのProLiantサーバのアプリケーションの使用頻度が低い間、サーバの出力および冷却コストをセーブする方法をもとにした、パワー マネジメントを有効にします。この機能には、EM64TテクノロジのIntel XEONプロセッサで、2004/12/2またはそれ以降のシステムROMのProLiantサーバでサポートされています。</li><br><li>Netscape 7.2およびMozilla 1.7.3。</li><br><li>クライアント オペレーティング システムとしてのRedHat Enterprise Linux WorkStation 3.0およびNovell/SUSE Linux Enterprise Desktop。</li></ul>SNMPトラップとしてp-classインフラストラクチャにアラートを転送するオプションを追加しました。インテグレーテッド マネジメント ログ（IML）にp-Classインフラストラクチャのアラートを記録するだけでなく、p-Classインフラストラクチャによって生成されたアラートは、SNMPトラップを生成するために設定されます。このサポートは、p-Classインフラストラクチャ（OSの状態に関係なく）のSNMPスタンダード マネジメント ツールへのより完全な統合を可能にします。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Updated the following:<br><ul><li>Virtual media applet for Linux clients based on the 2.6 kernel to correctly read failures on the virtual CD.</li><br><li>So the virtual media applet no longer disables the "Browse" button while connected. Users may now change virtual floppy or CD-ROM images while connected, making the installation of a multiple CD operating system easier.</li><br><li>The scriptable virtual media interface to allow the user to insert multiple CD images without an EJECT command, making the installation of a multiple CD operating system easier.</li><br><li>XML parser to ignore RILOE-II < LOGIN > tag.</li></ul>Resolved a Remote Console mouse issue with Windows Server 2003 operating system where the Remote Console mouse would sometimes not function on DL360G4 and BL20G3p servers.<br><p>Updated the XML parser to ignore RILOE-II < LOGIN > tag.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[以下がアップデートされました。<br><ul><li>カーネル2.6ベースのLinuxクライアント上の仮想メディア アプレットは、仮想CD上の障害を正しく読み取ることができるようになりました。</li><br><li>それにより仮想メディア アプレットは、接続している間に[Browse]ボタンを無効にする必要がなくなりました。 ユーザは、仮想ディスケットまたはCD-ROMイメージが接続されている間、複数のCDのオペレーティングシステムのインストールを容易に行うことができるようになります。</li><br><li>スクリプト可能な仮想メディア インタフェースは、EJECTコマンドを使用せずユーザに複数のCDイメージの挿入を可能にし、複数のCDのオペレーティング システムのインストールを容易にします。</li><br><li>XMLパーサがRILOE-II の<LOGIN>タグを無視します。</li></ul>DL360G4およびBL20G3pサーバ上でリモート コンソール マウスが動作しなくなる、Windows Server 2003オペレーティング システムのリモート コンソール マウスの問題を修正しました。<br><p>XMLパーサがRILOE-II の<LOGIN>タグを無視するようにアップデートしました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.64" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Enhanced iLO network connectivity on the front crash port of HP blade servers, excluding BL20p G1 & G2.<p>Updated to include a blade system configuration wizard for the initial setup of a Blade Server.  The wizard provides step-by-step instructions to simplify single blade setup without requiring DHCP or PXE. The HP Blade System Setup page will automatically launch after a user authenticates to iLO from the front port.<p>The BL p-class tab has been redesigned to provide the following new functionality:<br><ul><li>The rack view provides a graphical representation of the entire rack including blade servers, switches, patch panels, and power supplies.</li><br><li>The rack view can be used to launch any iLO in the rack.</li><br><li>Access to the blade system configuration wizard.</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[BL20p G1およびG2を除く、HPブレード サーバのフロント クラッシュ ポート上のEnhanced iLOネットワーク接続。<p>ブレード サーバの初回セットアップのためのブレード システム設定ウィザードを含めるようアップデートしました。  ウィザードは、DHCPまたはPXEを必要としない単純なシングル ブレード セットアップのためのステップbyステップ インストラクションを提供します。 HP ブレード システムセットアップ ページは、自動的にフロント ポートからiLOをユーザ認証した後起動します。<p>新しい機能を提供するためBL p-classタブを再構成しました。 <br><ul><li>ラック ビューは、ブレード サーバ、スイッチ、パッチ パネル、およびパワー サプライを含むラック全体のグラフィカルな表現を提供します。</li> <br><li>ラック ビューは、ラックにあるiLOを起動するために使用できます。</li> <br><li>ブレード システム設定ウィザードへのアクセス。</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved handling of invalid password from within a PERL script.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[PERLスクリプトからの無効なパスワードの扱いを解決しました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.62" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved the following:<br><ul><li>I2C transaction issues to assist manufacturing.<br><ul><li>Issue in factory programming of EEPROM.</li><br><li>iLO may incorrecly store the system Serial Number (SN) when the host's version of the Serial Number is changed.  This problem may be exhibited after changing the host Serial Number.</li></ul></li><br><li>Ethernet session detection routines for automated factory testing.</li><ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[次の問題が解決されました。<br><ul><li>生産を助けるための、I2C トランザクションの問題。<br><ul><li>EEPROMの工場プログラムの問題。</li><br><li>iLOがシリアル番号が変更されたホストのバージョンの時、正しくシステムのシリアル番号(SN)を保存しない場合があります。  この問題は、ホストのシリアル番号を変更した後に発見されます。</li></ul></li><br><li>自動化された工場のテストのためのEthernetセッションの検出。</li><ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.60" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for the following:<br><ul><li>iLO Shared Network Port on the DL360 G4, ML370 G4, and DL380 G4.</li><br><li>Secure Shell (SSH). <br><b>Note</b>: After upgrading to iLO 1.60, a SSH connection will not be available for approximately 30 minutes while the key generation occurs. This is a one time delay. Supports OpenSSH & PuTTY clients.</li><br><li>Virtual Media Enhancements including:<br><ul>Support for scriptable virtual media access, CD-ROM images support, composite device (floppy and CD-ROM) support. Scriptable virtual media allows the user to connect/disconnect the virtual media devices via XML tools or the CLI. The virtual floppy images and ISO 9660 CD images are served from Windows IIS or Apache servers on the iLO management network. The virtual media applet can now use ISO 9660 formatted images as the source of  the virtual media CD-ROM. Composite device support allows the virtual media floppy and CD-ROM drive to be connected simultaneously from the Virtual Media applet.</ul></li><li>For a command line interface (CLI) which is accessible using SSH and telnet on the iLO management network or using the host serial port where supported. The CLI allows you to:<br><ul><li>view and manipulate the virtual power controls</li><br><li>view and manipulate the unit ID (UID)</li><br><li>invoke the text console or virtual serial console generate non-maskable interrupts (NMI) if needed iLO Advanced users can view and manipulate virtual media</li></ul></li><li>For new & updated XML commands. See the User Guide for complete details.<ul>Enclosure static IP for select BL p-series servers<br>Scripted virtual media operations<br>Enhanced virtual power button control<br>Configure the Shared Network Port<br>Serial CLI support<br>SSH support<br>RBSU/iLO IP support</ul></li><li>Mozilla 1.6.</li><br><li>Displaying the iLO IP address during POST.</li></ul>Added text to the login screen to indicate current user authenication method, directory and/or local user.<br>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下のサポートが追加されました。<br><ul><li>DL360 G4、ML370 G4、およびDL380 G4でのiLO共有ネットワーク ポート。</li><br><li>セキュア シェル（SSH）。 <b>注</b>: iLOを1.60にアップグレードした後、キー ジェネレーションが発生している間、約30分間SSH接続を利用できません。 これは一回の遅延です。 OpenSSHおよびPuTTYクライアントのサポート。</li><br><li>仮想メディアの拡張には次のものが含まれます。<br><ul>スクリプト仮想メディア アクセスのサポート、CD-ROMイメージ サポート、コンポジット デバイス（ディスケットおよびCD-ROM）サポート。 スクリプト仮想メディアは、XMLツールまたはCLI.により、仮想メディア ディバイスへの接続/切断を可能にします。 仮想ディスケット イメージおよびISO 9660 CDイメージは、iLOマネジメント ネットワーク上のWindows IISまたはApacheサーバから提供します。 仮想メディア アプレットは、仮想メディアCD-ROMのソースとして、ISO 9660フォーマット イメージを利用できます。 コンポジット デバイスは、仮想メディア アプレットから仮想メディア ディスケットおよびCD-ROMドライブの同時接続をサポートします。</ul></li><li>iLOマネジメント ネットワークまたはホスト シリアル ポート上の、SSHおよびtelnetを使用したコマンドライン インタフェース（CLI）をサポートします。 CLIは次のことが行えます。<br><ul><li>仮想電源制御の参照および操作</li><br><li>ユニットID（UID）の参照および操作</li><br><li>iLOアドバンスト ユーザが仮想メディアを参照および操作することが必要な場合、テキスト コンソールまたはNMI（non-maskable interrupts）を生成する仮想シリアル コンソールを起動します。</li></ul></li><li>新しいまたはアップデートされたXMLコマンド。 詳しくは、ユーザ ガイドを参照してください。<ul>BL pシリーズ サーバ用エンクロージャ静的IP  スクリプト仮想メディア オペレーション 拡張仮想電源ボタン制御 共有ネットワーク ポートの設定 シリアルCLIサポート SSHサポート RBSU/iLO IPサポート</ul></li><li>Mozilla 1.6。</li><br><li>POST中のiLO IPアドレス表示。</li></ul>現在のユーザ認証方法と直接および/またはローカル ユーザを表示する、ログイン画面のテキストの追加。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved the following issues:<br><ul><li>ROM POST issue on the ML370 G4 when using a USB keyboard & mouse.</li><br><li>NetWare 6.5 virtual media install issue.</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[以下の問題が解決されました。<br><ul><li>USBキーボートとマウスを使用したときのML370 G4のROM POSTの問題。</li><br><li>NetWare 6.5仮想メディア インストールの問題。</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.55" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added the following:<br><ul><li>Support for ProLiant BL30p server.</li><br><li>"Static IP Bay Configuration" feature to ease the initial deployment of an entire enclosure, or the subsequent deployment of blades within an existing enclosure. This feature permits the iLO management processor in each blade slot to obtain a predefined IP address without relying on DHCP. iLO is immediately accessible for server deployment using Virtual Media and other remote administration functions.</li><br><li>A simple command set that can be used during telnet Remote Console sessions or Virtual Serial Port sessions. Using various key sequences, the server can be powered on/off/reset, or the UID light can be turned on/off from the telnet session.<p>Key sequences for simple command set available for use during telnet sessions:<p><ul>&ltCTRL-P 0&gt	Turn power off (simple press of button)<br>&ltCTRL-P 1&gt	Turn power on<br>&ltCTRL-P 6&gt	Perform ACPI shutdown (hold power button for 6 seconds)<br>&ltCTRL-P !&gt	Perform reboot (immediate power shutdown, followed by power on)<br>&ltCTRL-U 0&gt	Turn UID light off<br>&ltCTRL-U 1&gt	Turn UID light on</ul><br>Key sequences operate during a telnet remote console session or virtual serial port session. The keys will not work before authentication or before the user selection of 'r' (remote console) or 's' (virtual serial port). The power control requests are correctly ignored when the user does not have the proper privilege for power control.</li></ul>Enhanced the Virtual Serial Port to operate on Linux operating systems without having to use the Linux 'setserial' command to configure the non-standard IO address of 0x0408 for the serial port. Legacy IO addresses used in Linux by default now function.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下が追加されました。<br><ul><li>ProLiant BL30pサーバのサポート。</li><br><li>エンクロージャ全体の初期のデプロイメントまたは既存のエンクロージャに後からブレードのデプロイメントを容易にする"Static IP Bay Configuration"機能。 この機能は、DHCPのリプライ無しに予め設定したIPアドレスを取得するための各ブレード スロットのiLO管理プロセッサを有効にします。 iLOは仮想メディアとその他のリモート管理機能を使用してサーバ デプロイメントに直ちにアクセスできます。</li><br><li>telnetリモート コンソール セッションまたは仮想シリアル ポート セッションで使用できる簡単なコマンド セットです。 様々なキー シーケンスを使用して、telnetセッションからサーバの電源のオン/オフ/リセット、またはUIDライトのオン/オフができます。<p>telnetセッションでは、簡単なコマンド セットのキー シーケンスが使用できます。<p><ul><CTRL-P 0>      電源を切ります（単純にボタンを押します） <br><CTRL-P 1>      電源を入れます <br><CTRL-P 6>	ACPIシャットダウンを実行します（6秒間電源ボタンを押しつづけます） <br><CTRL-P !>	再起動を実行します（すぐにシャットダウンし、電源を入れます） <br><CTRL-U 0>	UIDランプをオフにします <br><CTRL-U 1>	UIDランプをオンにします</ul><br>キー シーケンスは、telnetリモート コンソール セッションまたは仮想シリアル ポート セッションの間に動作します。 キーは、認証の前またはユーザが'r'（リモート コンソール）または's'（仮想シリアル ポート）を選択する前は動作しません。 電源制御のリクエストは、電源を制御するための権限がないユーザ場合は、動作しません。</li></ul>シリアル ポートの非標準IOアドレス0x0408を設定するためのLinux 'setserial'コマンドを使用しないで、Linuxオペレーティング システムで動作させるための仮想シリアル ポートを拡張。 Linuxのデフォルトで使用するレガシーIOアドレスが動作するようになりました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.51" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added the following:<br><ul><li>Ability to upgrade an evaluation license using an XML command.</li><br><li>New XML tags to the SERVER_INFO command block to support server power options available in iLO.</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下が追加されました。<br><ul><li>XMLコマンドを使用して試用するためのライセンスをアップグレードできるようになりました。</li><br><li>iLOでサーバ電源オプションをサポートするためのSERVER_INFOコマンド ブロックへの新しいXMLタグ。</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved the following:<br><ul><li>Slow or non-responsive Remote Console keyboard on BL40p G1 servers running 1.41, 1.42, or 1.50 iLO firmware has been fixed.</li><br><li>The XML command &ltRACK_AUTO_PWR&gt no longer reports a syntax error.</li></uli><br>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[次の問題が解決されました。<br><ul><li>iLOファームウェア1.41、1.42、または1.50のBL40p G1サーバで、リモート コンソール キーボードが遅いまたは反応しない問題を修正しました。</li><br><li>XMLコマンドの &lt;RACK_AUTO_PWR&gt; は、構文エラーにならなくなりました。</li></uli>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.50" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added the following:<br><ul><li>Keyboard model setting to Global Settings page and XML interface.</li> <li>Evaluation license key for 30-day free evaluation of iLO Advanced features.  Go to <a href="http://h10018.www1.hp.com/wwsolutions/ilo/iloeval.html">http://h10018.www1.hp.com/wwsolutions/ilo/iloeval.html</a> to obtain an evaluation license key. </li> <li>Capability to remote console hot key interface to specify key sequences Alt+SysRq and Right-Ctrl+ScrLk+ScrLk.</li><br><li>XML command to disable login requirement to enter iLO RBSU.</li><br><li>Added support of Sun JVM 1.4.1.</li></ul>Updated to allow Terminal Services to operate seamlessly with remote console in a pass-through mode via the management port on Windows based servers.   <p>Evaluation license key for 30-day free evaluation of iLO Advanced features.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下が追加されました。<br><ul><li>キーボード モデルの設定を地域の設定ページおよびXMLインタフェースへ追加。</li> <li>iLOアドバンスト機能を30日間試用するためのライセンス キー。  試用するためのライセンス キーを入手するには、<a href="http://h10018.www1.hp.com/wwsolutions/ilo/iloeval.html">http://h10018.www1.hp.com/wwsolutions/ilo/iloeval.html</a>を参照してください。 </li> <li>キー シーケンスAlt+SysRqおよびRight-Ctrl+ScrLk+ScrLkを指定するためのリモート コンソール ホットキー インタフェース。</li><br><li>iLO RBSUを起動するためのログイン要求を無効にするXMLコマンド。</li><br><li>Sun JVM 1.4.1のサポートを追加。</li></ul>ターミナル サービスをWindowsベース サーバのマネジメント ポートを通してパススルー モードでリモート コンソールをシームレスに動作させるようアップデートしました。   <p>iLOアドバンスト機能を30日間試用するためのライセンス キー。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved the following:<br><ul><li>A SSL security vulnerability as described in Vulnerability note VU#997481 (http://www.cert.org/).</li><br><li>Some XML responses which did not conform to XML standards.</li></ul><br>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[次の問題が解決されました。<br><ul><li>Vulnerability Note VU#997481（http://www.cert.org/）で説明されているSSLセキュリティ脆弱が修正されました。</li><br><li>XML標準に準拠していないXMLレスポンス。</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.42" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for the ProLiant BL20p G2 and enhanced support for the ProLiant DL380 G3.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[ProLiant BL20p G2のサポートおよびProLiant DL380 G3の拡張サポートを追加しました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.41" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for hot-plug keyboard. Documentation of the proper use of hot-plug keyboard support can be found in the User Guide Addendum.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[ホットプラグ キーボードのサポートが追加されました。ホットプラグ キーボードの使用方法については、ユーザガイドを参照してください。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved issue whereby iLO name registration with a Dynamic Domain Name Service (DDNS) server would be delayed for over 90 hours after intitialization, and could cause other delays in subsequent communications with the DDNS server.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[ダイナミック ドメインネーム サービス(DDNS)サーバーとのiLO名前登録が、初期化の後に90時間以上、遅れて、DDNSサーバーとの後のコミュニケーションの他の遅れを引き起こすかもしれない問題点を含んでいました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.40" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<b>WARNING:</b> Additional functionality was added to version 1.40 that limits the backwards compatibility with previous versions. After upgrading to version 1.40, any subsequent downgrade to any previous version might result in loss of configuration data and / or user account access rights, which might require you to reset iLO to "factory defaults" or to use the security override switch to regain remote access to iLO. Before downgrading from firmware version 1.40 to any other version, HP recommends that you write down your current configuration and user account information.<p>Added the following:<br><ul><li>LDAP enabled directory support.</li><br><li>Support for virtual CD.</li><br><li>Linux client support.</li><br><li>Support for CPQLODOS.</li><br><li>Server serial number to server status page.</li><br><li>Support for security certificate import.</li><br><li>Soft server reset.</li><br><li>Automatic server power on.</li></ul>Updated the following:<br><ul><li>Further enhanced the security of the remote console, by adding bidirectional stream encryption and the ability to disable the port.</li><br><li>Further enhanced the remote console performance and increased the color depth.</li><br><li>Made iLO RBSU login authentication configurable.</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<b>警告:</b> バージョン1.40では、以前のバージョンとの下位互換性のための機能が追加されました。 バージョン1.40へのダウングレード後、さらに以前の他のバージョンにダウングレードする場合、設定データまたはユーザ アカウント アクセス権が失われ、iLOを工場設定にリセットまたはセキュリティ上書きスイッチでiLOへのリモート アクセスを回復する必要があります。ファームウェア バージョン1.40から他のバージョンにダウングレードする前には、現在の設定およびユーザ アカウント情報を書き止めて置くことをお勧めします。<p>以下が追加されました。<br><ul><li>LDAP 有効化ディレクトリのサポート</li><br><li>仮想CDサポート</li><br><li>Linux クライアント サポート</li><br><li>CPQLODOSのサポート</li><br><li>サーバ ステータス ページでのサーバ シリアル番号</li><br><li>セキュリティ証明書のインポート サポート</li><br><li>ソフト サーバ リセット</li><br><li>自動サーバ電源投入</li></ul>以下がアップデートされました。<br><ul><li>双方向のストリーム暗号化およびポートの無効化を制御するリモート コンソールでのセキュリティの強化。</li><br><li>リモート コンソールの動作性能および色調度合いの強化</li><br><li>iLO RBSU ログイン承認方法が設定可能になりました。</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Updated CPQLOCFG login to not accept passwords that contain "<" or ">" characters.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[CPQLOCFG ログインがアップデートされ、"<" または ">" 文字を含んだパスワードを受け付けなくなりました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.27" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for Windows Server 2003]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[Windows Server 2003のサポートが追加されました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved the following:<br><ul><li>Issue preventing network connectivity via the back iLO network port when a serial port connection was made to the front of the server.</li><br><li>Issue which prevented proper display of the progress bar during an iLO firmware upgrade via the web browser.</li><br><li>Issue in the SNMP subsystem which was interfering with iLO network connectivity under certain conditions.</li><br><li>Addressed security problem SSRT3540 denial of service attack.</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[以下が解決されました:<br><ul><li>サーバ上でシリアル ポート接続を行っている場合に、背後のiLOネットワーク ポートが接続できなくなる問題</li><br><li>iLO ファームウェア アップグレードをWebブラウザから行っている場合での進捗が正しく表示されていない問題</li><br><li>特別な環境でのSNMPサブシステム iLOネットワーク接続の問題</li><br><li>セキュリティ問題 "SSRT3540 denial of service attack"の修正</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.20" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Added support for the following:<br><ul><li>ProLiant DL380 G3 and ProLiant DL 360 G3.</li><br><li>HP rebranded firmware.</li><br><li>Virtual Media disconnect detection. If the Virtual Media applet connection is lost (due to wireless roaming, or disconnection of diagnostic port cable without logging out, etc.) then the connection will timeout after 30 seconds of no response, thereby allowing re-connection to take place.</li><br><li>Integrated Management Log wrapping. The IML now wraps, overwriting the oldest entries, so that recent events are not lost, and the full log is viewable from within the Integrated Lights-Out log viewer.</li><br><li>Remote Console 2D draw engine. Remote Console performance is improved in Windows 2000 and Windows Server 2003. The latency between a typed character and the appearance of the character is reduced. The software mouse pointer is more responsive, and the information underneath the software mouse pointer when dragging is updated more frequently.</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[以下のサポートが追加されました。<br><ul><li>ProLiant DL380 G3</li><br><li>HP ブランド名変更ファームウェア</li><br><li>仮想メディア切断の検出。仮想メディア アプレットが接続を喪失した場合(ワイヤレスでのローミング、または診断ポート ケーブルをログアウトしないまま切断した場合など)、接続は30秒間応答がないと切断し、再接続が必要になります。</li><br><li>インテグレーテッド マネジメント ログのラッピング。IMLは、折り返しするようになり、古いエントリに上書きします。そのため最新のイベントを喪失することなく、内蔵Lights-Out ログ ビューアから見ることができます。</li><br><li>リモート コンソール 2D 描画エンジン。リモート コンソールの動作性能がWindows 2000 およびWindows Server 2003で向上しました。タイプした文字と表示される文字の潜伏が軽減されました。ソフトウェア マウス ポインタはより応答性が向上し、ソフトウェア マウス ポインタ下の情報はより頻繁に更新されるようになりました。</li></ul>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Updated the following:<br><ul><li>Improved the scripted hot key support to automatically activate the hot keys after the script is executed.</li><br><li>Corrected a situation where the ProLiant BL20p would power back on after powering off.</li><br><li>Corrected a situation where user settings might be lost if a web page was saved prior to the page completing its download process.</li><br><li>Corrected a situation which could cause incorrect NIC speed reporting in Insight Manager.</li><br><li>Corrected a situation where Remote Console would lock up immediately after removing the iLO License Activation Key.</li><br><li>Corrected the power calculations in the Power Management Page (ProLiant BL20p only).</li><br><li>Corrected a SSL security vulnerability as described in Vulnerability Note VU#102795 at the <a href="http://www.cert.org/">CERT® Coordination Center</a>.</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[以下がアップデートされました。<br><ul><li>スクリプト実行後に自動的にホットキーと稼動させるためのスクリプトでのホットキー サポート が追加されました。</li><br><li>ProLiant BL20p の電源遮断後に電源が投入される問題が修正されました。</li><br><li>Webページが、ダウンロード処理を完了する前に保存された場合に、ユーザ設定を失う問題が訂正されました。</li><br><li>無効なNIC速度がInsightマネージャで通知される問題が修正されました。</li><br><li>iLOライセンス アクティベーション キーが取り外された直後、リモート コンソールがロックアップする問題が訂正されました。</li><br><li>パワー マネジメントページ（ProLiant BL20p のみ）での電源計算が修正されました。</li><br><li>セキュリティ脆弱ノートVU#102795<a href="http://www.cert.org/">CERT65390 Coordination Center</a>で説明されているSSLのセキュリティテ脆弱が訂正されました。</li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+  </revision_history>
+  <sw_keys>
+    <sw_keys_and>
+      <sw_key name="RI5">
+        <sw_key_expectedpath>firmware:iLO</sw_key_expectedpath>
+      </sw_key>
+    </sw_keys_and>
+  </sw_keys>
+  <prerequisites>
+    <supported_operating_systems>
+      <supported_operating_system platform="nt" major="5" minor="2" sr="OEM" name="Microsoft Windows Server 2003"/>
+      <supported_operating_system platform="nt" major="6" minor="0" sr="OEM" name="Microsoft Windows Server 2008 W32"/>
+      <supported_operating_system platform="NETWARE" major="5" minor="70" sr="OEM" name="Novell NetWare 6.5"/>
+      <supported_operating_system platform="nt_x86-64" major="5" minor="2" sr="OEM" name="Microsoft Windows Server 2003 x64 Edition"/>
+      <supported_operating_system platform="nt" major="5" minor="0" sr="OEM" name="Microsoft Windows 2000"/>
+      <supported_operating_system platform="NETWARE" major="5" minor="00" sr="OEM" name="Novell NetWare 5.1"/>
+      <supported_operating_system platform="nt" major="5" minor="2" sr="OEM" name="Microsoft Windows Storage Server 2003"/>
+      <supported_operating_system platform="nt_x86-64" major="6" minor="0" sr="OEM" name="Microsoft Windows Server 2008 x64"/>
+    </supported_operating_systems>
+    <supported_devices>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">0E11</supported_device_data>
+          <supported_device_data name="dev">B204</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">B206</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+    </supported_devices>
+    <required_diskspace size_kb="3500"/>
+  </prerequisites>
+  <installation>
+    <install>
+      <install_caps silent="yes" needuseracct="no"/>
+      <command>cpqsetup.exe</command>
+      <command_params></command_params>
+      <reboot_required value="no"/>
+    </install>
+    <uninstall>
+      <uninstall_caps silent="no"/>
+      <command></command>
+      <command_params></command_params>
+      <reboot_required value="no"/>
+    </uninstall>
+  </installation>
+</cpq_package>

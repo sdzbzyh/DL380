@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<cpq_package version="2.0.1.0">
+  <filename>cp005041.exe</filename>
+  <divisions>
+    <division key="6">
+      <division_xlate lang="en">Server</division_xlate>
+      <division_xlate lang="ja">Server</division_xlate>
+    </division>
+  </divisions>
+  <operating_systems>
+    <operating_system key="69">
+      <operating_system_xlate>Microsoft Windows Server 2003</operating_system_xlate>
+    </operating_system>
+    <operating_system key="20">
+      <operating_system_xlate>Microsoft Windows 2000</operating_system_xlate>
+    </operating_system>
+    <operating_system key="7">
+      <operating_system_xlate>Microsoft Windows NT 4.0</operating_system_xlate>
+    </operating_system>
+  </operating_systems>
+  <category key="1200212">
+    <category_xlate lang="en">BIOS - System ROM</category_xlate>
+    <category_xlate lang="ja">BIOS - システム ROM</category_xlate>
+  </category>
+  <id product="6382" version="21952" />
+  <name>
+    <name_xlate lang="en">Online ROM Flash Component for Windows - HP ProLiant DL380 G3 (P29)</name_xlate>
+    <name_xlate lang="ja">オンラインROMフラッシュ コンポーネント for Windows - HP ProLiant DL380 G3 (P29)</name_xlate>
+  </name>
+  <alt_name>
+    <alt_name_xlate lang="en">Online ROM Flash Component for Windows - HP ProLiant DL380 G3 (P29)</alt_name_xlate>
+    <alt_name_xlate lang="ja">オンラインROMフラッシュ コンポーネント for Windows - HP ProLiant DL380 G3 (P29)</alt_name_xlate>
+  </alt_name>
+  <version value="2004.09.15" revision="" type_of_change="1" />
+  <manufacturer_name>
+    <manufacturer_name_xlate lang="en">Hewlett-Packard Company</manufacturer_name_xlate>
+  </manufacturer_name>
+  <languages langlist="en">
+    <languages_xlate lang="en">English (US)</languages_xlate>
+    <languages_xlate lang="ja">英語</languages_xlate>
+  </languages>
+  <release_date year="2004" month="10" day="21" hour="0" minute="0" second="0" />
+  <description>
+    <description_xlate lang="en">
+      <![CDATA[Used in conjunction with the Remote Deployment Utility Console, this Smart Component allows the user to update firmware on remote servers from a central location. This remote deployment capability eliminates the user being physically present at the server in order to perform a firmware update.]]>
+    </description_xlate>
+    <description_xlate lang="ja">
+      <![CDATA[リモート展開ユーティリィティ コンソールと共に使用することで、このスマート コンポーネントは、ユーザが中央の位置からの遠隔のサーバのファームウェアを更新することを可能にします。この遠隔への展開機能により、ファームウェアのアップデートするためにサーバへ物理的に移動する必要がなくなります。]]>
+    </description_xlate>
+  </description>
+  <prerequisite_notes />
+  <installation_notes>
+    <installation_notes_xlate lang="en">
+      <installation_notes_xlate_part>
+	<![CDATA[Download the Smart Component to a directory on your hard drive and change to that directory. The downloaded file is a self-extracting executable with a filename based on the Smart Component Number. 
+
+From that drive and directory, execute the downloaded file.]]>
+      </installation_notes_xlate_part>
+    </installation_notes_xlate>
+    <installation_notes_xlate lang="ja">
+      <installation_notes_xlate_part>
+	<![CDATA[スマート コンポーネントをハードディスク ドライブにダウンロードし、そのディレクトリに移動します。 ダウンロードしたファイルは、スマート コンポーネント番号に基づくファイル名を持つ、自己解凍型の実行ファイルです。 
+
+そのドライブ、ディレクトリから、ダウンロードしたファイルを実行します。]]>
+      </installation_notes_xlate_part>
+    </installation_notes_xlate>
+  </installation_notes>
+  <availability_notes />
+  <documentation_notes />
+  <revision_history>
+    <revision>
+      <version value="2004.09.15" revision="" type_of_change="1" />
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated to integrate the latest Intel processor support code into the System ROM. This works around an issue with the Intel Xeon processor that could cause unexpected behavior or system hang.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated to integrate the latest Intel processor support code into the System ROM. This works around an issue with the Intel Xeon processor that could cause unexpected behavior or system hang.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2004.06.23" revision="" type_of_change="1" />
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated to integrate the latest Intel processor support code into the System ROM. This works around an issue with the Intel Xeon processor that can result in erratic system behavior after prolonged usage. The failures were identified in a small percentage of Intel Xeon processors during simulated long-term reliability testing. These issues have only been seen in Intel's simulated environment, and no field issues have been identified. While the nature of the failure for systems experiencing this issue is difficult to quantify, systems may experience systems hangs, Windows blue screen, or Linux kernel panics. HP recommends customers transition to this new BIOS version to prevent the aforementioned issues.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[最新のIntelプロセッサ サポート コードをシステムROMに組み込むためのアップデート。 これは、長時間使用しているとシステムの動作が不安定になる、Intel Xeonプロセッサの問題を解決します。 Intel Xeonプロセッサの問題は、長期間の信頼性テストのシミュレーションで非常に少ない確立で発生することが確認されました。 これらの問題はIntelのシミュレーションの環境でのみ確認されただけで、他では確認されていません。 この問題が発生するシステムの障害の種類を確認することが難しく、システムのハングアップ、Windowsブルー スクリーン、またはLinuxカーネル パニックを引き起こす可能性があります。 この問題を回避するためこの新しいBIOSバージョンを使用することをおすすめします。]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2004.05.01" revision="" type_of_change="1" />
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Resolved the following:
+<ul><li>Issue where some non-bootable USB drives would be treated as floppy drives causing the system to display a non-system disk message. The fix allows booting the intended device even when such a USB drive is installed.</li>
+<li>Intermittent issue which may manifest itself as a Windows blue screen, Linux kernel panic (kernel oops), or a system lock-up after which the OS is halted and requires a reboot. These OS problems may occur during installation of the HP ProLiant Support Pack (PSP) or anytime after installation. This problem is seen more frequently with higher speed 
+processors.
+
+The Windows blue screen failure code may vary but the most frequently observed bug check stop code values are as follows:
+
+<ul>0x000000D1   DRIVER_IRQL_NOT_LESS_OR_EQUAL
+0x0000001E   KMODE_EXCEPTION_NOT_HANDLED
+0x0000000A   IRQL_NOT_LESS_OR_EQUAL
+0x0000001A   MEMORY_MANAGEMENT
+0x000000C2   BAD_POOL_CALLER
+0x0000007E   SYSTEM_THREAD_EXCEPTION_NOT_HANDLED</ul>
+
+The Windows failure occurs when running the HP ProLiant Advanced System Management Controller Driver or the HP ProLiant iLO Advanced and Enhanced System Management Controller Driver. The failure can occur when the system is idle or under load.
+
+Under Linux, the nature of the kernel panic is varied, but the following conditions are typical:
+
+<ul>Kernel Oops initiated only by Processor 0.
+Kernel Oops most often affects kernel threads (kswapd, bdflush, keventd or kjournald).
+Kernel Oops occurs under stress situations where all processors are under load.</ul>
+
+The Linux failure occurs when the hpasm module is installed and running.</li></ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[次の問題が解決されました。
+<ul><li>ブートしないUSBデバイスがディスケット ドライブと認識されて、システム上でシステム ディスクでないと表示される問題。 この修正は、USBドライブがインストールされているときでも、意図したデバイスから起動することを許可します。</li>
+<li>OSが停止し再起動が必要となる、Windowsのブルー スクリーン、Linuxのカーネル パニック（kernel oops）、またはシステムのロックアップとして現れる、断片的な問題。 これらのOSの問題は、HP ProLiant Support Pack（PSP）のインストール時、またはインストール後に発生することがあります。 この問題は、より高速なプロセッサにおいてよく見られます。
+
+Windowsのブルー スクリーンの障害コードは変更される場合がありますが、もっとも頻繁に見られるバグ チェック ストップ コードの値は次の通りです。
+
+<ul>0x000000D1   DRIVER_IRQL_NOT_LESS_OR_EQUAL 
+0x0000001E   KMODE_EXCEPTION_NOT_HANDLED 
+0x0000000A   IRQL_NOT_LESS_OR_EQUAL 
+0x0000001A   MEMORY_MANAGEMENT 
+0x000000C2   BAD_POOL_CALLER 
+0x0000007E   SYSTEM_THREAD_EXCEPTION_NOT_HANDLED</ul>
+
+このWindowsの障害は、HP ProLiantアドバンスト システム マネジメント コントローラ ドライバ、またはHP ProLiant iLOアドバンストおよび拡張システム マネジメント コントローラ ドライバが動作しているときに発生する場合があります。 この障害は、システムがアイドル、またはロードされていないときに起こることがあります。
+
+Linux上では、カーネル パニックの性質はさまざまですが、以下の条件は典型的です。
+
+<ul>Kernel Oopsは、プロセッサ0によってのみ起こります。
+Kernel Oopsは、もっともKernelスレッドに影響します（kswapd、bdflush、keventd、またはkjournald）。 
+Kernel Oopsは、すべてのプロセッサがロードされているストレス状態の中で発生します。</ul>
+
+このLinuxの障害は、hpasmモジュールがインストールされ、動作しているときに発生します。</li></ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2003.10.31" revision="" type_of_change="1" />
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Resolved the following: <ul> <li>A potential issue where the system would hang after an F12 forced PXE boot failed or control was returned to the System ROM.</li> <li>A potential system lockup that could occur with a RILOE II management card.  The system would occasionally lock with no video. </li> <li>A potential hang that could occur with USB devices attached during POST.</li> </ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[次の問題が解決されました。 <ul> <li>F12でのPXE起動に失敗または制御がシステムROMに戻る潜在的な問題。</li> <li>RILOE IIマネジメント カードで生じる潜在的なシステムのロックアップ。  システムはビデオ無しの状態で時々ロックします。 </li> <li>POSTの途中でUSBデバイスを接続したときに生じる潜在的なハングアップ。</li> </ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2003.07.25" revision="" type_of_change="0" />
+      <revision_enhancements_xlate lang="en">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Added BIOS Serial Console auto-enable upon detection of VT100 compatible terminal running at 9600 Baud connected to COM1. Replaced Full-screen menu GUI with a Command-Line interface (CLI) for all ROM embedded utilities (RBSU, etc.) when the server is being controlled remotely via the BIOS Serial Console option. Customers that do not use the embedded BIOS Serial Console feature will not notice any difference in functionality. Detailed differences as follows:
+<ol><li>System will check for a VT100 compatible terminal running at 9600 Baud connected to the COM1 serial port and enable the BIOS Serial Console option automatically if one is detected. This is the default out-of-box behavior. This obviates the need to run RBSU with a local keyboard and monitor attached initially to enable the BIOS Serial Console feature.  Customers that have had their configuration custom set should not notice any difference. Customers that use BIOS Serial Console feature, but at a different baud rate than 9600 or with a non-VT100 compatible terminal will still need to configure the feature via RBSU initially.</li>
+<li>The interface for all ROM embedded utilities such as RBSU will run with a Command-Line interface (CLI) if the user is controlling the ProLiant server remotely through the BIOS Serial Console option. The CLI interface has built in HELP commands. The HELP command provides a list of all available commands for each embedded utility. The CLI interface for each embedded utility provides equivalent functionality of the full-screen GUI interface. Additionally, the CLI interface in the RBSU utility also has new scripting support via a 'SHOW CONFIG SCRIPT' command.</li>
+<li>The normal full-screen menu interface will still be used for all embedded utilities if a local keyboard and monitor is attached and being used instead of the BIOS Serial Console feature. Also, the CLI interface for ROM embedded utilities can be disabled altogether via an override setting in the RBSU - BIOS Serial Console menu.</li></ol>Updated to new PXE version 6.2.11.]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Added BIOS Serial Console auto-enable upon detection of VT100 compatible terminal running at 9600 Baud connected to COM1. Replaced Full-screen menu GUI with a Command-Line interface (CLI) for all ROM embedded utilities (RBSU, etc.) when the server is being controlled remotely via the BIOS Serial Console option. Customers that do not use the embedded BIOS Serial Console feature will not notice any difference in functionality. Detailed differences as follows:
+<ol><li>System will check for a VT100 compatible terminal running at 9600 Baud connected to the COM1 serial port and enable the BIOS Serial Console option automatically if one is detected. This is the default out-of-box behavior. This obviates the need to run RBSU with a local keyboard and monitor attached initially to enable the BIOS Serial Console feature.  Customers that have had their configuration custom set should not notice any difference. Customers that use BIOS Serial Console feature, but at a different baud rate than 9600 or with a non-VT100 compatible terminal will still need to configure the feature via RBSU initially.</li>
+<li>The interface for all ROM embedded utilities such as RBSU will run with a Command-Line interface (CLI) if the user is controlling the ProLiant server remotely through the BIOS Serial Console option. The CLI interface has built in HELP commands. The HELP command provides a list of all available commands for each embedded utility. The CLI interface for each embedded utility provides equivalent functionality of the full-screen GUI interface. Additionally, the CLI interface in the RBSU utility also has new scripting support via a 'SHOW CONFIG SCRIPT' command.</li>
+<li>The normal full-screen menu interface will still be used for all embedded utilities if a local keyboard and monitor is attached and being used instead of the BIOS Serial Console feature. Also, the CLI interface for ROM embedded utilities can be disabled altogether via an override setting in the RBSU - BIOS Serial Console menu.</li></ol>Updated to new PXE version 6.2.11.]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2003.06.19" revision="" type_of_change="1" />
+      <revision_enhancements_xlate lang="en">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Added the following:
+<ul><li>Support for the latest Intel Xeon Processor.</li>
+<li>Message during POST if a system battery failure is detected. Previously, the system would simply go back to default settings in this condition. This should help customers and service more easily troubleshoot issues with systems losing their configuration settings due to failed system batteries.</li>
+<li>ROM Based Setup Utility (RBSU) Advanced Option to modify processor performance settings. HP has determined that some applications may benefit by modifying the "CPU Performance Settings." Based on the type of application run on the server, this setting may impact system performance. The system is optimized for memory by default.</li>
+<li>Changed RBSU default settings to disable the Virtual Install Disk.</li></li>]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[以下が追加されました。
+<ul><li>最新 Intel Xeon プロセッサ サポート</li>
+<li>システム バッテリ障害を検出した場合の、POSTメッセージ。以前は、システムは、この状態の場合、単にデフォルト設定に戻していました。 これによりユーザやサービスは、システム バッテリ障害のためにシステムが設定を喪失する問題を容易に見つけ出すことができるようになりました。</li>
+<li>ROM ベース セットアップ ユーティリティ (RBSU) アドバンスト オプションが追加され、プロセッサのパフォーマンス設定が変更できるようになりました。HP では、いくつかのアプリケーションでは、"CPU パフォーマンス設定"の変更が効果的であることを確認しました。サーバ上で実行するアプリケーションの種類によって、この設定はシステムの動作性能に影響します。システムは、デフォルトではメモリに最適化されています。</li>
+<li>RBSU デフォルト設定での仮想インストール ディスクは無効に変更されました。</li></li>]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated the following:
+<ul><li>Resolved a potential problem that could result in the total loss of keyboard functionality after a system reset or "warm boot." Prior to this fix, the keyboard might have appeared to be unconnected after a warm reset. Keyboard functionality would only be returned after a power cycle the server.</li>
+<li>Resolved a potential problem that could result in a system lockup or "blue screen" when 6GB of system memory is installed and a Smart Array 5i, Smart Array 5312, or Smart Array 532 is also installed in the system.</li>
+<li>No longer report Fan 1 as missing during BIOS POST when only Primary fans are used and one or more of them are missing or failed.</li>
+<li>Added port numbering for embedded Network Cards under the PCI Devices option under ROM Based Setup Utility.</li>
+<li>Resolved a potential NMI "blue screen" that could occur when loading the System Management driver while the Operating System is booting.</li>
+<li>Added warning message in RBSU when Linux is selected in the OS Selection menu which indicates 
+
+<b>NOTE:</b> This issue is only relevant to uniprocessor systems with the Intel Xeon 3.06 GHz processor with 1 Mbyte L3 cache performing an initial installation of Red Hat Linux 8.0): <ul>"The system has detected a single Intel Xeon 3.06 GHz processor with a 1 MB L3 cache. If you are installing Red Hat Linux 8.0 with this configuration, the installation may fail. This issue can be avoided in two ways. You can disable the MPS Table (via Advanced Options\MPS Table Mode option) prior to the install and re-enable upon completion. Alternatively, you can download an updated Red Hat 8.0 installation diskette image from the HP website. Please read the RTF card that came with your system and/or processor or check the HP website for more information. This issue only affects the installation process of Red Hat 8.0 and does not affect any other version of Linux."</ul></li></ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated the following:
+<ul><li>Resolved a potential problem that could result in the total loss of keyboard functionality after a system reset or "warm boot." Prior to this fix, the keyboard might have appeared to be unconnected after a warm reset. Keyboard functionality would only be returned after a power cycle the server.</li>
+<li>Resolved a potential problem that could result in a system lockup or "blue screen" when 6GB of system memory is installed and a Smart Array 5i, Smart Array 5312, or Smart Array 532 is also installed in the system.</li>
+<li>No longer report Fan 1 as missing during BIOS POST when only Primary fans are used and one or more of them are missing or failed.</li>
+<li>Added port numbering for embedded Network Cards under the PCI Devices option under ROM Based Setup Utility.</li>
+<li>Resolved a potential NMI "blue screen" that could occur when loading the System Management driver while the Operating System is booting.</li>
+<li>Added warning message in RBSU when Linux is selected in the OS Selection menu which indicates 
+
+<b>NOTE:</b> This issue is only relevant to uniprocessor systems with the Intel Xeon 3.06 GHz processor with 1 Mbyte L3 cache performing an initial installation of Red Hat Linux 8.0): <ul>"The system has detected a single Intel Xeon 3.06 GHz processor with a 1 MB L3 cache. If you are installing Red Hat Linux 8.0 with this configuration, the installation may fail. This issue can be avoided in two ways. You can disable the MPS Table (via Advanced Options\MPS Table Mode option) prior to the install and re-enable upon completion. Alternatively, you can download an updated Red Hat 8.0 installation diskette image from the HP website. Please read the RTF card that came with your system and/or processor or check the HP website for more information. This issue only affects the installation process of Red Hat 8.0 and does not affect any other version of Linux."</ul></li></ul>]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2003.03.25" revision="" type_of_change="1" />
+      <revision_enhancements_xlate lang="en">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Added support for the following:
+<ul><li>Latest version of ServerWorks chipset.</li>
+<li>Latest Intel Xeon processors.</li>
+<li>New HP controllers.</li>
+<li>Microsoft Windows Server 2003.</li></ul>]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[以下のサポートが追加されました。
+<ul><li>最新バージョンのServerWorksチップセット</li>
+<li>最新のIntel Xeonプロセッサ</li>
+<li>新しいHP コントローラ</li>
+<li>Microsoft Windows Server 2003</li></ul>]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated to resolve some USB issues.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[いくつかのUSB問題を解決するためにアップデートされました。]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2003.01.31" revision="" type_of_change="1" />
+      <revision_enhancements_xlate lang="en">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Added support for the ProLiant DL380 G3 with 533MHz FSB Processors.]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[ProLiant DL380 G3 533MHz FSB プロセッサ付きのサポートが追加されました。]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated the following:
+<ul><li>Resolved a potential reboot issue with Compaq 5300 Array controller installed in a Hot-Plug PCI slot.</li>
+<li>Allocated additional resources to PCI cards that request more than 128 MB of PCI prefetchable memory.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[以下がアップデートされました。
+<ul><li>Compaq 5300 アレイ コントローラがホットプラグ PCIスロットにある場合の潜在的な再起動の問題が解決されました。</li>
+<li>128MB以上のPCI プリフェッチ メモリを必要とするPCIカードへの追加リソースが割り当てられました。]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2003.01.08" revision="" type_of_change="1" />
+      <revision_fixes_xlate lang="en">
+	<revision_fixes_xlate_part>
+	  <![CDATA[Updated to fix issue on certain system boards where a blue screen would occur under Windows 2000 with a message indicating "The ACPI BIOS in this system is not fully compliant with the ACPI specification."
+
+Due to this potential problem on certain system boards, HP recommends that users upgrade to the 01/08/2003 ROM or newer, and not run any previous System ROM Versions on these platforms.]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+	<revision_fixes_xlate_part>
+	  <![CDATA[特定のシステム ボードで発生するWindows 2000が、メッセージ"The ACPI BIOS in this system is not fully compliant with the ACPI specification."
+を表示してブルースクリーンになる問題を解決するためにアップデートされました。
+
+特定のシステム ボードでのこの潜在的な問題のため、HPでは、ROMを01/08/2003またはそれ以降にアップグレード、以前のシステムROMバージョンをこれらのプラットフォームで使用しないことをお勧めします。]]>
+	</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2002.09.10" revision="" type_of_change="0" />
+      <revision_enhancements_xlate lang="en">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[Initial ROM Release to support the ProLiant DL380 G3.]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+	<revision_enhancements_xlate_part>
+	  <![CDATA[ProLiant DL380 G3をサポートする最初のROMリリースです。]]>
+	</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+  </revision_history>
+  <sw_keys>
+    <sw_keys_and>
+      <sw_key name="P29">
+	<sw_key_expectedpath>firmware:system</sw_key_expectedpath>
+      </sw_key>
+    </sw_keys_and>
+  </sw_keys>
+  <prerequisites>
+    <supported_operating_systems>
+      <supported_operating_system platform="nt" major="5" minor="2" sr="OEM" />
+      <supported_operating_system platform="nt" major="5" minor="1" sr="OEM" />
+      <supported_operating_system platform="nt" major="5" minor="0" sr="OEM" />
+      <supported_operating_system platform="nt" major="4" minor="0" sr="OEM" />
+    </supported_operating_systems>
+    <supported_devices />
+    <required_diskspace size_kb="1000" />
+  </prerequisites>
+  <installation>
+    <install>
+      <install_caps silent="yes" needuseracct="no" />
+      <command>CPQSETUP.EXE</command>
+      <command_params></command_params>
+      <reboot_required value="yes" />
+    </install>
+    <uninstall>
+      <uninstall_caps silent="no" />
+      <command></command>
+      <command_params></command_params>
+      <reboot_required value="no" />
+    </uninstall>
+  </installation>
+</cpq_package>
+
