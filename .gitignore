@@ -3,3 +3,9 @@ __pycache__/
 rom.bin
 out.bin
 *.orig
+
+# downloaded font cache (tools/get_unifont.py)
+tools/.cache/
+
+# build outputs
+build/

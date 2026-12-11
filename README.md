@@ -1,6 +1,7 @@
 # DL380
 
-HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现代化改造工具/方案。
+HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现代化改造工具/方案，
+以及一个**可构建的中文化 BIOS 补丁**。
 
 ## 仓库内容
 
@@ -8,32 +9,73 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 |---|---|
 | `cp005041.exe` / `cp005041/` | BIOS SoftPaq **CP005041**：System ROM **P29**（2004-09-15），`CPQP2901.92F` |
 | `cp023366.exe` / `cp023366/` | iLO SoftPaq **CP023366**：iLO **1.96**（2014-04-30），`ilo196.bin` |
-| `tools/` | 纯 Python 解析/解包/重打包工具 + 回归测试 |
+| `build.sh` | 一键构建中文化 BIOS + 自检 + 预览图 |
+| `tools/` | 纯 Python 解析/解包/重打包/中文化工具 + 回归测试 |
+| `cjk/` | 中文化词表与 `MESSAGES` 对照（可直接改） |
+| `docs/CHINESE.md` | **中文化方案**：可行性、机制、容量约束、验证方式 |
 | `docs/FINDINGS.md` | 已逆向出的格式、偏移、校验值（全部已验证） |
 | `docs/MODERNIZATION.md` | 现代化改造的思路、可行性与执行顺序 |
+| `NOTICE.md` | 第三方素材与字体许可（GNU Unifont，含字体例外） |
 
 ## 快速开始
 
 ```bash
+# 中文 BIOS：自检 → 裁剪其他语言 → 烤入汉字 → 重新打包 → 渲染预览
+./build.sh
+
+# 只跑自检（48 项，不需要字体文件）
+./build.sh --check
+
 # 把 BIOS 容器解成 1 MiB 原始镜像（PKWARE DCL 解压，自动校验 CRC）
 python3 tools/cpqrom.py cp005041/CPQP2901.92F rom.bin
 
 # iLO 镜像结构概览（只读，不修改）
 python3 tools/ilo_image.py cp023366/ilo196.bin
 
-# 回归测试（10 项，含逐字节往返校验）
+# 生成 iLO 的 CLP / XML 配置脚本
+python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
+
+# 生成带固件负载的 DOS 启动盘镜像
+python3 tools/mkflash.py --freedos freedos.img \
+    --payload CPQP2901.92F build/CPQP2901.92F.cn \
+    --flasher FLASH.BAT --out build/flash.img
+
+# 回归测试
 python3 -m unittest discover -s tools -v
+python3 tools/selftest.py
 ```
 
 `tools/cpqrom.py` 的输出镜像 SHA-256 为
 `88189508809a57c9fbc50afe13c7646f55fd6ea7298cbe0510df2737cec73314`。
 
-## 三个核心结论
+![中文 POST 预览](docs/img/chinese-post-preview.png)
+
+## 四个核心结论
 
 1. **BIOS 不是加密的**，是 PKWARE Data Compression Library 压缩的 16 × 64 KB
    容器（证据：`cqsfbase.dll` 里的 PKWARE 版权字符串）。已完整解出并可
    **逐字节无损重建**，修改后也能重新打包通过 CRC。
-2. **iLO 1.96 是签名镜像**，引导块有 “Image validated” 逻辑，且 iLO 1 没有
-   恢复开关——只做自动化刷写，不做二进制修改。
-3. 这台机器是**纯 32 位**平台：Debian 12 i386 是现实上限；
+2. **中文化可行，而且是纯数据补丁**。POST 全部走 INT 10h AH=0Eh，字形来自
+   ATI VGA ROM 内 `0x8C6F2` 的 256×8×16 字符发生器。删掉 FR/IT/DE/ES 后，
+   码位 0x80–0xFF 成为死数据，回收成 **64 个"双格拼接"的 16×16 汉字**，
+   不改一行动画代码。详见 `docs/CHINESE.md`。
+3. **iLO 1.96 是签名镜像**，引导块有 “Image validated” 逻辑，且 iLO 1 没有
+   恢复开关——只做自动化刷写，不做二进制修改。但**配置**完全可脚本化
+   （CLP/XML），见 `tools/ilo_config.py`。
+4. 这台机器是**纯 32 位**平台：Debian 12 i386 是现实上限；
    想要现代启动体验，用 **iPXE 链式引导**，不要动 BIOS。
+
+## 中文化实现一览
+
+| 环节 | 做法 | 产物 |
+|---|---|---|
+| 删除其他语言 | 4 张语言表的非英语记录**重定向到英文块**，块清零 | `tools/bios_l10n.py` |
+| 汉字入字库 | 每个汉字拆成左/右两个 8×16 半字形，占用相邻的两个码位 | `tools/fontpatch.py` |
+| 字符串改写 | 中英混排，逐条比对原始长度，装不下就跳过并报明 | `tools/build_cn.py` |
+| 字形来源 | GNU Unifont 15.0.06 16px 点阵，按需下载、不提交 | `tools/get_unifont.py` |
+| 验证 | 48 项断言 + 从产物字节直接渲染屏幕 | `tools/selftest.py`、`tools/render_screen.py` |
+| 刷写介质 | 1.44 MB 启动盘：payload + AUTOEXEC + SHA256 | `tools/mkflash.py` |
+
+**能力边界**：字库只有 0x80–0xFF 共 128 个码位，因此单次构建最多 64 个汉字；
+本次实际用了 49 个，覆盖内存自检、CPU 信息、错误提示等核心屏。要支持完整
+菜单，需要第二套字库页或改代码中的字符串立即数，见 `docs/CHINESE.md` 第 9 节。

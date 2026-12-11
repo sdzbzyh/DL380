@@ -1,0 +1,21 @@
+offset,english,chinese,encoded_bytes,available,fits
+0x3c3a0,CPU Diagnostic,CPU 诊断,8,15,yes
+0x3c3ed,XXXXX MB Initialized / ,XXXXX MB 已初始化 / ,20,24,yes
+0x3c405,XXXXX MB Tested / ,XXXXX MB 已测试 / ,18,19,yes
+0x3c418,XXXXX MB OK / ,XXXXX MB 良 / ,14,15,yes
+0x3c427,XXXXX MB Detected,XXXXX MB 已检测,15,18,yes
+0x3c439,Initializing Memory - Please Wait,正在初始化内存 - 请稍候,23,34,yes
+0x3c45b,Errors Detected - ESC to Exit,检测到错误 - ESC 退出,21,30,yes
+0x3c479,    Not Installed,    未安装,10,18,yes
+0x3c48b,    Installed,    已安装,10,14,yes
+0x3c499,Indeterminate Size,容量未知,8,19,yes
+0x3c4ac,Disabled,已禁用,6,9,yes
+0x3c4b5,                         Testing Memory...,                         正在测试内存...,40,43,yes
+0x3c4e0,                    Initializing Memory...,                    正在初始化内存...,37,43,yes
+0x3c50b, Installed, 已安装,7,11,yes
+0x3c516, Proc X :, CPU X :,8,10,yes
+0x3c520,Status   Slot         CPU Information,状态     插槽         CPU 信息,30,38,yes
+0x3c546,         Using X Processor,         使用 X 个处理器,24,27,yes
+0x38000,"Diagnostic Utility, Version 2.02a
+Copyright 1982, 2002 Hewlett-Packard Development Group, L.P. ","诊断工具 版本 2.02a
+Copyright 1982, 2002 Hewlett-Packard开发集团 L.P.",70,97,yes

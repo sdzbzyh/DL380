@@ -188,3 +188,54 @@ iPXE 的 `.iso`/`.img`，就能实现 PXE/HTTP/iSCSI 启动、脚本化部署，
 ThreadX V850 引导代码），固件签名且无恢复开关，改一个字节就可能变砖；
 而且算力也不够跑现代 TLS。正确做法是**在前面加一层反向代理**（第 2 节），
 而不是改固件。
+
+---
+
+## 5. 已落地的工具（本轮完成）
+
+| 工具 | 作用 | 验证 |
+|---|---|---|
+| `build.sh` | 一键构建中文化 BIOS（自检→裁剪语言→烤字→重打包→预览） | 48 项断言通过 |
+| `tools/bios_l10n.py` | 语言表枚举 / 裁剪 / 断言验证 | `verify` 无残留 |
+| `tools/fontpatch.py` | 汉字半字形烘焙 + VGA ROM 校验和重算 | 校验和归零 |
+| `tools/build_cn.py` | 中英混排改写 + 逐条长度检查 | 18/18 写入成功 |
+| `tools/get_unifont.py` | 按需下载 GNU Unifont（不提交） | 缓存 + SHA-256 |
+| `tools/mkflash.py` | 生成带 payload 的 DOS 启动盘镜像 | FAT12 卷可读回 |
+| `tools/ilo_config.py` | iLO 1.96 配置即代码（CLP + LOCFG XML + 校验脚本） | 生成三份产物 |
+| `tools/render_screen.py` | 从构建产物字节渲染屏幕（离线验证） | 见 `docs/img/` |
+
+### 5.1 刷写链路的实际操作顺序
+
+```bash
+./build.sh                                  # 得到 build/CPQP2901.92F.cn
+python3 tools/get_unifont.py                # 若首次构建
+python3 tools/mkflash.py --freedos freedos.img \
+    --payload CPQP2901.92F build/CPQP2901.92F.cn \
+    --flasher FLASH.BAT --out build/flash.img
+# 写入 U 盘（或 iLO 虚拟软驱挂载）
+dd if=build/flash.img of=/dev/sdX bs=512 conv=fsync
+```
+
+`FLASH.BAT` 需要填入 P29 包实际使用的刷写命令（`cpqsetup.exe` 的
+DOS 侧入口或 EROMPAQ 命令行）。`mkflash.py` 只负责介质构造，
+不替你猜命令行。
+
+### 5.2 iLO 配置即代码
+
+```bash
+python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
+ssh Administrator@<ilo-ip> < build/ilo/config.clp     # 写入
+ssh Administrator@<ilo-ip> < build/ilo/verify.clp     # 读回核对
+```
+
+CLP 只覆盖 iLO 1.x 实际支持的字段：`/map1/nic1`（网络，改完自动复位）、
+`/map1/config`（`idletimeout`、`oemhp_rcconfig`）、
+`/map1/accounts/*`、`/map1/oemhp_vm/*`（虚拟媒体，URL ≤ 80 字符）。
+
+### 5.3 中文化的风险与后续
+
+* 现阶段只能放 **64 个不同汉字**（0x80–0xFF 共 128 码位 ÷ 2），本次用 49 个；
+* 菜单条目是代码里直接压栈的立即数（`b8 xx xx` + `e8 call`），
+  要汉化菜单得逐处改立即数，属于第二阶段；
+* 若需要整套字库，0x224F8 起有 86.8 KB 空洞，但需要先确定 VGA ROM 运行时的
+  段地址和字形表指针，风险较高。
