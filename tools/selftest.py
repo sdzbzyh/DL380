@@ -53,10 +53,16 @@ def main():
     bios_l10n.strip(stripped)
     check("strip leaves no non-English record",
           not bios_l10n.verify(stripped), bios_l10n.verify(stripped))
-    check("English block untouched",
-          stripped[0x3C200:0x3C400] == img[0x3C200:0x3C400])
-    check("localised blocks blank",
-          not any(stripped[0x3C400:0x3CE00]))
+    check("strip touches only the four language tables",
+          sum(1 for i in range(len(img)) if stripped[i] != img[i]) == 20)
+    check("English strings untouched",
+          stripped[bios_l10n.ENGLISH_START:bios_l10n.ENGLISH_END] ==
+          img[bios_l10n.ENGLISH_START:bios_l10n.ENGLISH_END])
+    check("structure data untouched",
+          stripped[0x3C561:0x3C5E0] == img[0x3C561:0x3C5E0])
+    check("no reachable text uses 0x80-0xFF",
+          bios_l10n.reachable_high_bytes(stripped) == [],
+          bios_l10n.reachable_high_bytes(stripped))
 
     print("font")
     f = fontpatch
@@ -86,6 +92,23 @@ def main():
         check("English help line intact",
               b"<Enter> to Select Item" in bytes(data[0x38000:0x38200]))
         check("at least 40 glyphs baked", len(mapping) >= 40, len(mapping))
+        # every rewritten slot must keep exactly one NUL at the original offset
+        bad = []
+        for off, orig, _cn in __import__("build_cn").MESSAGES:
+            room = len(orig) + 1
+            slot = bytes(data[off:off + room])
+            if slot[-1] != 0 or 0 in slot[:-1]:
+                bad.append(hex(off))
+        check("all localised slots keep their terminator", not bad, bad)
+        # nothing outside the message slots + font + tables changed
+        allowed = [(0x38000, 0x380B6), (0x3C3A0, 0x3C5A0),
+                   (0x8C6F2, 0x8D6F2), (0x8A005, 0x8A006),
+                   (0x9E300, 0x9F000)]
+        stray = [i for i in range(len(img))
+                 if data[i] != img[i]
+                 and not any(lo <= i < hi for lo, hi in allowed)]
+        check("no writes outside the intended areas", not stray,
+              [hex(x) for x in stray[:6]])
         # every baked half must differ from the stock accented glyph it replaced
         for ch, (l, r) in list(mapping.items())[:5]:
             check(f"{ch} left half overwritten",

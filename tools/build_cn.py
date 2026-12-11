@@ -96,11 +96,18 @@ def load_image(path: str) -> bytearray:
 def build(stock_path: str, bdf_path: str, out_path: str, verbose: bool = True):
     data = load_image(stock_path)
 
-    # ---- stage 1: drop the localised blocks --------------------------------
+    # ---- stage 1: repoint the four language tables at English ---------------
     bios_l10n.strip(data)
     problems = bios_l10n.verify(data)
     if problems:
         raise SystemExit("language strip failed: " + "; ".join(problems))
+
+    # the glyph range must not be used by any still-reachable string
+    busy = bios_l10n.reachable_high_bytes(data)
+    if busy:
+        raise SystemExit(
+            "reachable text still uses glyph codes "
+            f"{[hex(b) for b in busy]}; refusing to overwrite them")
 
     # ---- stage 2: bake the Chinese half-glyphs -----------------------------
     rendered = [(off, orig, cn) for off, orig, cn in MESSAGES]
@@ -119,25 +126,30 @@ def build(stock_path: str, bdf_path: str, out_path: str, verbose: bool = True):
     # ---- stage 3: rewrite the English messages -----------------------------
     for off, orig, cn in rendered:
         room = len(orig) + 1                       # include the NUL
-        blob = fontpatch.encode(cn, mapping) + b"\x00"
-        if len(blob) > room:
+        text = fontpatch.encode(cn, mapping)
+        if len(text) + 1 > room:
             if verbose:
-                print(f"  skip {off:#07x}: {cn!r} needs {len(blob)} > {room} bytes")
+                print(f"  skip {off:#07x}: {cn!r} needs {len(text) + 1} > {room} bytes")
             continue
-        data[off:off + room] = blob + b"\x00" * (room - len(blob))
+        # The NUL must stay at the original position: the paginated index table
+        # at 0x9F000 addresses this area in 0x20-byte steps, so a string that
+        # ends early would make the next one start at the wrong offset.  Pad
+        # with spaces up to the original terminator and keep exactly one NUL.
+        data[off:off + room] = text + b" " * (room - len(text) - 1) + b"\x00"
         if verbose:
-            print(f"  {off:#07x} {orig!r} -> {cn!r} ({len(blob)}/{room} bytes)")
+            print(f"  {off:#07x} {orig!r} -> {cn!r} ({len(text) + 1}/{room} bytes)")
 
     # ---- banner: the handle-0 string has its own room until 0x380B6 --------
     off, orig = BANNER
     room = len(orig) + 1
-    blob = fontpatch.encode(BANNER_CN, mapping) + b"\x00"
-    if len(blob) <= room:
-        data[off:off + room] = blob + b"\x00" * (room - len(blob))
+    text = fontpatch.encode(BANNER_CN, mapping)
+    if len(text) + 1 <= room:
+        data[off:off + room] = text + b"\x00" * (room - len(text))
+        blob = text + b"\x00"
         if verbose:
             print(f"  {off:#07x} banner -> {BANNER_CN!r} ({len(blob)}/{room} bytes)")
     elif verbose:
-        print(f"  skip banner: needs {len(blob)} > {room} bytes")
+        print(f"  skip banner: needs {len(text) + 1} > {room} bytes")
 
     # ---- finish ------------------------------------------------------------
     fontpatch.fix_ati_checksum(data)

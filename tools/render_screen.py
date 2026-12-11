@@ -78,11 +78,15 @@ def main(argv):
         print(__doc__)
         return 2
     data = open(argv[1], "rb").read()
+    # Only the slots the firmware actually prints.  Stop at 0x3C561: the bytes
+    # after it are CPU module records and the now-unreachable French strings.
+    import bios_l10n
+    end = bios_l10n.ENGLISH_END
     blocks = [
-        (0x38000, 0xB6),      # handle 0: banner + help line
-        (0x3C3A0, 0x60),      # CPU diagnostic title + copyright
-        (0x3C3ED, 0x1E0),     # memory POST strings
+        (0x38000, 0xB6),                 # handle 0: banner + help line
     ]
+    for off, s in bios_l10n.strings(data, bios_l10n.ENGLISH_START, end):
+        blocks.append((off, len(s) + 1))
     img = render_blocks(data, blocks)
     img.save(argv[2])
     print("wrote", argv[2], img.size)
