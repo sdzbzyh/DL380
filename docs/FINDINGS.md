@@ -327,6 +327,25 @@ jne 0xF5101              ; 无效 -> 恢复链
 ```
 
 恢复介质是**软盘 `A:`**，所以 **iLO 虚拟软驱是合法入口**。
+
+IPL 模块（`0xD7383`）的完整消息表顺次排布，可据此确认启动设备只有四项：
+
+```
+0xD7383  CQTBT1                           IPL 模块标记
+0xD7391  CQHLIPL                          Hard-disk IPL
+0xD7399  CQHNIPL                          Network IPL
+0xD73A1  CQHIPL                           (第 3 个 IPL 变体)
+0xD73A8  Attempting Boot From             + 紧跟设备名（无分隔）：
+0xD73B6    Floppy Drive (A:)
+0xD73CB    Hard Drive (C:)
+0xD73DE    CD-ROM
+0xD73E5    NIC
+0xD73EA  ROMPAQ or DIAG disk found, Attempting Boot From Floppy Drive (A:)
+```
+
+设备名四个、没有第五个，再次印证 **P29 无 USB 引导**。
+`0xD73EA` 那句说明 BIOS 会**主动探测软盘上的 ROMPAQ 签名并优先从 A: 启动**，
+这也是虚拟软驱 + ROMPAQ 能在无人值守下生效的机制基础。
 `readme.txt` 也印证冗余 ROM 的存在（"On systems without redundant ROM,
 the current ROM image is backed up to `\cpqsystem\fwbackup\system`"）。
 

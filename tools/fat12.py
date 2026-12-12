@@ -128,6 +128,20 @@ class Volume:
                 used.add(c)
         return [c for c in range(2, self.cluster_count + 2) if c not in used]
 
+    def free_root_slot(self) -> int:
+        """Index of the first unused root-directory slot.
+
+        ``entries()`` stops at the end-of-directory marker (0x00), so it cannot
+        report the free slots that follow the last real entry -- which is
+        exactly where a new file has to go.  Walk the raw root directory here
+        instead: a 0x00 entry *is* the first free slot, because everything from
+        there on is unused.
+        """
+        for i in range(self.root_entries):
+            if self.data[self.root_off + i * 32] in (0x00, 0xE5):
+                return i
+        raise FatError("root directory is full")
+
     def write_file(self, path: str, payload: bytes, start_cluster: int | None = None) -> int:
         """Write/replace a file.  Returns the first cluster used.
 
@@ -167,13 +181,7 @@ class Volume:
         if entry:
             idx = entry[0]
         else:
-            idx = None
-            for i, e, n, x, attr, first, size in self.entries():
-                if n is None and e[0] == 0xE5:
-                    idx = i
-                    break
-            if idx is None:
-                idx = next(i for i, e, n, x, a, f, s in self.entries() if n is None and e[0] == 0)
+            idx = self.free_root_slot()
         off = self.root_off + idx * 32
         raw = bytearray(32)
         raw[0:8] = name.encode("latin-1").ljust(8)[:8]

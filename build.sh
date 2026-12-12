@@ -51,7 +51,13 @@ print(f"    {out}/CPQP2901.92F.cn ({len(packed)} bytes, round-trip verified)")
 PY
 
 echo "==> rendering the localised screen"
-python3 tools/render_screen.py "$OUT/cn.bin" "$OUT/screen.png"
+# The preview needs Pillow; the flashable artefacts above are already complete,
+# so a missing dependency here must not fail the build.
+if python3 -c "import PIL" 2>/dev/null; then
+  python3 tools/render_screen.py "$OUT/cn.bin" "$OUT/screen.png"
+else
+  echo "    skipped: Pillow is not installed (pip install Pillow to preview)"
+fi
 
 echo
 echo "done:"

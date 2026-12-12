@@ -10,9 +10,9 @@ provide, and writes your firmware payload plus a generated ``AUTOEXEC.BAT`` next
 to them::
 
     python3 tools/mkflash.py --freedos freedos.img \
-                          --payload build/CPQP2901.92F.cn \
-                          --flasher FLASH.BAT \
-                          --out build/flash.img
+                             --payload CPQP2901.92F build/CPQP2901.92F.cn \
+                             --flasher FLASH.BAT \
+                             --out build/flash.img
 
 Nothing is written to the payload itself; it is copied verbatim (the flasher is
 responsible for integrity).  A ``SHA256.TXT`` is generated next to it so the
@@ -61,7 +61,10 @@ def build(freedos_path: str, payloads, flasher: str, out_path: str,
 
     vol.write_file("AUTOEXEC.BAT", _autoexec(payloads, flasher).encode("ascii"))
 
-    vol.write_file(_flasher_name(flasher), flasher.encode("ascii"))
+    # ``flasher`` is normally the path of a DOS batch file to copy onto the
+    # medium.  A bare command name (no directory, not an existing file) is
+    # treated as inline text, which keeps ``--flasher "CPQP2901 /ALL"`` working.
+    vol.write_file(_flasher_name(flasher), _flasher_body(flasher))
 
     lines = []
     for name, source in payloads:
@@ -83,8 +86,37 @@ def build(freedos_path: str, payloads, flasher: str, out_path: str,
 
 
 def _flasher_name(flasher: str) -> str:
-    base = os.path.basename(flasher)
-    return base.upper()
+    """8.3 name for the flasher batch file that goes onto the medium.
+
+    An inline command line (``"CPQP2901 /ALL"``) has no filename of its own, so
+    it is wrapped in the conventional ``FLASH.BAT``.
+    """
+    if not os.path.isfile(flasher):
+        return "FLASH.BAT"
+    base = os.path.basename(flasher).upper()
+    stem, dot, ext = base.rpartition(".")
+    if not dot:
+        base = base + ".BAT"
+    if len(base) > 12 or not base.replace(".", "").isalnum():
+        raise SystemExit(
+            "flasher name %r is not a valid 8.3 DOS name; rename it "
+            "(e.g. FLASH.BAT) before building the medium" % base)
+    return base
+
+
+def _flasher_body(flasher: str) -> bytes:
+    """Contents of the flasher batch file that goes onto the medium.
+
+    A path to an existing file is copied verbatim (with DOS line endings).  Any
+    other string is taken as inline batch text, so an operator can pass
+    ``--flasher "CPQP2901 /ALL"`` without creating a file first.
+    """
+    if os.path.isfile(flasher):
+        with open(flasher, "rb") as fh:
+            data = fh.read()
+        return data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    text = flasher.rstrip("\r\n") + "\r\n"
+    return text.encode("ascii", "replace")
 
 
 def _autoexec(payloads, flasher: str) -> str:
