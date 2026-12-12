@@ -1,0 +1,1288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cpq_package version="2.0.1.0">
+  <filename>cp028976.exe</filename>
+  <divisions>
+    <division key="65">
+      <division_xlate lang="en">Networking</division_xlate>
+      <division_xlate lang="ja">ネットワーク</division_xlate>
+    </division>
+    <division key="6">
+      <division_xlate lang="en">Server</division_xlate>
+      <division_xlate lang="ja">サーバ</division_xlate>
+    </division>
+  </divisions>
+  <operating_systems>
+    <operating_system key="1134">
+      <operating_system_xlate>Microsoft Windows Server 2008 W32</operating_system_xlate>
+    </operating_system>
+  </operating_systems>
+  <products>
+    <product rom="A20"/>
+    <product rom="A17"/>
+    <product rom="I25"/>
+    <product rom="I25"/>
+    <product rom="I28"/>
+    <product rom="I21"/>
+    <product rom="A26"/>
+    <product rom="A19"/>
+    <product rom="I31"/>
+    <product rom="I27"/>
+    <product rom="I24"/>
+    <product rom="I30"/>
+    <product rom="I22"/>
+    <product rom="I29"/>
+    <product rom="I26"/>
+    <product rom="A15"/>
+    <product rom="A16"/>
+    <product rom="P65"/>
+    <product rom="P70"/>
+    <product rom="A18"/>
+    <product rom="P70"/>
+    <product rom="P73"/>
+    <product rom="P67"/>
+    <product rom="P62"/>
+    <product rom="P63"/>
+    <product rom="P71"/>
+    <product rom="P73"/>
+    <product rom="P68"/>
+    <product rom="P64"/>
+    <product rom="P80"/>
+    <product rom="J05"/>
+    <product rom="W07"/>
+    <product rom="J03"/>
+    <product rom="J01"/>
+    <product rom="P63"/>
+    <product rom="J02"/>
+    <product rom="P72"/>
+    <product rom="D22"/>
+    <product rom="W07"/>
+    <product rom="J04"/>
+    <product rom="J01"/>
+    <product rom="P69"/>
+    <product rom="A24"/>
+    <product rom="P98"/>
+    <product rom="J06"/>
+  </products>
+  <category key="2900095">
+    <category_xlate lang="en">Firmware - Network</category_xlate>
+    <category_xlate lang="ja">ファームウェア - ネットワーク</category_xlate>
+  </category>
+  <id product="8201" version="243afc19eb1243d59f6706ae66d1b887"/>
+  <name>
+    <name_xlate lang="en">HPE Broadcom NX1 Online Firmware Upgrade Utility for Windows Server 2008</name_xlate>
+    <name_xlate lang="ja">HPE Broadcom NX1オンラインファームウェアアップグレードユーティリティ for Windows Server 2008</name_xlate>
+  </name>
+  <alt_name>
+    <alt_name_xlate lang="en">HPE Broadcom NX1 Online Firmware Upgrade Utility for Windows Server 2008</alt_name_xlate>
+    <alt_name_xlate lang="ja">HPE Broadcom NX1オンラインファームウェアアップグレードユーティリティ for Windows Server 2008</alt_name_xlate>
+  </alt_name>
+  <version value="5.0.0.22" revision="" type_of_change="0"/>
+  <manufacturer_name>
+    <manufacturer_name_xlate lang="en">Hewlett Packard Enterprise</manufacturer_name_xlate>
+    <manufacturer_name_xlate lang="ja">Hewlett Packard Enterprise</manufacturer_name_xlate>
+  </manufacturer_name>
+  <languages langlist="en, ja">
+    <languages_xlate lang="en">English (US), Japanese</languages_xlate>
+    <languages_xlate lang="ja">英語（US）, 日本語</languages_xlate>
+  </languages>
+  <release_date year="2016" month="8" day="31" hour="0" minute="0" second="0"/>
+  <description>
+    <description_xlate lang="en">
+<![CDATA[This package contains the utilities and binaries for upgrading HPE ProLiant Broadcom NX1 Gigabit Ethernet NICs Boot code, PXE, UMP, NCSI, and CCM code running under Microsoft Windows Server 2008.]]>
+</description_xlate>
+    <description_xlate lang="ja">
+<![CDATA[このパッケージには、Microsoft Windows Server 2008で動作するHPE ProLiant Broadcom NX1 Gigabit Ethernet NICブートコード、PXE、UMP、NCS、およびCCMコードをアップグレードするための、ユーティリティおよびバイナリが含まれています。]]>
+</description_xlate>
+  </description>
+  <prerequisite_notes>
+    <prerequisite_notes_xlate lang="en">
+      <prerequisite_notes_xlate_part>
+<![CDATA[<p>This package requires the <em>HPE Broadcom 1Gb Driver for Windows Server 2008</em> be installed before firmware can be updated.</p>
+]]>
+</prerequisite_notes_xlate_part>
+    </prerequisite_notes_xlate>
+    <prerequisite_notes_xlate lang="ja">
+      <prerequisite_notes_xlate_part>
+<![CDATA[<p>This package requires the <em>HPE Broadcom 1Gb Driver for Windows Server 2008</em> be installed before firmware can be updated.</p>
+]]>
+</prerequisite_notes_xlate_part>
+    </prerequisite_notes_xlate>
+  </prerequisite_notes>
+  <installation_notes>
+    <installation_notes_xlate lang="en">
+      <installation_notes_xlate_part>
+<![CDATA[Download the Smart Component to a directory on your hard drive and change to that directory. The downloaded file is a self-extracting executable with a filename based on the Smart Component Number. 
+<P>From that drive and directory, execute the downloaded file. 
+<P>Click the "Install" button to proceed with the installation. </P>
+<P>Network connectivity may stop during the upgrade process and may need to be restarted after completion.</P>]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+    <installation_notes_xlate lang="ja">
+      <installation_notes_xlate_part>
+<![CDATA[Smartコンポーネントをハードディスクドライブにダウンロードし、そのディレクトリに移動します。 ダウンロードしたファイルは、Smartコンポーネント番号に基づくファイル名を持つ、自己解凍型の実行ファイルです。 
+<P>そのドライブのディレクトリから、ダウンロードしたファイルを実行します。 
+<P>[インストール]ボタンをクリックして、インストールを開始します。 </P>
+<P>アップグレード中はネットワーク接続が停止し、完了後は再起動が必要になります。</P>]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+  </installation_notes>
+  <availability_notes/>
+  <documentation_notes>
+    <documentation_notes_xlate lang="en">
+      <documentation_notes_xlate_part>
+<![CDATA[<p>This software package contains combo image v17.4.41&nbsp;with the following firmware versions:<br />
+&nbsp;</p>
+
+<table border="1" cellpadding="2">
+	<tbody>
+		<tr>
+			<td><strong>NIC</strong></td>
+			<td><strong>Boot Code Version</strong></td>
+			<td><strong>PXE Version</strong></td>
+			<td><strong>NCSI Version</strong></td>
+			<td><strong>UEFI Version</strong></td>
+			<td><strong>CCM Version</strong></td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 330i Adapter (18D2)</td>
+			<td>1.65</td>
+			<td colspan="1" rowspan="5">17.2.1</td>
+			<td colspan="1" rowspan="5">1.3.16</td>
+			<td>n/a</td>
+			<td colspan="1" rowspan="5">17.2.0</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 4-port 331T Adapter</td>
+			<td>1.46</td>
+			<td>17.4.1</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 4-port 331i Adapter (3372)<br />
+			HP Ethernet 1Gb 4-port 331FLR Adapter<br />
+			HP Ethernet 1Gb 4-port 331i-SPI Adapter</td>
+			<td>1.46</td>
+			<td>n/a</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 332i Adapter (2133)</td>
+			<td>1.39</td>
+			<td>n/a</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 332T Adapter</td>
+			<td>1.39</td>
+			<td>17.4.1</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+    <documentation_notes_xlate lang="ja">
+      <documentation_notes_xlate_part>
+<![CDATA[<p>This software package contains combo image v17.4.41&nbsp;with the following firmware versions:<br />
+&nbsp;</p>
+
+<table border="1" cellpadding="2">
+	<tbody>
+		<tr>
+			<td><strong>NIC</strong></td>
+			<td><strong>Boot Code Version</strong></td>
+			<td><strong>PXE Version</strong></td>
+			<td><strong>NCSI Version</strong></td>
+			<td><strong>UEFI Version</strong></td>
+			<td><strong>CCM Version</strong></td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 330i Adapter (18D2)</td>
+			<td>1.65</td>
+			<td colspan="1" rowspan="5">17.2.1</td>
+			<td colspan="1" rowspan="5">1.3.16</td>
+			<td>n/a</td>
+			<td colspan="1" rowspan="5">17.2.0</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 4-port 331T Adapter</td>
+			<td>1.46</td>
+			<td>17.4.1</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 4-port 331i Adapter (3372)<br />
+			HP Ethernet 1Gb 4-port 331FLR Adapter<br />
+			HP Ethernet 1Gb 4-port 331i-SPI Adapter</td>
+			<td>1.46</td>
+			<td>n/a</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 332i Adapter (2133)</td>
+			<td>1.39</td>
+			<td>n/a</td>
+		</tr>
+		<tr>
+			<td>HP Ethernet 1Gb 2-port 332T Adapter</td>
+			<td>1.39</td>
+			<td>17.4.1</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+  </documentation_notes>
+  <revision_history>
+    <revision>
+      <version value="5.0.0.22" revision="" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses&nbsp;an issue where the server makes high speed fan noise&nbsp;after the&nbsp;PXE firmware on the adapter is updated to version 17.0.2.</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、アダプターのPXEファームウェアがバージョン17.0.2にアップデートされた後、サーバーが高速ファンの騒音を発する問題に対処します。</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="5.0.0.7" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses an issue where the server makes high speed fan noise&nbsp;after the&nbsp;PXE firmware on the adapter is updated to&nbsp; version 17.0.2.</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、アダプターのPXEファームウェアがバージョン17.0.2にアップデートされた後、サーバーが高速ファンの騒音を発する問題に対処します。</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="5.0.0.7" revision="" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses an Uncorrectable Machine Check Exception error reported in the Integrated Management Log in the iLO.</p>
+
+<p>This product addresses an issue where the IPv6 PXE boot entry may not show up in the &#39;One-Time Boot Menu&#39; under the &#39;System Utilities&#39; (F9 during POST).</p>
+
+<p>This product addresses an issue where the existing firmware present on the adapter is incorrectly reported.</p>
+
+<p>This product addresses an issue where&nbsp;the reported bootcode version is incorrect&nbsp;after the combo image is landed on the adapter.</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、iLOのインテグレーテッドマネジメントログで報告されたUncorrectable Machine Check Exceptionエラーに対処します。</p>
+
+<p>この製品は、IPv6 PXEブートエントリーが「システムユーティリティ」(POST中にF9)の「ワンタイムブートメニュー」に表示されないことがある問題に対処します。</p>
+
+<p>この製品は、アダプター上に存在する既存のファームウェアが誤って報告される問題に対処します。</p>
+
+<p>この製品は、アダプターにコンボイメージが置かれた後に報告されたブートコードバージョンが正しくない問題に対処します。</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="5.0.0.1" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses an issue where&nbsp;Gen8 systems with a HP Ethernet 1Gb 4-port 331i Adapter LOM&nbsp;can no longer PXE boot after a firmware update.</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、 HP Ethernet 1Gb 4ポート331i アダプターLOM を備えたGen8サーバーが ファームウェアをアップデート後にPXEブートできなくなった問題に対処します。</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="5.0.0.1" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This product provides improved handling of directory names with embedded spaces.
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[この製品は、内蔵スペースでのディレクトリ名の改善された処理を提供します。
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.17" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This product now supports only Broadcom NX1 devices. NX2 devices are now supported by “HP QLogic NX2 Online Firmware Upgrade Utility for Windows Server 2008.”]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[この製品は、Broadcom NX1デバイスをのみをサポートします。 NX2デバイスは、現在、「HP QLogic NX2オンラインファームウェアアップグレードユーティリティ for Windows Server 2008」でサポートされています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This product addresses an issue where the sideband traffic on the second port stops after a system warm reboot when both ports are enabled for transmit and the first port is linked down.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[この製品は、両方のポートが送信のために有効で、第1ポートがリンクダウンの場合、第2ポート上の側波帯トラフィックがシステムのウォームリブート後に停止する問題に対処します。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.13" revision="C" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses&nbsp;the following issues seen on HP FlexFabric 20Gb 2-port 630FLB Adapter:</p>
+
+<ul>
+	<li>
+	<p>Fixes an issue where the Boot from SAN in Legacy mode fails (hang observed during OS boot) because the FCoE ROM doesn&#39;t correctly honor the link status set by the Virtual Connect Manager.</p>
+	</li>
+	<li>
+	<p>Fixes an issue where UEFI FCoE boot path sends false notification to MFW (Management Firmware) about the virtual function link change which eventually results in a deadlock with virtual link down.</p>
+	</li>
+	<li>
+	<p>Fixes an issue where the fallback Boot from SAN fails even though each port is mapped to different Virtual Connect Bays and only one of the bays is powered off.</p>
+	</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、HP FlexFabric 20Gb 2ポート 630FLBアダプターで見られる次の問題に対処します：</p>
+
+<ul>
+	<li>
+	<p>FCoE ROMがVirtual Connect Managerによって設定されたリンクステータスを正しく尊重しないため、レガシーモードでのSAN環境からのブートが失敗する問題を修正します。</p>
+	</li>
+	<li>
+	<p>最終的に仮想リンクダウンをともなうデッドロックを生じる仮想機能リンク変更について、UEFI FCoEブートパスがMFW (Management Firmware)へ誤った通知を送る問題を修正します。</p>
+	</li>
+	<li>
+	<p>各ポートが異なるVirtual Connectベイにマップされ、ベイの1つのみが電源をオフにされても、SAN環境からのフォールバックブートが失敗する問題を修正します。</p>
+	</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.13" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>This product addresses an issue where FCoE connections can be lost when improving the synchronization of the Data Communication Channel (DCC) link status with the Virtual Connect module.</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<p>この製品は、Virtual ConnectモジュールとのData Communication Channel (DCC)リンクステータスの同期を改善するときに、FCoE接続が失われることがある問題に対処します。</p>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.13" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This product contains updated NCSI firmware (v1.3.5) that increases the number of multicast MAC address filters that can be supported from 2 to 8.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[この製品は、2から8にサポートすることができるマルチキャストMACアドレスフィルターの数を増やす、アップデートされたNCSIファームウェア（v1.3.5）を含んでいます。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.12" revision="" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[The bootcode in this product for 578xx devices now correctly reports thermal data.<br />
+<br />
+The updated iSCSI&nbsp;firmware&nbsp;addresses an issue where the&nbsp;iSCSI interface fails to acquire a&nbsp;Dynamic Host Configuration Protocol (DHCP) IP address from a&nbsp;server with a host name and root path longer than 32 characters.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[578xxデバイスのためのこの製品のブートコードは、温度データを正しくレポートします。<br /> <br />
+ アップデートされたiSCSI ファームウェア は、32文字を超えるホスト名およびrootパスの サーバーから、iSCSIインターフェイスが動的ホスト構成プロトコル(DHCP)IPアドレスを取得することに失敗する問題に対処しています]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.1.11" revision="" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component no longer installs Comprehensive Configuration Management (CCM) firmware on devices that don&rsquo;t support CCM. The component will also remove any existing CCM firmware from devices that don&rsquo;t support it. Having CCM firmware installed on devices that don&rsquo;t support it can cause the server to fail to boot.<br />
+<br />
+This component no longer fails to correctly install updates on adapters with connection names that exceed 80 characters in length.<br />
+<br />
+This component contains updated boot code for Broadcom 5719 chipset based adapters to correct an issue which results in the device disappearing from the list of PCIe devices after system boot.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、Comprehensive Configuration Management (CCM)ファームウェアをCCMをサポートしないデバイスにインストールしなくなりました。 また、コンポーネントは、CCMをサポートしないデバイスから既存のCCMファームウェアを削除します。 CCMをサポートしないデバイス上にインストールされたCCMファームウェアがあると、サーバーがブートに失敗する原因になることがあります。<br /> <br /> このコンポーネントは、80文字を超える接続名を持つアダプター上に正しく更新をインストールすることができます。<br /> <br /> このコンポーネントは、システムブート後にPCIeデバイスリストからデバイスが消える問題を修正するために、Broadcom 5719チップセットベースのアダプター用のアップデートされたブートコードを含みます。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.0.32" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component now supports the following network adapters:
+<ul>
+ <li>
+  HP FlexFabric 20Gb 2-port 630FLB Adapter</li>
+ <li>
+  HP FlexFabric 20Gb 2-port 630M Adapter</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、以下のネットワークアダプターをサポートします。
+<ul>
+ <li>
+  HP FlexFabric 20Gb 2ポート 630FLB アダプター</li>
+ <li>
+  HP FlexFabric 20Gb 2ポート 630M アダプター</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.0.32" revision="" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[CCM:
+<ul>
+ <li>
+  This component addresses an issue where certain adapters may become non-functional when they are updated with the Comprehensive Configuration Management (CCM) firmware using this firmware update utility. This component now prevents landing of the CCM firmware on adapters that do not support CCM.</li>
+</ul>
+<p>
+ FCoE/iSCSI:</p>
+<ul>
+ <li>
+  A system hang seen during the early phase of storage ROM initialization on some platforms has been addressed.</li>
+ <li>
+  The firmware has been updated to use indirect accesses to address a boot failure seen when large Base Address Register (BAR) is enabled in the system BIOS.</li>
+</ul>
+<p>
+ Bootcode: </p>
+<ul>
+ <li>
+  This image addresses an issue where a 5719 chipset device reports &ldquo;no firmware running&rdquo; when an inbox driver is used.</li>
+</ul>
+<p>
+ NCSI:</p>
+<ul>
+ <li>
+  This image addresses an issue where a Keyboard, Video and Mouse (KVM) session times out when a power cycle loop is performed for a long duration on a system with a Broadcom 5717/5719 chipset device.</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[CCM:
+<ul>
+ <li>
+  このコンポーネントは、このファームウェアアップデートユーティリティを使用してComprehensive Configuration Management (CCM)ファームウェアでアップデートされたときに、特定のアダプターが機能しなくなることがある問題を解決します。 このコンポーネントは、現在、CCMをサポートしていないアダプターでのCCMファームウェアのランディングを防ぎます。</li>
+</ul>
+<p>
+ FCoE/iSCSI:</p>
+<ul>
+ <li>
+  いくつかのプラットフォーム上でストレージROM初期化の初期段階の間に見られたシステムハングアップが対処されました。</li>
+ <li>
+  ラージBase Address Register（BAR）がシステムBIOSで有効にされている場合、ブート障害に対処するために間接的なアクセスを使用するようにファームウェアが更新されました。</li>
+</ul>
+<p>
+ Bootcode: ?</p>
+<ul>
+ <li>
+  インボックスドライバーが使われる場合、このイメージは、5719チップセットデバイスが“no firmware running”をレポートする問題に対処します。</li>
+</ul>
+<p>
+ NCSI:</p>
+<ul>
+ <li>
+  Broadcom 5717/5719チップセットデバイスを持つシステムで電源再投入の繰り返しが長期間実行される場合、このイメージは、キーボード、ビデオおよびマウス(KVM)セッションがタイムアウトする問題に対処します。</li>
+</ul>
+]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.0.22" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This FCoE firmware version addresses an FCoE ROM boot failure to establish connection with FCoE fabric in a certain configuration seen with version 7.8.17.<br />
+<br />
+This FCoE firmware prevents a slowdown in boot time (~8 secs) and a VLAN discovery failure caused by the discovery logic of the FCoE ROM.<br />
+<br />
+This iSCSI firmware addresses an iSCSI ROM Challenge Handshake Authentication Protocol (CHAP) failure seen with version 7.8.24.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このFCoEファームウェアのバージョンは、バージョン7.8.17で見られた特定の構成でFCoE ROMブート時にFCoEファブリックとの接続を確立することに失敗する問題に対処します。<br /> <br /> このFCoEファームウェアは、ブート時間（?8秒）のスローダウンおよびFCoE ROMの検出ロジックに起因するVLAN検出障害を防ぎます。<br /> <br /> このiSCSIファームウェアは、バージョン7.8.24で見られたiSCSI ROM Challenge Handshake Authentication Protocol (CHAP)障害に対処します。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="4.0.0.22" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This software now supports the following network adapters:
+<ul>
+ <li>
+  HP Ethernet 10Gb 2-port 533FLR-T Adapter</li>
+ <li>
+  HP FlexFabric 10Gb 2-port 534FLB Adapter</li>
+ <li>
+  HP FlexFabric 10Gb 2-port 534FLR-SFP+ Adapter</li>
+ <li>
+  HP FlexFabric 10Gb 2-port 534M Adapter</li>
+ <li>
+  HP StoreFabric CN1100R Dual Port Converged Network Adapter</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このソフトウェアは、以下のネットワークアダプターをサポートします。
+<ul>
+ <li>
+  HP Ethernet 10Gb 2ポート 533FLR-T アダプター</li>
+ <li>
+  HP FlexFabric 10Gb 2ポート 534FLB アダプター</li>
+ <li>
+  HP FlexFabric 10Gb 2ポート 534FLR-SFP+ アダプター</li>
+ <li>
+  HP FlexFabric 10Gb 2ポート 534M アダプター</li>
+ <li>
+  HP StoreFabric CN1100R Dual Port Converged Network Adapter</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="3.1.1.22" revision="" type_of_change="2"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains updated firmware for the following adapters:
+<ul>
+ <li>
+  HP Ethernet 1Gb 2-port 330i Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331FLR Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331i Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331i-SPI Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331T Adapter</li>
+ <li>
+  HP Ethernet 1Gb 2-port 332i Adapter</li>
+ <li>
+  HP Ethernet 1Gb 2-port 332T Adapter</li>
+</ul>
+<br />
+This firmware corrects a potential NMI which can occur under heavy network stress.<br />
+<br />
+<br />
+This component contains an updated Managed Boot Agent (MBA) for the HP NC532m Dual Port 10GbE Multifunction BL-c Adapter which addresses an issue where the Media Access Control (MAC) address for port 1 incorrectly shows all zeroes. ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、以下のアダプターのアップデートされたファームウェアを含みます。
+<ul>
+ <li>
+  HP Ethernet 1Gb 2ポート 330i アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331FLR アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331i アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331i-SPI アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331T アダプター</li>
+ <li>
+  HP Ethernet 1Gb 2ポート 332i アダプター</li>
+ <li>
+  HP Ethernet 1Gb 2ポート 332T アダプター</li>
+</ul>
+<br /> このファームウェアは、重いネットワークストレスの下で起こることがある潜在的なNMIを修正します。<br /> <br /> <br /> このコンポーネントは、ポート1のメディアアクセスコントロール(MAC)アドレスが間違ってすべてゼロを示す問題に対処するHP NC532mデュアルポート10GbEマルチファンクション BL-cアダプターの更新されたManaged Boot Agent (MBA)を含みます。 ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="3.1.1.21" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains an updated Managed Boot Agent (MBA) for the HP NC532m Dual Port 10GbE Multifunction BL-c Adapter which addresses an issue where the Media Access Control (MAC) address for port 1 incorrectly shows all zeroes.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、ポート1のメディアアクセスコントロール(MAC)アドレスが間違ってすべてゼロを示す問題に対処するHP NC532mデュアルポート10GbEマルチファンクション BL-cアダプターの更新されたManaged Boot Agent (MBA)を含みます。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="3.1.1.21" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component now supports the HP&nbsp;Ethernet 10Gb 2-port 530T Adapter.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、HP Ethernet 10Gb デュアルポート 530Tアダプターをサポートします。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component addresses an issue where the utility failed to update the firmware if both &ldquo;silent&rdquo; and &ldquo;force&rdquo; modes are used.<br />
+<br />
+This component addresses an issue where the firmware upgrade utility fails when running in &ldquo;silent&rdquo; mode.<br />
+<br />
+This component addresses an issue where an intermittent firmware upgrade failure is reported on the HP Ethernet 1Gb 4-port 331T Adapter soon after a NIC reset.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、“silent” および “force” モードの両方が使われた場合に、ユーティリティがファームウェアの更新に失敗する問題に対応します。<br /> <br /> このコンポーネントは、“silent” モードで実行された場合に、ファームウェアアップグレードユーティリティが失敗する問題に対応します。<br /> <br /> このコンポーネントは、NICリセット後すぐにHP Ethernet 1Gb 4ポート 331Tアダプターで断続的なファームウェアアップグレード障害が報告される問題に対応します。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="3.1.0.10" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This software now supports the HP Ethernet 1Gb 4-port 331i-SPI Adapter.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このソフトウェアは、HP Ethernet 1Gb 4ポート 331i-SPIアダプターをサポートします。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="3.1.0.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+ <p>
+  This software now supports firmware updates for the following network adapters:</p>
+ <ul>
+  <li>
+   HP Ethernet 1Gb 2-port 330i Adapter</li>
+  <li>
+   HP Ethernet 1Gb 2-port 332T Adapter</li>
+  <li>
+   HP Ethernet 10Gb 2-port 530SFP+ Adapter</li>
+ </ul>
+
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+ <p>
+  このソフトウェアは、以下のネットワークアダプターのファームウェアアップデートをサポートします。</p>
+ <ul>
+  <li>
+   HP Ethernet 1Gb デュアルポート 330i アダプター</li>
+  <li>
+   HP Ethernet 1Gb デュアルポート 332T アダプター</li>
+  <li>
+   HP Ethernet 10Gb デュアルポート 530SFP+ アダプター</li>
+ </ul>
+
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="3.0.1.6" revision="B" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Updated PXE/MBA firmware for the 530FLB, 530M, and 530FLR to address a potential hang during PXE boot on a heavily loaded network.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[高負荷状態のネットワーク上でのPXEブートの潜在的なハングアップに対処するために、530FLB、530M、および530FLR用PXE/MBAファームウェアをアップデートしました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="3.0.1.6" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<p>
+ This software now supports firmware updates for the following network adapters:</p>
+<ul>
+ <li>
+  HP Ethernet 1Gb 4-port 331FLR Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331i Adapter</li>
+ <li>
+  HP Ethernet 1Gb 4-port 331T Adapter</li>
+ <li>
+  HP Flex-10 10Gb 2-port 530FLB Adapter</li>
+ <li>
+  HP Ethernet 10Gb 2-port 530FLR-SFP+ Adapter</li>
+ <li>
+  HP Flex-10 10Gb 2-port 530M Adapter</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<p>
+ このソフトウェアは、以下のネットワークアダプターのファームウェアアップデートをサポートします。</p>
+<ul>
+ <li>
+  HP Ethernet 1Gb 4ポート 331FLR アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331i アダプター</li>
+ <li>
+  HP Ethernet 1Gb 4ポート 331T アダプター</li>
+ <li>
+  HP Flex-10 10Gb デュアルポート 530FLB アダプター</li>
+ <li>
+  HP Ethernet 10Gb デュアルポート 530FLR-SFP+ アダプター</li>
+ <li>
+  HP Flex-10Gb デュアルポート 530M アダプター</li>
+</ul>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[The firmware upgrade utility requested a system reboot without having updated any firmware.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[アップデートされたファームウェアがないのに、ファームウェアアップグレードユーティリティがシステムの再起動を要求します。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.9" revision="D" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Component packaging has been updated; no impact to product’s functionality.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[コンポーネントのパッケージがアップデートされました。製品の機能には影響ありません。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.9" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This component contains updated bootcode for the NC382i/T/m. </P>
+<P>This component includes new management firmware the NC326i.</P>
+<P>This tool can now downgrade the firmware in silent mode when the "force" switch is used.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このコンポーネントには、NC382i/T/mのアップデートされたブートコードが含まれています。 </P>
+<P>このコンポーネントは、NC326iの新しいマネジメント ファームウェアを含んでいます。</P>
+<P>このツールは、&quot;focrce&quot;スイッチが使われている場合、サイレント モードでファームウェアをアップグレードすることが可能です。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This tool now loads/unloads the bnx2x driver, which fixes an upgrade issue.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このツールは、アップグレードの問題が修正された、bnx2xドライバーをロード/アンロードします。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.7" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P><STRONG>Update Requirements:<BR></STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recommended: HP recommends that users should update to this firmware version at their earliest convenience.<BR><BR><B>Problems Fixed:</B><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• This component contains updated NCSI firmware for the NC382i to resolve an issue where VLAN tagged packets were being dropped when run with latest OEM router. This component also contains updated bootcode for the NC382i, NC382m, and NC382T. This bootcode is require for the new NCSI code. <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• This component contains updated bootcode for the NC532m and NC532i. This firmware will resolve an issue where some NC532 devices may not enumerate correctly.<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P><STRONG>アップデート要件：<BR></STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; なるべく早めにこのファームウェア バージョンにアップデートすることをおすすめします。<BR><BR><B>修正された問題点：</B><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- このコンポーネントは、タグ付きVLANのパケットが最新のOEMルーターでドロップする問題を解決するために、NC382iのNCSIファームウェアのアップデートを含んでいます。 このコンポーネントには、NC382i、NC382m、およびNC382Tのアップデートされたブートコードが含まれています。 このブートコードは新しいNCSIコードが必要です。 <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- このコンポーネントには、NC532iおよびNC532mのアップデートされたブートコードが含まれています。 このファームウェアは、NC532デバイスが正しく認識されない問題を解決します。<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.5" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>This component contains updated IPMI firmware for the NC107i network adapter to resolve OS installation issues using PXE.</P>
+<P>This component contains updated firmware that resolves an issue on the NC532m where PXE boot would fail when connected to certain switches using the priority field in the VLAN ID.</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>このコンポーネントには、PXEを使用したOSインストールの問題を解決するための、NC107iネットワーク アダプターのアップデートされたIPMIファームウェアが含まれています。</P>
+<P>このコンポーネントには、VLAN IDの優先フィールドを使用して特定のスイッチに接続したときにPXEブートに失敗する、NC532mでの問題を解決するためのアップデートされたファームウェアが含まれています。</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.1" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Enhanced component-level logging has been implemented in the smart component installer. The generated log file will be located on the target system in %SYSTEMROOT%\cpqsystem\log directory under the name CPQSETUP.LOG.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[Smart Componentインストーラーに拡張コンポーネント レベル ログが実装されました。 生成されるログ ファイルは、ターゲット システムの%SYSTEMROOT%\cpqsystem\logディレクトリのCPQSETUP.LOGという名前です。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains updated bootcode for the NC382T network adapter to resolve a boot issue on some servers.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントには、特定のサーバーの起動時の問題を解決するための、NC382Tネットワーク アダプターのアップデートされたブートコードが含まれています。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.4.8" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains updated firmware images for the NC325m, NC326m and NC373m network adapters. The updated firmware images resolve an issue with enabling PXE. ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、NC325m, NC326mおよびNC373mネットワーク アダプタ用のアップデートされたファームウェア イメージを含みます。 アップデートされたファームウェア イメージはPXEの有効に関する問題を解決します。 ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.4.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now supports firmware updates for the following network adapters:</P>
+<UL>
+<LI>HP NC105i Integrated PCI Express Gigabit Server Adapter 
+<LI>HP NC107i Integrated PCI Express Gigabit Server Adapter 
+<LI>HP NC382i Integrated Dual Port Multifunction Gigabit Server Adapter
+<LI>HP NC382m Dual Port 1GbE Multifunction BL-c Adapter 
+<LI>HP NC382T PCI Express Dual Port Gigabit Server Adapter 
+<LI>HP NC532i Dual Port 10GbE Multifunction BL-c Adapter 
+<LI>HP NC532m Dual Port 10GbE Multifunction BL-c Adapter</LI></UL>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、以下のネットワーク アダプタのファームウェア アップデートをサポートします。</P>
+<UL>
+<LI>HP NC105i内蔵PCI Express Gigabitサーバ アダプタ 
+<LI>HP NC107i内蔵PCI Express Gigabitサーバ アダプタ 
+<LI>HP NC382i内蔵デュアル ポート マルチファンクションGigabitサーバ アダプタ
+<LI>HP NC382mデュアル ポート1GbEマルチファンクションBL-cアダプタ 
+<LI>HP NC382T PCI Expressデュアル ポートGigabitサーバ アダプタ 
+<LI>HP NC532iデュアル ポート10GbEマルチファンクションBL-cアダプタ 
+<LI>HP NC532mデュアル ポート10GbEマルチファンクションBL-cアダプタ</LI></UL>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.3.1" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This component now supports the detection of TPM - Trusted Platform Module - prior to firmware installation. </P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このコンポーネントは、ファームウェアのインストールの前にTPM - Trusted Platform Module - の検出をサポートします。 </P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.3.1" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now enables 2.5Gb support on c-class LOMs and mezzanine network adapters.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、c-class LOMおよびメザニン ネットワーク アダプタで2.5Gbのサポートを有効にします。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.2.0" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now supports Windows Server 2008. </P>
+<P>This software contains the latest available firmware for the supported NICs.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、Windows Server 2008をサポートします。 </P>
+<P>このソフトウェアには、サポートされているNIC用の利用可能な最新のファームウェアが含まれています。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.8" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Updated the installation of the option ROM on C-Class adapters so the option ROM executes correctly after being updated. </P>
+<P>Updated UMP firmware for HP NC373i Multifunction Adapters. With this firmware, UMP traffic no longer ceases when system is powered up from Vaux, eliminating the need to use the dedicated iLO port. </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>c-ClassアダプタへのオプションROMのインストールをアップデートして、アップデート後もオプションROMが正常に実行されるようになりました。 </P>
+<P>HP NC373iマルチファンクション アダプタ用UMPファームウェアをアップデートしました。 このファームウェアにより、システムが専用iLOポートを使用する必要性をなくしたVauxから電源が投入されたときに、UMPトラフィックが中断しなくなりました。 </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>Updated iSCSI Boot option ROM with iSCSI Boot Firmware Table to support Windows iSCSI boot with crash dump.</P>
+<P>Updated iSCSI Boot option ROM to support connecting to an MPX100 target.</P>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>クラッシュ ダンプ付きWindows iSCSI bootをサポートするために、iSCSI Bootファームウェア テーブル付きiSCSI BootオプションROMをアップデートしました。</P>
+<P>MPX100ターゲットへの接続をサポートするためにiSCSI BootオプションROMをアップデートしました。</P>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.6" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Updated UMP firmware for HP NC371i Multifunction Adapters. With this firmware, UMP traffic no longer ceases when system is powered up from Vaux, eliminating the need to use the dedicated iLO port. </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>HP NC371iマルチファンクション アダプタ用UMPファームウェアをアップデートしました。 このファームウェアにより、システムが専用iLOポートを使用する必要性をなくしたVauxから電源が投入されたときに、UMPトラフィックが中断しなくなりました。 </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.5" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+<P>This software provides support for firmware updates using HP Smart Update Manager.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+<P>このソフトウェアは、HP Smart Update Managerを使用したファームウェア アップデートのサポートを提供します。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software provides the following new features:</P>
+<P>- Updated graphical user interface</P>
+<P>- Support for saved images on multi-function adapters</P>
+<P>- Support for iSCSI firmare installation</P>
+<P>- UMP upgrade</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは次の新しい機能を提供します。</P>
+<P>- アップデートされたグラフィカル ユーザ インタフェース</P>
+<P>- マルチファンクション アダプタの保存されたイメージのサポート</P>
+<P>- iSCSIファームウェア インストールのサポート</P>
+<P>- UMPアップグレード</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.10" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.13" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved an issue where the component was always indicating that the software was not installed.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[コンポーネントが常にソフトウェアがインストールされていないと表示する問題を解決しました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.12" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[The IPMI for the NC7781 and NC7782 NICs has been updated to version 2.36.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[IPMI for NC7781およびNC7782 NICはバージョン 2.36にアップデートされました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.11" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains verison 7.7.8 PXE code for all supported NICs except the NC7770 and NC6770.<p>This component contains the indicated firmware and boot code versions for the following NICs:<br><p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>Boot code<br> version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXE version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>IPMI version</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.7.8<td>n/a</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7760</td><td>2.37</td><td>n/a<td>n/a</td></tr><tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.7.8<td>n/a</td></tr><tr><td>NC7780</td><td>2.19<td>n/a<td>n/a</td></tr><tr><td>NC7781</td><td>2.35</td><td>n/a<td>2.25</td></tr><tr><td>NC7782</td><td>3.27b<td>n/a<td>2.25</td></tr><tr><td>NC150T</td><td>3.18</td><td>n/a<td>n/a</td></tr><tr><td>NC320T</td><td>3.29a<td>7.7.8<td>n/a</td></tr></table>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、NC7770およびNC6770を除くサポートされるすべてのNICのバージョン7.7.8PXEコードを含んでいます。<p>このコンポーネントには、次のNIC用のファームウェアおよびブート コード  バージョンが含まれています。<br><p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>ブート コード<br> バージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXEバージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>IPMIバージョン</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.7.8<td>n/a</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7760</td><td>2.37</td><td>n/a<td>n/a</td></tr><tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.7.8<td>n/a</td></tr><tr><td>NC7780</td><td>2.19<td>n/a<td>n/a</td></tr><tr><td>NC7781</td><td>2.35</td><td>n/a<td>2.25</td></tr><tr><td>NC7782</td><td>3.27b<td>n/a<td>2.25</td></tr><tr><td>NC150T</td><td>3.18</td><td>n/a<td>n/a</td></tr><tr><td>NC320T</td><td>3.29a<td>7.7.8<td>n/a</td></tr></table>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.9" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[The Japanese version of this utility no longer shows the English help file.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このユーティリティの日本語版は、英語のヘルプが表示されなくなりました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This driver now supports the NC 320T PCI Express Gigabit Server Adapter.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このドライバは、NC 320T PCI Express Gigabitサーバ アダプタをサポートします。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.6" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This utility now provides a graphical user interface, which provides for easier maintenance of firmware.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このユーティリティは、ファームウェアのメンテナンスを容易に行うことができるように、グラフィカル ユーザ インタフェースをサポートするようになりました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This utility now prevents users from updating boot code when a minimum version of PXE is not already installed, which prevents system lockups.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このユーティリティは、PXEの最小バージョンがインストールされていない場合、システムをロックアップしてしまう起動コードをアップデートすることができません。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.5" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains the indicated firmware and boot code versions for the following NICs:<p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC Device</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>Boot code version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXE version</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.0.3</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7760</td><td>2.37</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7761</td><td>3.18</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.0.3</td></tr><tr><td>NC7780</td><td>2.19</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7781</td><td>2.35</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7782</td><td>3.26</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr></table><p>The boot code and PXE versions contained in this softpack include the following updates.<p><b>Boot Code Version 2.19</b><br><ul><li>Resolved an issue with the WOL intermittently not working at cold start.</li><br><li>Resolved an issue with the WOL blasting magic packets that caused the system to hang.</li><br><li>Resolved an issue in which NULL MAC address packets were not accepted.</li><br><li>Resolved an issue of the WOL intermittently not working when the NC7770 was set to ignore the PME status on power-up-reset at cold start.</li></ul><b>Boot Code Version 2.35</b><br><ul>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</ul><b>Boot Code Version 2.37</b><ul>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</ul><b>Boot Code Version 3.18</b><ul><li>This is the initial release for the NC1020.</li><br><li>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</li></ul><b>Boot Code Version 3.26</b><br><ul>Resolved a revision identification issue, so the chip revision is correctly identified.</ul><br><b>PXE version 3.2.2</b><br><ul><li>Resolved the issue of the NIC/LOM using a zero MAC address with older versions of boot code. This problem caused PXE to fail during a network boot.</li><br><li>Previous Fixes:<br><ul><li>Resolved the issue of DHCP timeout not adhering to the PXE specification. The original timeouts are 2s,4s,8s,16s. The new timeouts are 4s,8s,16s,32s.</li><br><li>Resolved the issue where PXE/RPL client waits for a long time if the cable is not attached.</li><br><li>Resolved the issue where PXE cannot establish link when it is connected to a Gigabit-only switch and ASF is enabled.</li><br><li>Resolved the issue where PXE doesn't work with RIS.</li><br><li>Resolved the issue where multicast packets are not filtered correctly.</li><br><li>Resolved the issue where UDP_READ API routine doesn't receive packets correctly if there is other UDP traffic on the network.</li><br><li>Enhanced so that PXE download is exited immediately if no link is detected.</li></ul></li></ul><b>PXE version 7.0.3</b><br><ul><li>Resolved the issue of incorrect filtering of the multicast MAC address when the most significant bit (bit 7) of any byte is set in the multicast address.</li><br><li>This version now allows the BIOS to call the Universal Network Driver Interface (UNDI) to query the MAC address and not to call the UNDI to initialize the interface on the network.</li><br><li>Previous fixes:<br><ul><li>Added support for BCM5705F-based NICs/LOMs.</li><br><li>Resolved the issue of NIC/LOM PXE using a zero MAC address when used with older version of boot code. This issue caused PXE to fail in a network boot.</li><br><li>Resolved the issue of initialization not detecting the presence of base code if the BIOS did not load base code into 2K-boundary of UMB. This issue occurred when a split image was used.</li><br><li>Resolved the issue of the LOM not being awakened after shutdown from DOS during PXE boot. This issue only occurred on systems that didn't issue a PCI reset to the LOM device during DOS shutdown.</li><br><li>Improved bit error performance of NICs used with long cable lengths.</li></ul></li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントには、次のNIC用のファームウェアおよびブート コード  バージョンが含まれています。<p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NICデバイス</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>ブート コード バージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXEバージョン</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.0.3</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7760</td><td>2.37</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7761</td><td>3.18</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.0.3</td></tr><tr><td>NC7780</td><td>2.19</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7781</td><td>2.35</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7782</td><td>3.26</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr></table><p>このSoftPaqの中のブートコードおよびPXEバージョンには、次の変更が含まれています。<p><b>ブート コード バージョン 2.19</b><br><ul><li>コールド スタート時にWOLがすぐに動作しない問題を解決しました。</li><br><li>WOL起動マジック パケットがシステムをハングさせる問題を解決しました。</li><br><li>NULL MACアドレスのパケットを受け付けない問題を解決しました。</li><br><li>NC7770がコールド スタート時にPMEステータスを無視する設定のとき、WOLがすぐに動作しない問題を解決しました。</li></ul><b>ブート コード バージョン 2.35</b><br><ul>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</ul><b>ブート コード バージョン 2.37</b><ul>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</ul><b>ブート コード バージョン 3.18</b><ul><li>NC1020の最初のリリースです。</li><br><li>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</li></ul><b>ブート コード バージョン 3.26</b><br><ul>リビジョン確認の問題が解決され、チップのリビジョンが正しく確認されるようになりました。</ul><br><b>PXEバージョン 3.2.2</b><br><ul><li>古いバージョンのブート コードでゼロMACアドレスを使用している際、NIC/LOMでの問題を解決しました。 この問題は、PXEがネットワークインストール中に障害を起こすことがありました。 </li><br><li>以前の修正:<br><ul><li>PXE仕様へ沿わないDHCPタイムアウトの問題を解決しました。 オリジナルのタイムアウトは、2,4,8,16秒です。 新しいタイムアウトは、4,8,16,32秒です。</li><br><li>ケーブルが接続されていない場合、PXE/RPLクライアントが長時間ウェイトしてしまう問題を解決しました。</li><br><li>Gigabitのみのスイッチに接続しASFが有効な場合、PXEがリンクできない問題を解決しました。</li><br><li>PXEがRISで動作しない問題を解決しました。</li><br><li>マルチキャスト パケットが正しくフィルタされない問題を解決しました。</li><br><li>ネットワーク上に別のUDPトラフィックが存在する場合、UDP_READ APIルーチンが正しいパケットを受信しない問題を解決しました。</li><br><li>リンク無しを検出した場合、すぐにPXEを終了するように変更しました。</li></ul></li></ul><b>PXEバージョン 7.0.3</b><br><ul><li>バイト中の多くの重要なビット（ビット7）がマルチキャスト アドレスに設定された場合、マルチキャスト アドレスのフィルタの誤りを解決しました。</li><br><li>このバージョンからBIOSがMACアドレス クエリのためのユニバーサル ネットワーク ドライバ インタフェース（UNDI）を呼び出すようになり、ネットワーク上のインタフェースを初期化するUNDI呼び出さなくなりました。</li><br><li>以前の修正:<br><ul><li>BCM5705FベースNIC/LOMのサポートを追加しました。</li><br><li>古いバージョンのブート コードを使用している場合、ゼロMACアドレスを使用したNIC/LOM PXEの問題を解決しました。 この問題は、PXEがネットワークインストール中に障害を起こすことがありました。 </li><br><li>BIOSがUMBの2Kの境界にベース コードをロードしない場合、現在のベース コードを検出しない初期化の問題を解決しました。 この問題はスプリット イメージを使用した場合に発生します。</li><br><li>PXEブート時にDOSからシャットダウンした後LOMが再開しない問題を解決しました。 この問題は、DOSシャットダウン中にLOMデバイスにPCI resetを発行しないシステムで発生します。</li><br><li>長いケーブルを使用したNICのビット エラー パフォーマンスを向上しました。</li></ul></li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+  </revision_history>
+  <sw_keys>
+    <sw_keys_and>
+      <sw_key name="BcmNicFwUpg.exe">
+        <sw_key_expectedpath>firmware:nic</sw_key_expectedpath>
+      </sw_key>
+    </sw_keys_and>
+  </sw_keys>
+  <prerequisites>
+    <supported_operating_systems>
+      <supported_operating_system platform="nt" major="6" minor="0" sr="OEM" name="Microsoft Windows Server 2008 W32"/>
+    </supported_operating_systems>
+    <supported_devices>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1655</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">18D2</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">165F</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">2133</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1657</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">1904</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">165F</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">1786</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1657</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">169D</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1657</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3372</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1657</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3383</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+    </supported_devices>
+    <required_diskspace size_kb="5000"/>
+  </prerequisites>
+  <installation>
+    <install>
+      <install_caps silent="yes" needuseracct="no"/>
+      <command>cpqsetup.exe</command>
+      <command_params></command_params>
+      <reboot_required value="yes"/>
+      <reboot_details value="Required">
+        <reboot_details_xlate lang="en">Reboot is required after installation for updates to take effect and hardware stability to be maintained.</reboot_details_xlate>
+        <reboot_details_xlate lang="ja">アップデートの効果とハードウェアの安定を得るために、インストール後の再起動は必要です。</reboot_details_xlate>
+      </reboot_details>
+      <per_device_install_time_seconds>0</per_device_install_time_seconds>
+    </install>
+    <uninstall>
+      <uninstall_caps silent="no"/>
+      <command></command>
+      <command_params></command_params>
+      <reboot_required value="no"/>
+    </uninstall>
+  </installation>
+</cpq_package>

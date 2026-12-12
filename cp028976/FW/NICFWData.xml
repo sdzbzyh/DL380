@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<nic_fw_package version="1.0.0.0">
+  <nic>
+    <nic name="HP Ethernet 1Gb 4-port 331i-SPI Adapter" venid="14E4" devid="1657" subvenid="103C" subdevid="1904" bootcode="1.46" bcFile="n/a" pxe="n/a" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="n/a" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5719A1_SPI_17.4.41.BIN" />
+  </nic>
+  <!-- 10.50 BCM NICs - Start-->
+  <nic>
+    <!-- Boerne -->
+    <nic name="HP Ethernet 1Gb 4-port 331FLR Adapter" venid="14E4" devid="1657" subvenid="103C" subdevid="169D" bootcode="1.46" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="Boerne_17.4.41.BIN" />
+  </nic>
+  <nic>
+    <!-- Putnam -->
+    <nic name="HP Ethernet 1Gb 4-port 331T Adapter" venid="14E4" devid="1657" subvenid="103C" subdevid="3383" bootcode="1.46" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="Putnam_17.4.41.BIN" />
+  </nic>
+  <nic>
+    <!-- Saipan -->
+    <nic name="HP Ethernet 1Gb 4-port 331i Adapter" venid="14E4" devid="1657" subvenid="103C" subdevid="3372" bootcode="1.46" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="n/a" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5719A1_LOM_Gen8_17.4.41.BIN" />
+  </nic>
+  <!-- 10.50 BCM NICs - End-->
+  <!-- 10.60 BCM NICs - Start-->
+  <nic>
+    <!-- Woodville -->
+    <nic name="HP Ethernet 1Gb 2-port 332T Adapter" venid="14E4" devid="165F" subvenid="103C" subdevid="1786" bootcode="1.39" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="Woodville_17.4.41.BIN" />
+  </nic>
+  <nic>
+    <nic name="HP Ethernet 1Gb 2-port 330i Adapter" venid="14E4" devid="1655" subvenid="103C" subdevid="18D2" bootcode="1.65" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="n/a" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5717B0_LOM_17.4.41.BIN" />
+  </nic>
+  <!-- 10.60 BCM NICs - End-->
+  <!-- 10.71 BCM NICs - Start-->
+  <nic>
+    <!-- 332i LOM -->
+    <nic name="HP Ethernet 1Gb 2-port 332i Adapter" venid="14E4" devid="165F" subvenid="103C" subdevid="2133" bootcode="1.39" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="n/a" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5720A1_LOM_Gen8_17.4.41.BIN" />
+  </nic>
+  <!-- 10.71 BCM NICs - End-->
+  <!-- 11.00 BCM NICs - Start-->
+  <nic>
+    <!-- 330i LOM - Hotel California/Sparks - 5717 with C0 and new PCI-IDs for Gen9 -->
+    <nic name="HP Ethernet 1Gb 2-port 330i Adapter" venid="14E4" devid="1665" subvenid="103C" subdevid="22BD" bootcode="2.10" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5717C0_LOM_17.4.41.BIN" />
+  </nic>
+  <nic>
+    <!-- 331i LOM - Salina/Honolulu/Radner - 5719 with new PCI-IDs for Gen9 -->
+    <nic name="HP Ethernet 1Gb 4-Port 331i Adapter" venid="14E4" devid="1657" subvenid="103C" subdevid="22BE" bootcode="1.46" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5719A1_LOM_Gen9_17.4.41.BIN" />
+  </nic>
+  <!-- 11.00 BCM NICs - End-->
+  <!-- 11.30 BCM NICs - Start-->
+  <nic>
+    <!-- 332i LOM - Sakura/DL20 G9 - 5720 with new PCI-IDs for Gen9 -->
+    <nic name="HP Ethernet 1Gb 2-port 332i Adapter" venid="14E4" devid="165F" subvenid="103C" subdevid="22E8" bootcode="1.39" bcFile="n/a" pxe="17.2.1" pxeFile="n/a" ncsi="1.3.16" ncsiFile="n/a" uefi="17.4.1" uefiFile="n/a" ccm="17.2.0" ccmFile="n/a" nvm="17.4.41" nvmFile="5720A1_LOM_Gen9_17.4.41.BIN" />
+  </nic>
+  <!-- 11.30 BCM NICs - End-->
+</nic_fw_package>
