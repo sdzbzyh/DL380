@@ -197,7 +197,11 @@ def ribcl_payload(key: str, user: str, password: str) -> str:
         """).format(user=user, password=password, key=key)
 
 
-DETECT_CLP = "show /map1/firmware1\r\nshow /map1/license\r\nshow /map1\r\n"
+DETECT_CLP = ("show /map1/firmware1\r\n"
+              "show /map1/license\r\n"
+              "show /map1\r\n"
+              "date\r\n"
+              "time\r\n")
 
 
 def ssh_command(host: str, user: str) -> list[str]:
@@ -249,6 +253,96 @@ def parse_license(text: str) -> dict:
     return state
 
 
+# -- the clock trap ----------------------------------------------------------
+#
+# An evaluation licence is time-limited, and iLO 1 has no NTP and (per the iLO 3
+# guide) cannot even be configured from the CLP.  So the clock in iLO is
+# whatever somebody typed, or whatever the battery held.
+#
+# Two distinct things depend on it:
+#
+#   * how long the evaluation lasts after installation, and
+#   * whether the key is accepted *at all*: HPE's troubleshooting guides list
+#     "the iLO date and time settings are incorrect" as a cause of "License
+#     Installation Failed".
+#
+# A G3 that has sat unplugged long enough for the coin cell to sag comes up
+# with a clock in 2003 or 1970.  HPE's own forum has the matching failure
+# report ("iLO3 60-day evaluation key expired after one day") from someone who
+# installed the trial and *then* corrected the clock.
+
+_EVAL_DAYS = 90          # current term; it was 60 days before March 2023
+
+
+def parse_clock(text: str) -> tuple[int, int, int] | None:
+    """Pull a (year, month, day) out of CLP ``date`` output.
+
+    iLO prints a plain ``MM/DD/YYYY`` or ``YYYY-MM-DD``; anything else is
+    treated as unparseable rather than guessed at.
+    """
+    m = re.search(r"\b(\d{4})[-/](\d{1,2})[-/](\d{1,2})\b", text)
+    if m:
+        return tuple(int(x) for x in m.groups())        # type: ignore[return-value]
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", text)
+    if m:
+        month, day, year = (int(x) for x in m.groups())
+        return (year, month, day)
+    # CLP ``date`` prints ctime style: "Sat Nov  5 13:59:25 2022"
+    m = re.search(r"\b([A-Z][a-z]{2})\s+(\d{1,2})\s+\d{1,2}:\d{2}:\d{2}\s+(\d{4})\b", text)
+    if m:
+        months = {n: i for i, n in enumerate(
+            "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+        mon, day, year = m.groups()
+        if mon in months:
+            return (int(year), months[mon], int(day))
+    return None
+
+
+def clock_sanity(year: int) -> list[str]:
+    """Warnings about an obviously wrong iLO clock."""
+    problems = []
+    if year < 2010:
+        problems.append(
+            "iLO thinks it is %d. An evaluation key installed with a clock this "
+            "far back expires the moment the clock is corrected." % year)
+    elif year < 2015:
+        problems.append(
+            "iLO thinks it is %d -- suspiciously early for hardware that is "
+            "still powered on. Check the CMOS battery." % year)
+    return problems
+
+
+def evaluate_expiry(installed: tuple[int, int, int],
+                    now: tuple[int, int, int],
+                    days: int = _EVAL_DAYS) -> dict:
+    """When the evaluation ends, relative to an install date.
+
+    Both arguments are ``(year, month, day)``.  Returns the expiry date and the
+    days remaining (negative once expired), so the caller can warn *before*
+    spending the one-shot key.
+    """
+    from datetime import date, timedelta
+    start = date(*installed)
+    today = date(*now)
+    end = start + timedelta(days=days)
+    return {"installed": start, "expires": end, "days_left": (end - today).days}
+
+
+def generation_vs_term(formatted: str) -> str:
+    """The 60-vs-90 day confusion, explained for this specific key.
+
+    Both numbers are official: the licensing guides say 90 days (since March
+    2023) and the welcome letter shipped with the key says 90, but every
+    pre-2023 document -- including the Z7550-00528 letter, edition 1/2 -- says
+    60.  A key downloaded today therefore runs 90 days; a screenshot of "60
+    days" is not a contradiction, it is an older edition.
+    """
+    return ("term: 90 days from *installation* per the current HPE licensing "
+            "guide; pre-March-2023 documents say 60. Whichever the key carries, "
+            "the clock starts when the key is installed, not when it is "
+            "downloaded -- with one caveat, see clock_sanity().")
+
+
 # -- commands ----------------------------------------------------------------
 
 def cmd_check(args) -> int:
@@ -297,6 +391,28 @@ def cmd_detect(args) -> int:
         print("\n=> no Advanced licence installed (expected on a stock G3)")
     elif state["licensed"]:
         print("\n=> a licence appears to be installed: %s" % (state["type"] or "?"))
+
+    # The clock check is the whole point of running this before spending a
+    # one-shot evaluation key: a wrong clock both rejects the key and can burn
+    # the term instantly once it is corrected.
+    clock = parse_clock(out)
+    if clock:
+        y, mo, d = clock
+        print("\niLO clock: %04d-%02d-%02d" % (y, mo, d))
+        problems = clock_sanity(y)
+        if problems:
+            for p in problems:
+                print("  !! %s" % p)
+            print("\n  Fix the clock BEFORE installing the evaluation key.")
+            print("  A G3 whose coin cell went flat boots with a 2003 clock;")
+            print("  set the date in the RBSU, or correct it and then power-cycle")
+            print("  the server so iLO picks it up, and re-run this check.")
+        else:
+            print("  looks sane. Install the key from a clock you can\n  trust: the term is counted from the installation date.")
+    else:
+        print("\n(iLO did not report a date; run `date` by hand before "
+              "installing an evaluation key)")
+
     return 0 if proc.returncode == 0 else proc.returncode
 
 

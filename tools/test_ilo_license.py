@@ -152,3 +152,68 @@ class SshCommand(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class ClockParsing(unittest.TestCase):
+    """The iLO clock decides both acceptance and remaining term."""
+
+    def test_ctime_from_clp_date(self):
+        self.assertEqual(L.parse_clock("Sat Nov  5 13:59:25 2022"),
+                         (2022, 11, 5))
+
+    def test_iso(self):
+        self.assertEqual(L.parse_clock("2026-12-11"), (2026, 12, 11))
+
+    def test_us_slashes(self):
+        self.assertEqual(L.parse_clock("12/11/2026"), (2026, 12, 11))
+
+    def test_garbage_is_none(self):
+        self.assertIsNone(L.parse_clock("no date here"))
+        self.assertIsNone(L.parse_clock("Fri Xxx 99 99:99:99 9999"))
+
+    def test_year_in_banner_of_show_output(self):
+        text = "status=0\nSat Dec 11 10:22:31 2026\n/map1"
+        self.assertEqual(L.parse_clock(text), (2026, 12, 11))
+
+
+class ClockSanity(unittest.TestCase):
+    def test_flat_battery_year_is_flagged(self):
+        problems = L.clock_sanity(2003)
+        self.assertTrue(problems)
+        self.assertIn("expires the moment", problems[0])
+
+    def test_1970_is_flagged(self):
+        self.assertTrue(L.clock_sanity(1970))
+
+    def test_current_year_is_clean(self):
+        self.assertEqual(L.clock_sanity(2026), [])
+
+    def test_just_before_2010_still_flagged(self):
+        self.assertTrue(L.clock_sanity(2009))
+
+
+class ExpiryMaths(unittest.TestCase):
+    def test_ninety_days_from_install(self):
+        r = L.evaluate_expiry((2026, 12, 11), (2026, 12, 11))
+        self.assertEqual(r["expires"], __import__("datetime").date(2027, 3, 11))
+        self.assertEqual(r["days_left"], 90)
+
+    def test_counts_down(self):
+        r = L.evaluate_expiry((2026, 12, 11), (2027, 1, 10))
+        self.assertEqual(r["days_left"], 60)
+
+    def test_expired_goes_negative(self):
+        r = L.evaluate_expiry((2026, 12, 11), (2027, 6, 1))
+        self.assertLess(r["days_left"], 0)
+
+    def test_sixty_day_term_still_supported(self):
+        r = L.evaluate_expiry((2026, 12, 11), (2026, 12, 11), days=60)
+        self.assertEqual(r["days_left"], 60)
+
+
+class GenerationVsTerm(unittest.TestCase):
+    def test_explains_60_vs_90(self):
+        note = L.generation_vs_term(GOOD)
+        self.assertIn("90 days", note)
+        self.assertIn("installation", note)
+        self.assertIn("60", note)

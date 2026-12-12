@@ -8,13 +8,19 @@
 |---|---|
 | 网上那些"iLO Advanced 密钥"能用吗？ | **基本不能。** 绝大多数是 iLO 2/3/4/5 的，iLO 1 会直接拒绝 |
 | 有没有合法的免费途径？ | **有**：HPE 官方 90 天评估许可，可以在线自助申请 |
+| 评估许可从下载算还是从安装算？ | **从安装算**（90 天）。但起算点是 iLO 自己的时钟，所以**装之前必须先校准时钟**，见 §2.3b |
 | 评估许可会用掉什么？ | 一台机器**只能装一次**评估许可，之后不能再装 |
 | 不装许可能刷 BIOS 吗？ | **能**，但换一条路——见 `HOWTO-ILO.md` §5.3 和 `RECOVERY.md` |
 | 许可密钥在软件里能伪造吗？ | **不能**，见下面 §5 |
 
-**最关键的一条**：在花掉那个只能装一次的评估许可之前，
-先跑 `ilo_license.py detect` 确认这台机器的 iLO 固件和当前许可状态。
-装错了格式的密钥，等于把这个许可浪费掉。
+**最关键的两条**，都会让那个"只能装一次"的许可彻底浪费：
+
+1. **先校准 iLO 时钟**，再装许可。一台长期断电的 G3 可能停在 2003 年；
+   在错时钟上装许可，等你把时间调对，许可当场过期。
+2. **先跑 `ilo_license.py detect`** 确认固件版本和当前许可状态，
+   再跑 `check` 确认密钥格式。装错格式的密钥同样等于浪费。
+
+顺序是：**校时钟 → detect → check → install**。
 
 ---
 
@@ -99,6 +105,128 @@ https://myenterpriselicense.hpe.com/cwp-ui/product-details/ILO_EVAL/-/sw360_eval
 >
 > 所以：**密钥不能转贴，也不能从我这里拿**——不是我不给，是它绑定申请者，
 > 而且每一份都是唯一的。
+
+### 2.3b 从下载算还是从安装算？（直接回答）
+
+**从安装算。** 准确地说：起算点是你把密钥 `set /map1 license=...` 装进 iLO
+的那一刻，不是 HPE 发给你下载链接的那一刻。
+
+但 HPE 的**两份官方文件写的是不同的话**，所以这个疑问很合理：
+
+| 文件 | 原文 | 起算点 |
+|---|---|---|
+| iLO 授权指南（iLO 4/5/6/7 各版本） | *"expires **90 days after the installation date**"* | **安装日** |
+| 评估许可欢迎函（`Z7550-00528`，2023-02 第 3 版） | *"expires 90 days **from the time you obtain your key** from Hewlett Packard Enterprise"* | **取得日** |
+
+技术上**只可能是安装日**：密钥是一串 25 个字符，本身不含申请时间戳，
+iLO 1 又完全离线、不可能回连 HPE 查询签发日期。设备只能做一件事——
+把"装上这一天的日期"写进 NVRAM，然后跟自己的时钟比。
+所以欢迎函那句 *"from the time you obtain your key"* 是**行政口径**
+（它假设你会立刻装），不是技术实现。
+
+**所以真正的答案要带一个警告**：起算点是 iLO 自己的时钟，
+而 iLO 1 没有 NTP，时钟只能靠人设或电池维持。
+
+### 2.3c 这个坑比"从哪天算"严重得多
+
+一个实际案例（HPE 论坛，2010）：
+
+> *"iLO3 60-day evaluation key expired after one day"*
+
+原因不是 HPE 算错了，而是操作顺序错了——**先装密钥，后改时钟**。
+机器出厂时钟是错的，装完许可再去校正时间，许可当场就过期了。
+另一个用户复述得更清楚：
+
+> *"You get a server with the wrong time, you install the evaluation license,
+> updated the clock, then the license expires."*
+
+**对你这台 G3 来说这条风险特别高。** 一台 2003 年的机器如果长期断电，
+CMOS 电池很可能已经没电，iLO 起来时可能是 2003 年甚至更早。
+在这种时钟上装评估许可，等你把时间调对，许可立刻作废——
+而评估许可**一台机器只能装一次**，这就等于彻底浪费了。
+
+还有个更隐蔽的后果：iLO 的**许可证校验本身就依赖时钟**。
+HPE 的故障排查文档把 *"the iLO date and time settings are incorrect"*
+列为 `License Installation Failed` 的成因之一。也就是说时钟错的时候，
+**密钥可能根本装不进去**。
+
+#### 装之前必须先做这一件事
+
+```bash
+python3 tools/ilo_license.py detect --host <ilo-ip>
+```
+
+它会读 `date` 并把时钟纳进判断。时钟可疑时会直接警告：
+
+```
+iLO clock: 2003-11-05
+  !! iLO thinks it is 2003. An evaluation key installed with a clock this far
+     back expires the moment the clock is corrected.
+
+  Fix the clock BEFORE installing the evaluation key.
+  A G3 whose coin cell went flat boots with a 2003 clock;
+  set the date in the RBSU, or correct it and then power-cycle
+  the server so iLO picks it up, and re-run this check.
+```
+
+时钟正常时才继续。正常的情况下工具会顺带说明：
+
+```
+iLO clock: 2026-12-11
+  looks sane. Install the key from a clock you can
+  trust: the term is counted from the installation date.
+```
+
+#### 正确的操作顺序
+
+```
+1. 开服务器，进 RBSU（F9）把日期时间设对
+2. 存盘重启，让 iLO 从主机同步到正确时间
+3. detect 确认 iLO 时钟已经正确        ← 关键，别跳过
+4. 才装评估许可
+5. 立刻核对剩余天数
+```
+
+顺序颠倒（先装许可后改时钟）的代价是：许可过期，且不能再申请第二次。
+
+#### 装完怎么确认到期日
+
+网页 `Administration → Licensing` 会显示许可状态；CLP 侧：
+
+```
+show /map1/license
+```
+
+iLO 1 的 CLP 输出字段有限，如果看不到明确的到期日，就用安装日自己算：
+
+```bash
+python3 -c "import sys;sys.path.insert(0,'tools');import ilo_license as L;print(L.evaluate_expiry((2026,12,11),(2026,12,11)))"
+# {'installed': datetime.date(2026, 12, 11),
+#  'expires':   datetime.date(2027, 3, 11),
+#  'days_left': 90}
+```
+
+#### 关于 60 天还是 90 天
+
+两个数字都是官方的，不是谁写错了：
+
+- **90 天**：现行规则。HPE 在 **2023 年 3 月**把评估期从 60 天改成 90 天
+  （iLO 授权指南的修订记录里有这一条：*"Updating the license term from
+  60 days to 90 days"*）。
+- **60 天**：2023 年 3 月之前的所有文档，包括网上大量转载的
+  `Z7550-00528` 第 1/2 版。
+
+**你这次申请到的会是 90 天**（除非拿到的是旧存货）。看到"60 天"的文章
+不用怀疑，那是旧版。
+
+### 2.3d 另一个容易忽略的细节：评估许可可能按"席位"算
+
+早期评估许可欢迎函写的是 *"Number of Licenses: 10 … This same license key
+can be used for 10 ProLiant servers at one time"*——**一个密钥 10 台机器**。
+较新的描述则是 *"You will receive a one-time key per server"*。
+
+这个差异对你的实际影响：如果你有多台 G3 想一起解锁，**先用同一把钥匙试第二台**。
+能装上就省事，装不上再各自申请。这不消耗额外许可——被拒绝的安装不算数。
 
 ### 2.4 这个许可能支持 iLO 1 吗
 
