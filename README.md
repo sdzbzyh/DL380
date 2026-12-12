@@ -15,6 +15,8 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 | `docs/CHINESE.md` | **中文化方案**：可行性、机制、容量约束、验证方式 |
 | `docs/FINDINGS.md` | 已逆向出的格式、偏移、校验值（全部已验证） |
 | `docs/MODERNIZATION.md` | 现代化改造的思路、可行性与执行顺序 |
+| `docs/RECOVERY.md` | **无显示机器的刷写方案**：BIOS 自带 ROMPAQ 恢复模式、flash 表解码、自建刷写器 |
+| `docs/PXE.md` | **iPXE 替换**：注入点、空闲槽、体积约束、回退方式 |
 | `NOTICE.md` | 第三方素材与字体许可（GNU Unifont，含字体例外） |
 
 ## 快速开始
@@ -23,11 +25,19 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 # 中文 BIOS：自检 → 裁剪其他语言 → 烤入汉字 → 重新打包 → 渲染预览
 ./build.sh
 
-# 只跑自检（48 项，不需要字体文件）
+# 只跑自检（不需要字体文件）
 ./build.sh --check
 
 # 把 BIOS 容器解成 1 MiB 原始镜像（PKWARE DCL 解压，自动校验 CRC）
 python3 tools/cpqrom.py cp005041/CPQP2901.92F rom.bin
+
+# 解析 BIOS 内部的 flash 描述符表（解锁序列 / 块几何）
+python3 -c "import sys;sys.path.insert(0,'tools');import flashtbl;\
+[print(x) for x in flashtbl.plan_flash(open('build/cn.bin','rb').read())]"
+
+# 查看 option ROM 与可用空槽
+python3 -c "import sys;sys.path.insert(0,'tools');import optrom;\
+print(optrom.find_slots(open('build/stock.bin','rb').read(), 0x8000))"
 
 # iLO 镜像结构概览（只读，不修改）
 python3 tools/ilo_image.py cp023366/ilo196.bin
@@ -50,7 +60,7 @@ python3 tools/selftest.py
 
 ![中文 POST 预览](docs/img/chinese-post-preview.png)
 
-## 四个核心结论
+## 六个核心结论
 
 1. **BIOS 不是加密的**，是 PKWARE Data Compression Library 压缩的 16 × 64 KB
    容器（证据：`cqsfbase.dll` 里的 PKWARE 版权字符串）。已完整解出并可
@@ -62,8 +72,16 @@ python3 tools/selftest.py
 3. **iLO 1.96 是签名镜像**，引导块有 “Image validated” 逻辑，且 iLO 1 没有
    恢复开关——只做自动化刷写，不做二进制修改。但**配置**完全可脚本化
    （CLP/XML），见 `tools/ilo_config.py`。
-4. 这台机器是**纯 32 位**平台：Debian 12 i386 是现实上限；
-   想要现代启动体验，用 **iPXE 链式引导**，不要动 BIOS。
+4. 这台机器是**纯 32 位**平台：Debian 12 i386 是现实上限。
+5. **官方更新程序只是壳，刷写逻辑在 BIOS 里**。`cpqftbl.sys` 只做一件事：
+   在传统 1 MB 窗口里扫 `$CPQFLSH` 签名，找到 BIOS 自带的 flash 描述符表，
+   再按表里的 PCI 写去解锁 FWH。已完整解出：控制器 `0E11:B203`、
+   解锁寄存器 `config[0x28]`、解锁值 `D0` → `DC`。
+   **所以可以不依赖官方程序刷写**，见 `docs/RECOVERY.md`。
+6. **PXE 可以换成 iPXE，只需改两条立即数**。原 PXE 在 flash `0x7A000`，
+   BIOS 用 `0xDCBE9` 处的 `rep movsd` 把它拷进 ROM 窗口，源地址和长度都是
+   硬编码立即数。空闲槽 `0x224F8`（86 KB）零重叠，回退是免费的。
+   详见 `docs/PXE.md`。
 
 ## 中文化实现一览
 
@@ -75,6 +93,8 @@ python3 tools/selftest.py
 | 字形来源 | GNU Unifont 15.0.06 16px 点阵，按需下载、不提交 | `tools/get_unifont.py` |
 | 验证 | 48 项断言 + 从产物字节直接渲染屏幕 | `tools/selftest.py`、`tools/render_screen.py` |
 | 刷写介质 | 1.44 MB 启动盘：payload + AUTOEXEC + SHA256 | `tools/mkflash.py` |
+| 刷写可行性 | 解析 BIOS 自带 flash 表，校验镜像可否安全刷入 | `tools/flashtbl.py` |
+| PXE 替换 | 校验/放置 option ROM，重定向影子拷贝 | `tools/optrom.py` |
 
 **能力边界**：字库只有 0x80–0xFF 共 128 个码位，因此单次构建最多 64 个汉字；
 本次实际用了 49 个，覆盖内存自检、CPU 信息、错误提示等核心屏。要支持完整

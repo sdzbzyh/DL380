@@ -1,7 +1,8 @@
 """Run every check that can be run without hardware.
 
 Covers: container round-trip, language tables, glyph baking, string capacity,
-the patched image's invariants, and image re-packing.
+the patched image's invariants, image re-packing, the flash descriptor tables,
+and the option-ROM placement machinery.
 """
 
 from __future__ import annotations
@@ -16,7 +17,9 @@ sys.path.insert(0, HERE)
 import bdf
 import bios_l10n
 import cpqrom
+import flashtbl
 import fontpatch
+import optrom
 
 FAILS = []
 
@@ -63,6 +66,40 @@ def main():
     check("no reachable text uses 0x80-0xFF",
           bios_l10n.reachable_high_bytes(stripped) == [],
           bios_l10n.reachable_high_bytes(stripped))
+
+    print("flash tables")
+    # The BIOS programs its own FWH through these tables; a build that damages
+    # them cannot be flashed back, so they are part of the build contract.
+    tables = flashtbl.decode_flash_tables(img)
+    check("both CPQFLSH tables found", len(tables) == 2, sorted(tables))
+    for off, t in tables.items():
+        blk = t.get("block") or {}
+        check(f"table {off:#07x} block decodes", "error" not in blk,
+              blk.get("error"))
+    unlock = flashtbl.unlock_sequence(img)
+    check("unlock is D0 then DC on 0E11:B203 config 0x28",
+          unlock == [(0x0E11, 0xB203, 0x28, 0xD0),
+                     (0x0E11, 0xB203, 0x28, 0xDC)], unlock)
+    check("stock image passes flashability checks",
+          flashtbl.verify_image(img) == [], flashtbl.verify_image(img))
+
+    print("option ROMs")
+    for off, size, vendor, device, what in optrom.SHIPPED_ROMS:
+        if vendor is None:
+            continue
+        info = optrom.validate_rom(img[off:off + size])
+        check(f"{what} is 55AA + checksum-clean", info["size"] == size)
+        check(f"{what} PCI id matches", (info["vendor"], info["device"]) ==
+              (vendor, device), (hex(info["vendor"]), hex(info["device"])))
+    nic = optrom.validate_rom(img[0x7A000:0x7A000 + optrom.NIC_ROM_SIZE])
+    check("NIC ROM is the Broadcom PXE", (nic["vendor"], nic["device"]) ==
+          (0x14E4, 0x16A7), (hex(nic["vendor"]), hex(nic["device"])))
+    check("NIC copy source is 0xFFF7A000",
+          optrom.NIC_COPY_SITE == 0xDCBE9 and
+          img[0xDCBEB:0xDCBEF] == b"\x00\xa0\xf7\xff")
+    slots = optrom.find_slots(img, min_size=0x8000)
+    check("the 86 KB hole survives", any(s == 0x224F8 and n >= 0x8000
+                                         for s, n in slots), slots[:4])
 
     print("font")
     f = fontpatch
@@ -123,6 +160,9 @@ def main():
         check("packed image round-trips", back == bytes(data))
         check("all chunk CRCs valid", all(c.crc_ok for c in bchunks))
         check("packed size sane", 300_000 < len(packed) < 1_200_000, len(packed))
+        check("localised build is still flashable",
+              flashtbl.verify_image(bytes(data)) == [],
+              flashtbl.verify_image(bytes(data)))
     finally:
         if os.path.exists(build):
             os.remove(build)

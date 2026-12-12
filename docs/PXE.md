@@ -1,0 +1,270 @@
+# PXE 现代化：用 iPXE 替换 2003 年的 Option ROM
+
+本文回答两个问题：**能不能把原厂 PXE 换成 iPXE**，以及**换了之后怎么刷进去**。
+结论来自对本仓库 `CPQP2901.92F` 的反汇编，偏移和容量都可复现。
+
+先给结论：
+
+> **能，而且改动面很小——只需要改两条立即数。**
+> 原 PXE 在 flash `0x7A000`（63.5 KB），BIOS 通过一条 `rep movsd` 把它拷进
+> ROM 窗口，而**拷贝源地址和长度都是硬编码立即数**。
+> 把新 ROM 放进空闲槽 `0x224F8`（86 KB），改掉这两条立即数即可。
+> **前提是先有一条能写 Flash 的路**——见 `docs/RECOVERY.md`。
+
+---
+
+## 1. 现状：原厂 PXE 是什么
+
+| 项 | 值 |
+|---|---|
+| flash 偏移 | `0x7A000` |
+| 长度 | `0xF800` = 63.5 KB |
+| PCI 厂商/设备 | `14E4:16A7`（Broadcom BCM5703S） |
+| 类别码 | `0x020000`（Ethernet） |
+| 版本串 | `HP Ethernet Boot Agent v6.2.11` |
+| UNDI 串 | `HP UNDI PXE-2.1 (build 082) v6.2.11` |
+| 结构 | `PXENV+` @ `0x7E5A4` 和 `0x82E22`，`!PXE` @ `0x7AF2C` |
+| 版权 | `Copyright (C) 2000,2003 HP` / `(C) 1997-2000 Intel` |
+
+`PCIR` 结构在 `0x7A040`，字段全部实测：
+
+```
+5052 4349  (PCIR)
+e4 14     vendor  0x14E4
+a7 16     device  0x16A7
+60 00     vpd
+18 00     length 0x18
+00        revision
+02 00 00  class 0x020000
+7c 00     image length 0x007C x 512 = 0xF800
+0b 62     code revision 0x620B
+00 80     indicator 0x8000
+```
+
+> **注意**：这个 ROM 里有 **两个** `PCIR`。一个在 `0x7A032`，字段是垃圾
+> （vendor `0xA48D`、length `0x008D`）；真正的描述符在 `0x7A040`。
+> `tools/optrom.validate_rom` 用「vendor 非零 + length == 0x18 + class 非零」
+> 来区分，已验证能正确选中 `0x7A040`。
+
+**为什么它不好用**：PXE 2.1 只支持 TFTP。现代部署栈（HTTP Boot、
+DHCP option 67 指向 URL、iSCSI 直启、IPv6）它一律不认。而且它
+每次启动都弹 `Press F12 for network boot`，自动化部署很难受。
+
+---
+
+## 2. BIOS 怎么加载它：唯一的注入点
+
+BIOS **不会**扫描整个 flash 找 Option ROM。它只扫描 RAM 的
+`C0000–EFFFF`（循环在 `0xB62C8`）：
+
+```asm
+; 0xB62C8
+mov ax, 0xC000
+mov ds, ax
+mov bx, 0
+cmp [bx], 0xAA55        ; 找 55 AA
+jne next
+...
+and esi, 0xFFFFC000     ; 16 KB 对齐
+add esi, 0x4000
+```
+
+而 flash 里的内容要靠**一组硬编码的影子拷贝**送进 RAM。共 7 处：
+
+| 指令位置 | flash 源 | RAM 目标 | 大小 | 内容 |
+|---|---|---|---|---|
+| `0xB1E96` | `0xF52000` | `0x80000` | 56 KB | 数据 |
+| `0xB1FFD` | `0xF38000` | `0x30000` | 40 KB | 诊断文本/代码 |
+| `0xB70D7` | `0xFA0000` | `0x30000` | 64 KB | 模块数据 |
+| `0xB7CDA` | `0xF9A000` | `0xEE000` | 8 KB | Compaq option ROM |
+| `0xD1676` | `0xFB0000` | `0x10000` | 64 KB | 模块数据 |
+| `0xDD47E` | `0xF8A000` | `0xC0000` | 32 KB | ATI VGA |
+| **`0xDCBE9`** | **`0xF7A000`** | 动态段 | **64 KB** | **网卡 PXE** |
+
+网卡这一处是唯一有「可变长度」的，指令字节：
+
+```
+DCBE9  66 BE 00 A0 F7 FF     mov esi, 0xFFF7A000    <- flash 0x7A000
+DCBEF  66 B9 00 40 00 00     mov ecx, 0x4000        <- 0x4000 dwords = 64 KB
+DCBF5  FC                    cld
+DCBF6  67 F3 66 A5           rep movsd
+```
+
+**源地址和长度都是立即数**，这就是注入点。目标段是运行时决定的
+（BIOS 在 1 MB 往下扫一个空闲 ROM 窗口），不需要我们关心。
+
+---
+
+## 3. 往哪儿放：唯一可用的空槽
+
+判断一个区域能不能放 ROM，不能只看它是不是 `FF`——还要看**有没有人读它**。
+`0x30000–0x37FFF` 是 32 KB 的 `FF`，但它是一个影子拷贝的**目标**地址
+（`0xB1FFD` 把 flash `0x38000` 拷到 RAM `0x30000`），放在那儿的 ROM 永远不会被读。
+
+`tools/optrom.find_slots` 把所有已知读取区间扣掉后，得到：
+
+| 偏移 | 大小 | 结论 |
+|---|---|---|
+| `0x00024` | 63 KB | 可用（但紧邻 ROM 头，留给签名较挤） |
+| **`0x224F8`** | **86 KB** | **首选** |
+| `0x42024` | 63 KB | 可用，但起始处有 36 字节模块名字符串 |
+| `0x72645` | 30 KB | 偏小 |
+| `0x93445` | 10 KB | 太小 |
+| `0xC5AD4` | 41 KB | 可用 |
+| `0xE2E0F` | 52 KB | 可用 |
+| `0xF51CC` | 31 KB | 在 boot block 内，**不要动** |
+
+**首选 `0x224F8`**：86 KB，连续 `FF`，与所有 7 处读取区间、3 个原有
+option ROM 零重叠。iPXE 的 `tg3` ROM 通常 50–70 KB（压缩后），
+86 KB 有充足余量。
+
+> 体积约束：ROM 头部第 3 字节（`rom[2]`）是「512 字节块数」，
+> 所以尺寸必须是 512 的倍数。而 `rep movsd` 要求长度是 4 的倍数——
+> 512 的倍数天然满足，不构成额外限制。
+
+---
+
+## 4. 完整替换流程
+
+```bash
+# 1. 构建 iPXE（需要 gcc/nasm/make；tg3 是 14e4:16a7）
+git clone https://github.com/ipxe/ipxe.git
+cd ipxe/src
+make bin/14e4:16a7.pxe       # 或者 .lkrn 用于链式引导
+
+# 2. 校验它是不是合法的 option ROM
+cd -
+python3 - <<'PY'
+import sys; sys.path.insert(0, "tools")
+import optrom
+rom = open("ipxe/src/bin/14e4:16a7.pxe", "rb").read()
+info = optrom.validate_rom(rom)
+print(info)
+PY
+# 期望：size 在 0x8000..0x15800 之间，vendor/device = 0x14E4/0x16A7
+
+# 3. 放进去 + 重定向拷贝指令
+python3 - <<'PY'
+import sys; sys.path.insert(0, "tools")
+import optrom, cpqrom
+
+img = bytearray(open("build/cn.bin", "rb").read())   # 或 stock.bin
+rom = open("ipxe/src/bin/14e4:16a7.pxe", "rb").read()
+
+info = optrom.validate_rom(rom)
+optrom.place_rom(img, rom, optrom.DEFAULT_SLOT)      # 0x224F8
+optrom.retarget_nic_copy(img, optrom.DEFAULT_SLOT, info["size"])
+
+open("build/ipxe.bin", "wb").write(img)
+print("placed", info["size"], "bytes at", hex(optrom.DEFAULT_SLOT))
+PY
+
+# 4. 重新打包容器
+python3 - <<'PY'
+import sys; sys.path.insert(0, "tools")
+import cpqrom
+blob = open("cp005041/CPQP2901.92F", "rb").read()
+_, chunks = cpqrom.unpack(blob)
+img = open("build/ipxe.bin", "rb").read()
+for i, ch in enumerate(chunks):
+    ch.data = img[i * 0x10000:(i + 1) * 0x10000]
+open("build/CPQP2901.92F.ipxe", "wb").write(cpqrom.pack(chunks))
+PY
+```
+
+**改完之后 `0xDCBE9` 处应该是**：
+
+```
+66 BE F8 24 F2 FF     mov esi, 0xFFF224F8    (flash 0x224F8)
+66 B9 <size/4>        mov ecx, <块数>
+FC
+67 F3 66 A5           rep movsd
+```
+
+`retarget_nic_copy` 会自动写入并校验 `66 BE` / `66 B9` 两个前缀，
+如果不是这个形状就报错，避免改错地方。
+
+---
+
+## 5. 风险与回退
+
+| 风险 | 说明 | 缓解 |
+|---|---|---|
+| iPXE ROM 不是合法 option ROM | 缺 `55AA`、校验和不对 | `validate_rom` 在写入前就拒绝 |
+| 放了但 BIOS 不认 | PCI ID 不匹配，或 class 不对 | 必须用 `14e4:16a7` 编译，或用 `--pci-id` 改 PCIR |
+| 覆盖了 64 KB 但 ROM 只有 32 KB | 剩余部分是旧数据，可能被扫到 | 先用 `0xFF` 填满槽，再放 ROM |
+| 想回退 | 原 ROM 就在 `0x7A000`，没被动过 | `restore_nic_copy()` 一条命令还原 |
+
+**回退是免费的**：`place_rom` 只往 `0x224F8` 写，原 PXE 在 `0x7A000`
+一个字节都没动。两条命令回到原厂状态，已验证字节级完全一致：
+
+```python
+optrom.restore_nic_copy(img)   # 0xDCBE9 的立即数恢复成 0xFFF7A000 / 0x4000
+optrom.restore_slot(img)       # 0x224F8..0x38000 填回 0xFF
+```
+
+实测：放入 32 KB 测试 ROM 后共改动 32,772 字节（`0x224F8`–`0xDCBF2`），
+两步还原后与 `stock.bin` **逐字节相同**。
+
+---
+
+## 6. 为什么必须先解决刷写
+
+这一点必须说清楚，否则整个计划落不了地：
+
+- 改 ROM 只是**准备镜像**，不会自动生效；
+- 要让机器用上新 ROM，必须**把镜像写进 Flash**；
+- 而第二台/第三台机器恰恰卡在「写不进去」上。
+
+所以顺序只能是：
+
+```
+修好刷写通道（docs/RECOVERY.md）
+        ↓
+验证能写、能读回、能启动
+        ↓
+再考虑把 iPXE 写进去
+```
+
+反过来的顺序（先改 ROM、再想办法刷）风险高得多：改坏的 ROM 可能
+连恢复模式都进不去，那时只能上编程器。
+
+**如果不想动 Flash**，还有一条零风险的路：**iPXE 链式引导**。
+把 iPXE 编译成 `.lkrn` 或 `.iso`，放进 iLO 虚拟介质或
+现有的 FAT12 虚拟安装盘（`0x10000` 处那个 1.44 MB 卷），
+启动时手工选它。功能上完全等价，只是多一步选择。
+这条路的详细做法见 `docs/MODERNIZATION.md` 第 4 节。
+
+---
+
+## 7. 验证清单
+
+刷之前：
+
+```bash
+python3 -m unittest tools.test_flashtbl tools.test_rompak -v
+./build.sh --check
+```
+
+`selftest.py` 里的相关检查：
+
+- `NIC ROM is the Broadcom PXE` —— 确认 `0x7A000` 仍是 `14E4:16A7`
+- `NIC copy source is 0xFFF7A000` —— 确认 `0xDCBE9` 处仍是原厂立即数
+- `the 86 KB hole survives` —— 确认 `0x224F8` 仍是空闲
+- `localised build is still flashable` —— 确认本地化产物没破坏 flash 表
+
+刷之后（在能启动的机器上）：
+
+```
+1. 自检时看 PXE 版本串是否变成 iPXE
+2. 进 iPXE shell，确认能拿到 DHCP
+3. 试一次 HTTP 启动（iPXE 支持，原厂 PXE 不支持）
+```
+
+---
+
+## 8. 一句话总结
+
+**注入点是一条 `rep movsd` 的两条立即数，落点是 86 KB 的空闲槽，
+回退是免费的。** 技术上已经完全打通；唯一的前置条件是把
+`docs/RECOVERY.md` 里的刷写通道先修好。

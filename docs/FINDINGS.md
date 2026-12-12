@@ -198,3 +198,188 @@ iLO 1.96 事实上是 HP 为这批机器发布的**最后一个**固件（2014-0
 
 ATI ROM 为**标准字节和**校验（`sum(0x8A000..0x92000) & 0xFF == 0`，
 校验字节在 0x8A005）。任何字形改动后必须重算，否则 ROM 不会被 VGA BIOS 接受。
+
+## 6. 刷写机制（本轮新增，全部已验证）
+
+这一节回答"能不能不用官方 `cpqsetup.exe` 刷写"。答案是**能**，
+因为官方那层壳只是把镜像交给 BIOS 自己的 flash 描述符表。
+
+### 6.1 `cpqsetup.exe` 不是刷写器
+
+- `cpqsetup.exe` 里**没有**任何 `ROMPAQ` / `FLASH` / `.BIN` 字符串，
+  它只做硬件检测 + 安装 + 调驱动。
+- 真正的硬件访问在 `cpqftbl.sys`（"ProLiant Flash Table Driver"，
+  PDB 路径 `src\romflash\windows\cpqftbl\`）：`MmMapIoSpace`、
+  `READ_PORT_*`/`WRITE_PORT_*`、`HalGetBusDataByOffset`。
+- `cpqpsmi.sys`（"Compaq System Firmware Driver"）是 SMI 通道，另一条路。
+
+### 6.2 驱动怎么找到表
+
+`cpqftbl.sys` 文件偏移 `0x894`：
+
+```asm
+6a 09            push 9              ; 8 字节签名 + NUL
+68 5c 08 01 00   push 0x1085c        ; "$CPQFLSH"（.data VA）
+57               push edi            ; 映射窗口
+57               push [ebp+8]        ; 设备扩展
+e8 ...           call <扫描>
+```
+
+扫描范围：物理 `0x10000` 长度 `0xF0000`，即传统 1 MB 窗口。
+
+### 6.3 两处表与它们指向的描述符
+
+| 镜像偏移 | 签名 | count | 日期 | 指针 | → 镜像 |
+|---|---|---|---|---|---|
+| `0xDE10F` | `CPQFLSH\0` | 6 | `08/11/1977` | `0xFFFFE000` | `0xFE000` |
+| `0xF4F51` | `$CPQFLSH\0` | 2 | `08/11/1977` | `0xFFFFE44C` | `0xFE44C` |
+
+注意 `0xF4F51` 处的表带一个 `$` 前缀（`0x24`），而 `0xDE10F` 处没有。
+`0xF4F50` 是 `0xFF`，属于前一条 `jmp` 的末字节；`0xF4F51` 才是 `$`。
+两种形式都要接受，`optrom`/`flashtbl` 都做了兼容。
+
+表头结构（两者相同）：
+
+```
++0   char[8]  "CPQFLSH\0"
++8   u32      entry count
++12  u32      reserved = 0
++16  char[10] 日期，无终止符 "08/11/1977"
++26  u32      物理指针（FWH 映射基址 0xFFF00000）
+```
+
+`0xFFFFE000` 是 4 GB 空间最后 8 KB，即 FWH 顶部的 NVRAM 页。
+
+### 6.4 描述符块与控制器记录
+
+`0xFE000` 头 0x12 字节：`u16 0x0031 | u16 0x0014 | u32 0 | u16 0 |
+u16 0x0032 | u16 0 | u16 0xFFE0 | u32 0xFFFFEFFF`。
+
+之后是 **12 条** 0x20 字节控制器记录，格式实测：
+
+```
++0x00 u16 pad      0
++0x02 u16 length   0x0020
++0x04 u16 vendor   0x0E11   (Compaq)
++0x06 u16 device   0xB203   (flash controller，字节 03 b2)
++0x08 u32 flags    0
++0x0C u16 reg      0x0028   (FWH 写保护/块锁定)
++0x0E u16 value    0x00D0 / 0x00DC
++0x10 u32 value_hi 0
++0x16 u16 count    0x004F / 0x0026 / 0x0027
++0x18 u16 kind     0x0001
+```
+
+12 条的 `(offset, value, count)`：
+
+```
+0xFE030 D0 4F   0xFE04E DC 4F   0xFE0EE D0 26   0xFE238 D0 27
+0xFE33C D0 26   0xFE3DC D0 27   0xFE47C D0 4F   0xFE49A DC 4F
+0xFE51C D0 26   0xFE67A D0 27   0xFE77E D0 26   0xFE878 D0 27
+```
+
+**去重后的解锁序列：`config[0x28] <- 0xD0` 然后 `<- 0xDC`。**
+
+`0x28` 在 Intel 82802 FWH 上是写保护/块锁定寄存器。这与 boot block 里
+`out 0xCFC` 的解锁是同一条路径的两个实现。
+
+> 记录**不是**定长数组：`0x20` 是记录内部的长度字段，记录本身从它前
+> 两字节开始。必须按 `20 00 | 11 0e | 03 b2` 魔数定位，不能按步长跳。
+
+### 6.5 boot block 的完整性判定
+
+`0xF5088`：
+
+```asm
+mov esi, 0xFFEFFFEA
+mov ecx, 0x504D4F43      ; "COMP"
+cmp [esi], ecx
+jne <recovery stubs at 0xF5101>
+mov esi, 0xFFEFFFEE
+mov ecx, 0x5141          ; "AQ"
+cmp [esi], ecx
+jne <recovery stubs>
+mov bx, 1                ; 签名有效
+...
+cmp bx, 1
+jne 0xF5101              ; 无效 -> 恢复链
+; 有效才执行 Flash 解锁
+```
+
+**只有 `COMPAQ` 签名有效时才解锁 Flash 写保护。**
+`0xFFFEA` 处实测就是 `COMPAQ`（6 字节），`0xFFFF0` 是
+`EA 00 50 00 F0`（`jmp F000:5000`）。
+
+### 6.6 恢复模式与冗余 ROM
+
+```
+0xFDF14  Compaq ProLiant Server System ROM Upgrade Process:
+0xFDF47  This ProLiant Server requires a System ROM upgrade.
+0xFDF7B  Insert ROMPAQ Diskette...
+0xFDFE5  Booting ROMPAQ Diskette...
+0xD73EA  ROMPAQ or DIAG disk found, Attempting Boot From Floppy Drive (A:)
+0xD74D8  Insert ROMPAQ Diskette and press any key when ready.
+0xBD89F  System will ONLY boot ROMPAQ Utility.
+0xBC73B  REDUNDANT ROM ERROR: Primary ROM invalid.  Booting Backup ROM.
+0xBC7A9  REDUNDANT ROM ERROR: Bootblock invalid.
+0xBC83F  REDUNDANT ROM ERROR: Backup ROM invalid.
+0xBC7F1  Redundant ROM Detected - This system contains a validated...
+```
+
+恢复介质是**软盘 `A:`**，所以 **iLO 虚拟软驱是合法入口**。
+`readme.txt` 也印证冗余 ROM 的存在（"On systems without redundant ROM,
+the current ROM image is backed up to `\cpqsystem\fwbackup\system`"）。
+
+### 6.7 影子拷贝全表（7 处）
+
+| 指令位置 | flash 源 | RAM 目标 | 大小 |
+|---|---|---|---|
+| `0xB1E96` | `0xF52000` | `0x80000` | 56 KB |
+| `0xB1FFD` | `0xF38000` | `0x30000` | 40 KB |
+| `0xB70D7` | `0xFA0000` | `0x30000` | 64 KB |
+| `0xB7CDA` | `0xF9A000` | `0xEE000` | 8 KB |
+| `0xD1676` | `0xFB0000` | `0x10000` | 64 KB |
+| `0xDD47E` | `0xF8A000` | `0xC0000` | 32 KB |
+| **`0xDCBE9`** | **`0xF7A000`** | 动态段 | **64 KB** |
+
+ROM 扫描循环在 `0xB62C8`，只扫 RAM `C0000–EFFFF`
+（`mov ax,0xC000; mov ds,ax; cmp [bx],0xAA55`），**不扫全 flash**。
+
+`0x30000–0x37FFF` 是 32 KB 的 `FF`，但它是 `0xB1FFD` 的**目标**地址，
+放在那里的 ROM 永远不会被读。
+
+`0xDCBE9` 的指令字节：
+
+```
+66 BE 00 A0 F7 FF   mov esi,0xFFF7A000
+66 B9 00 40 00 00   mov ecx,0x4000      (dwords = 64 KB)
+FC                  cld
+67 F3 66 A5         rep movsd
+```
+
+源地址与长度都是立即数，这是 PXE 的唯一注入点。
+
+### 6.8 真实空槽
+
+扣掉全部 7 处读取区间 + 3 个原有 option ROM 后：
+
+```
+0x00024  63 KB
+0x224F8  86 KB   ← 首选（0x224F8..0x38000，与一切零重叠）
+0x42024  63 KB   （起始处有 36 字节模块名字符串）
+0xC5AD4  41 KB
+0xE2E0F  52 KB
+```
+
+### 6.9 原厂 PXE
+
+| 项 | 值 |
+|---|---|
+| 偏移 / 长度 | `0x7A000` / `0xF800` |
+| PCI | `14E4:16A7`（Broadcom BCM5703S） |
+| class | `0x020000` |
+| 版本 | `HP Ethernet Boot Agent v6.2.11` / `UNDI PXE-2.1 (build 082)` |
+| `PCIR` | `0x7A040`（**不是** `0x7A032` 那个垃圾） |
+
+`0x7A032` 处另有一个 `PCIR`，vendor `0xA48D`、length `0x008D`，
+是干扰项。判据：**vendor 非零 + length == 0x18 + class 非零**。
