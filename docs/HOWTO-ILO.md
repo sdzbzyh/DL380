@@ -409,29 +409,91 @@ http://very-long-hostname.example.internal:8000/images/firmware/dl380g3/recovery
 
 ![iLO 许可证对照](img/ilo-licensing.png)
 
-### 5.1 免费试用
+### 5.1 免费试用：HPE 官方 90 天评估许可
 
-HP 提供 **60/90 天评估密钥**（5×5 字符格式，如 `xxxxx-xxxxx-xxxxx-xxxxx`）。
-一个密钥可以同时激活最多 **10 台**服务器。
+**这是唯一合法的免费途径**，HPE 自己提供，在线自助申请，不需要买东西：
 
-> 我不提供具体的密钥串——网上的第三方转贴可能已失效或违规。
-> 请从 HP 官方渠道获取评估密钥，或购买正式许可证（如 `512485-B21`）。
+```
+https://www.hpe.com/info/tryilo
+```
+
+登录 HPE Passport → 点 `Get License` → 填公司名、接受条款 →
+HPE 发邮件 → 在下载页拿一个 **PDF**，里面有 5×5 的密钥。
+
+> **我不会给出具体的密钥串，也不建议你用网上搜到的。** 原因不是保守，
+> 而是两条硬事实：① 密钥按 iLO 世代签发，网上流传的绝大多数是 iLO 2/3/4/5 的，
+> **iLO 1 会直接拒绝**；② 评估许可**一台机器只能装一次**，装错了就浪费了。
+>
+> 完整的来龙去脉、判断方法、以及"装不上怎么办"，
+> 都在 **[`ILO-LICENSE.md`](ILO-LICENSE.md)** 里。
+
+### 5.1b 装之前必做两步
+
+```bash
+# 1. 确认固件 >= 1.60 且当前真的没有许可（<1.60 会静默吞掉密钥）
+python3 tools/ilo_license.py detect --host <ilo-ip>
+
+# 2. 校验密钥形状（离线；会纠正 I/L/O/U 这类常见抄写错误）
+python3 tools/ilo_license.py check <KEY>
+```
+
+`check` 会告诉你密钥是 2005 年前的老格式（以 `2` 开头，G3 同年代）
+还是新格式，并直接指出版式错误：
+
+```
+result  : REJECTED
+  - contains character(s) 'O' that never appear in an iLO key
+  - did you mean 247RH-ZPJ8S-7B17D-FCE55-DDD10 ?
+```
+
+**绝大多数"密钥无效"其实是抄写错误**，这一步能省掉一次浪费。
+
+### 5.1c 装不上怎么办
+
+不需要许可的替代路径，所以拿不到许可**不是死路**：
+
+| 想做的事 | 无许可的做法 |
+|---|---|
+| 刷 BIOS | **ROMPAQ 恢复模式**（`RECOVERY.md`）——不需要虚拟介质 |
+| 装系统 / 跑诊断程序 | **PXE 网络引导**（`PXE.md`）——不是许可功能 |
+| 远程开机、看日志、查硬件 | SSH + CLP、IPMI——永远免费 |
+| 看 POST 画面 | 接物理显示器 |
 
 ### 5.2 安装许可证
 
-**方式一（网页）**：登录 → `Administration` → `Licensing` → 输入 5×5 密钥 → `Install`
+**方式一（推荐，生成脚本）**：
 
-**方式二（CLP，不需要网页）**：
+```bash
+python3 tools/ilo_license.py install --key <KEY> --host <ilo-ip> --outdir build/ilo
+ssh -o MACs=hmac-sha1 Administrator@<ilo-ip> < build/ilo/license.clp
+```
+
+**方式二（网页）**：登录 → `Administration` → `Licensing` →
+填 5×5 密钥 → `Install`
+
+**方式三（手敲 CLP）**：
 
 ```
-set /map1/license key=xxxxx-xxxxx-xxxxx-xxxxx
+set /map1 license=xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
 ```
 
-装完 **必须重启 iLO**（不是主机）：
+> 注意写法：是 **`set /map1 license=`**（空格，且**没有** `key=` 前缀）。
+> 不是 `set /map1/license key=...`。写错会得到 `Invalid target`。
+> 这个形式来自 HPE 公告 `c00910223` 和 iLO 1 脚本手册。
+
+装完 **必须重启 iLO**（不是主机），否则许可不生效：
 
 ```
 reset /map1
 ```
+
+验证：
+
+```
+show /map1/license
+```
+
+期望 `License Type` 变成 `iLO Advanced`，且 `Not Licensed` 消失。
 
 ### 5.3 没有许可证怎么办
 

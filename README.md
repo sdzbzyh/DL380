@@ -18,6 +18,7 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 | `docs/RECOVERY.md` | **无显示机器的刷写方案**：BIOS 自带 ROMPAQ 恢复模式、flash 表解码、自建刷写器 |
 | `docs/PXE.md` | **iPXE 替换**：注入点、空闲槽、体积约束、回退方式 |
 | `docs/HOWTO-ILO.md` | **iLO 完整操作手册**：不用 XP 的管理通道、虚拟介质为什么失败、许可证、端到端流程 |
+| `docs/ILO-LICENSE.md` | **iLO 1 许可证**：为什么网上密钥不能用、官方 90 天评估许可怎么申请、装不上怎么办 |
 | `NOTICE.md` | 第三方素材与字体许可（GNU Unifont，含字体例外） |
 
 ## 快速开始
@@ -45,6 +46,11 @@ python3 tools/ilo_image.py cp023366/ilo196.bin
 
 # 生成 iLO 的 CLP / XML 配置脚本
 python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
+
+# 许可证：校验形状（离线）/ 查设备状态 / 生成安装脚本
+python3 tools/ilo_license.py check 247RH-ZPJ8S-7B17D-FCE55-DDD17
+python3 tools/ilo_license.py detect --host <ilo-ip>
+python3 tools/ilo_license.py install --key <KEY> --host <ilo-ip> --outdir build/ilo
 
 # iLO 虚拟介质的 HTTP 服务器（支持 Range —— python -m http.server 不支持）
 python3 -u tools/vmserver.py build/ --port 8000
