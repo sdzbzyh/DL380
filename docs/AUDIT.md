@@ -14,6 +14,36 @@
 > 结论分级：**已确认缺陷**（有实证）、**残余风险**（机理成立但未
 > 实测）、**设计已缓解**（现有机制已覆盖并有证据）。
 
+## 当前状态（交接快照，2026-12-11）
+
+接续工作先读这一节。分支 `arena/73ef66f2-dl380`，HEAD 以 `git log`
+为准；全部工作已提交并推送（工作区应保持干净，`tools/.cache/` 与
+`__pycache__/` 是可再生的忽略缓存，不回仓）。
+
+- **已完成**：iPXE 进原厂 PXE 空槽方案（`docs/PXE.md`）；原厂样式
+  SoftPaq 打包与 ZIP 绝对偏移修复（A1）；`--relax-os` 三处补丁；
+  全链路审计与残余风险清单（本文件 A1–A17）；`preflight_bios.py`
+  母版核对工具；只读 DOS 全片读出器 `tools/BIOSDUMP.COM`
+  （`docs/RECOVERY.md` 路径 D，Unicorn 仿真验证，未真机跑过）。
+- **用户已实测确认**：run `53095087793` 的新 exe 直接运行已不再报
+  “package definition file was not found”（cpqstub 阶段通过）。
+  **尚未实机刷写**——用户暂时无法刷机，且 dump 分析通过前不要在
+  第二台点 Install。
+- **当前待办（用户在第二台目标机执行；目标机只有默认操作系统，
+  一律不用 Python，只用 cmd 批处理与 DOS）**：
+  1. 管理员 cmd 运行 `tools/collect_info.bat`，带回
+     `C:\\DL380INFO`（含 CPQSYSTEM 清单与历史 LOG）；另记 RBSU
+     主/备份两银行 ROM 日期、安装器对话框顶部当前 ROM 日期。
+  2. 按 `docs/RECOVERY.md` 路径 D 用 `BIOSDUMP.COM` 经 iLO 虚拟
+     软驱读出 `BIOSDUMP.BIN`（1 MiB），带回后用
+     `tools/preflight_bios.py` 核对布局假设，再决定刷写与母版。
+- **约束与禁区**：刷写仍只动空槽 `0x224F8` 与 `0xDCBE9` 两立即数、
+  保留原厂 PXE `0x7A000` 与 ROMPaq 回退；分析在本机（可用 Python），
+  目标机只跑批处理/DOS 只读程序。
+- **关键指纹**：exe 见 `docs/PXE.md` 指纹表（run 53095087793）；
+  `BIOSDUMP.COM` sha256 `ef2b6f6b…dd8036`（钉在
+  `tools/test_dosreader.py`）；坏构建 artifact 已从 GitHub 删除。
+
 ## 结论摘要
 
 | 编号 | 事项 | 等级 | 状态 |
