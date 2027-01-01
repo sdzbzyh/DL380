@@ -13,6 +13,8 @@ on:
       - ".github/workflows/build-ipxe-bios.yml"
       - "tools/package_ipxe_bios.py"
       - "tools/test_package_ipxe_bios.py"
+      - "tools/pack_softpaq.py"
+      - "tools/test_pack_softpaq.py"
       - "tools/optrom.py"
       - "tools/cpqrom.py"
       - "tools/flashtbl.py"
@@ -99,6 +101,11 @@ jobs:
           # Pre-flash chainload-test images (NOT for insertion into BIOS).
           cp "../ipxe-src/src/${BINDIR}/14e416a7.pxe" build/ipxe-bios-package/ipxe-14e4-16a7.pxe
           cp "../ipxe-src/src/${BINDIR}/14e416a7.lkrn" build/ipxe-bios-package/ipxe-14e4-16a7.lkrn
+          # Factory-format SoftPaq: same cpqstub + ZIP, modified ROM inside.
+          python3 tools/pack_softpaq.py \
+            --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
+            --out build/ipxe-bios-package/cp005041-ipxe.exe \
+            --force
           (cd build/ipxe-bios-package && for f in *; do [ "$f" = SHA256SUMS.txt ] || sha256sum "$f"; done > SHA256SUMS.txt)
           ls -l build/ipxe-bios-package
           cat build/ipxe-bios-package/manifest.json
@@ -106,7 +113,7 @@ jobs:
       - name: Run packaging tests
         working-directory: dl380
         run: |
-          python3 -m unittest tools.test_package_ipxe_bios tools.test_optrom tools.test_rompak -v
+          python3 -m unittest tools.test_package_ipxe_bios tools.test_pack_softpaq tools.test_optrom tools.test_rompak -v
 
       - name: Upload BIOS package artifact
         uses: actions/upload-artifact@v4

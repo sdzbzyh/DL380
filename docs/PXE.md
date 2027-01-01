@@ -198,7 +198,24 @@ python3 tools/package_ipxe_bios.py \
 
 输出目录包含：修改后的 ROMPaq 容器 `CPQP2901.92F.ipxe`、扁平镜像
 `ipxe-bios.bin`、插入的 ROM 原件、`CPQP2901.92F.stock` 回滚容器、
-`manifest.json`（哈希/尺寸/差异范围）与 `SHA256SUMS.txt`。
+`manifest.json`（哈希/尺寸/差异范围）、原厂格式的 SoftPaq exe
+`cp005041-ipxe.exe` 与 `SHA256SUMS.txt`。
+
+`cp005041-ipxe.exe` 由 `tools/pack_softpaq.py` 生成：它保留原厂
+`cpqstub` 和 ZIP 负载的全部 8 个文件与顺序，只把 ZIP 里的
+`CPQP2901.92F` 换成修改版容器（其余文件逐字节照抄）。因为负载变了，
+原厂 Authenticode 签名被清除（安全目录清零）并重算 PE 校验和，
+所以它是**无签名**的原厂格式 exe，Windows 可能会提示未知发布者——
+这是本地重打包的预期状态。它走的仍是原厂 Windows 安装路径
+（`CPQSETUP.EXE` + `cpqftbl.sys`，仅 NT/2000/2003）；
+没有可用 Windows 路径的机器应改用同一个 `CPQP2901.92F.ipxe`
+容器走 ROMPAQ 恢复方式（`docs/RECOVERY.md`）。手动等价命令：
+
+```bash
+python3 tools/pack_softpaq.py \
+  --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
+  --out build/ipxe-bios-package/cp005041-ipxe.exe
+```
 打包工具在写入前强制检查：ROM 必须有 `55AA`、头部 PCIR 指针、精确的
 `14E4:16A7` + Ethernet class、声明尺寸 ≤ 86 KB 空槽；写入后强制检查：
 与原厂镜像的差异只能落在空槽和 `0xDCBE9` 两条立即数内、原 PXE
