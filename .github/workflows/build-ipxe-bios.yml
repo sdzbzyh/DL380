@@ -48,14 +48,32 @@ jobs:
       - name: Trim features the G3 tg3 ROM does not need
         working-directory: ipxe-src/src
         run: |
+          # The G3 free slot is 0x15B08 bytes; the default tg3 ROM declares
+          # 0x16C00.  Keep IPv4/DHCP/DNS/TFTP/HTTP/script/bzImage/PXE/iSCSI,
+          # drop everything a 2003 BCM5703X in a DL380 cannot use.  This is a
+          # deliberate lean profile for fitting the hole, not a general iPXE.
           cat > config/local/general.h <<'EOF'
-          /* DL380 G3: keep IPv4/HTTP/TFTP/script/iSCSI; drop FC/IB/wireless. */
+          #undef NET_PROTO_EAPOL
+          #undef NET_PROTO_LACP
+          #undef DOWNLOAD_PROTO_DATA
+          #undef HTTP_AUTH_DIGEST
+          #undef SANBOOT_PROTO_AOE
+          #undef SANBOOT_PROTO_HTTP
           #undef SANBOOT_PROTO_FCP
           #undef SANBOOT_PROTO_IB_SRP
+          #undef CPUID_CMD
           #undef FCMGMT_CMD
+          #undef FORM_CMD
           #undef IBMGMT_CMD
+          #undef IMAGE_ARCHIVE_CMD
           #undef IWMGMT_CMD
+          #undef LOGIN_CMD
           #undef PEERMGMT_CMD
+          #undef IMAGE_DER
+          #undef IMAGE_PEM
+          #undef IMAGE_PNG
+          #undef IMAGE_ELF
+          #undef IMAGE_MULTIBOOT
           EOF
           cat config/local/general.h
 

@@ -182,6 +182,13 @@ PY
 **pinned commit** 构建 `14e416a7.rom`（同时构建 `.pxe/.lkrn` 供预检），
 再调用 `tools/package_ipxe_bios.py` 完成插入与打包。手动等价命令：
 
+> 实测：默认配置的 tg3 ROM 声明尺寸是 `0x16C00`（93,184 B），比 86 KB
+> 空槽（`0x15B08`）大 4,344 B，**直接放不下**。workflow 因此使用一份
+> 精简 profile（`config/local/general.h`）：保留 IPv4/DHCP/DNS/TFTP/HTTP/
+> script/bzImage/PXE/iSCSI，去掉 FC/IB/AoE/HTTP-SAN、PNG/PEM/DER、
+> ELF/MultiBoot 及一批管理命令。`.mrom` 不用——它的头部尺寸不含 payload，
+> 在这台 BIOS 影子拷贝的路径上不能简单等同于整文件拷贝。
+
 ```bash
 python3 tools/package_ipxe_bios.py \
   --rom ipxe/src/bin-x86_64-pcbios/14e416a7.rom \
