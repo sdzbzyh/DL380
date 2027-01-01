@@ -53,6 +53,10 @@ python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
 python3 tools/nic_fw.py verify
 python3 tools/nic_fw.py match   # 默认 DL380 G3 板载 NC7781 (14E4:16A7 / 0E11:00CB)
 
+# iPXE 进 BIOS 打包：Actions 按 pinned commit 构建 14e4:16a7.rom 后等价于
+python3 tools/package_ipxe_bios.py --rom ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom \
+    --ipxe-commit <commit> --outdir build/ipxe-bios-package
+
 # 许可证：校验形状（离线）/ 查设备状态 / 生成安装脚本
 python3 tools/ilo_license.py check 247RH-ZPJ8S-7B17D-FCE55-DDD17
 python3 tools/ilo_license.py detect --host <ilo-ip>
@@ -115,6 +119,7 @@ python3 tools/selftest.py
 | 刷写介质 | 1.44 MB 启动盘：payload + AUTOEXEC + SHA256 | `tools/mkflash.py` |
 | 刷写可行性 | 解析 BIOS 自带 flash 表，校验镜像可否安全刷入 | `tools/flashtbl.py` |
 | PXE 替换 | 校验/放置 option ROM，重定向影子拷贝 | `tools/optrom.py` |
+| PXE 打包 | Actions 构建 iPXE `.rom` 并生成可回滚 BIOS 包（先链式预检） | `tools/package_ipxe_bios.py`、`.github/workflows/build-ipxe-bios.yml` |
 
 **能力边界**：字库只有 0x80–0xFF 共 128 个码位，因此单次构建最多 64 个汉字；
 本次实际用了 49 个，覆盖内存自检、CPU 信息、错误提示等核心屏。要支持完整

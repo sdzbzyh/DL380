@@ -127,21 +127,24 @@ option ROM 零重叠。iPXE 的 `tg3` ROM 通常 50–70 KB（压缩后），
 ## 4. 完整替换流程
 
 ```bash
-# 1. 构建 iPXE（需要 gcc/nasm/make；tg3 是 14e4:16a7）
+# 1. 构建 iPXE PCI ROM（需要 gcc/nasm/make；tg3 是 14e4:16a7）
+#    注意：要放进 BIOS 空槽的是 .rom（带 55AA/PCIR 的 PCI option ROM）。
+#    .pxe 是没有 ROM 头的 NBP，只能被原厂 PXE 链式加载，千万别放进空槽。
 git clone https://github.com/ipxe/ipxe.git
 cd ipxe/src
-make bin/14e4:16a7.pxe       # 或者 .lkrn 用于链式引导
+make bin-x86_64-pcbios/14e4:16a7.rom
+make bin-x86_64-pcbios/14e4:16a7.pxe   # 仅供刷机前链式预检，不要插入 BIOS
 
 # 2. 校验它是不是合法的 option ROM
 cd -
 python3 - <<'PY'
 import sys; sys.path.insert(0, "tools")
 import optrom
-rom = open("ipxe/src/bin/14e4:16a7.pxe", "rb").read()
+rom = open("ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom", "rb").read()
 info = optrom.validate_rom(rom)
 print(info)
 PY
-# 期望：size 在 0x8000..0x15800 之间，vendor/device = 0x14E4/0x16A7
+# 期望：size 不超过空槽 0x15B08，vendor/device = 0x14E4/0x16A7，class 为 Ethernet
 
 # 3. 放进去 + 重定向拷贝指令
 python3 - <<'PY'
@@ -149,7 +152,7 @@ import sys; sys.path.insert(0, "tools")
 import optrom, cpqrom
 
 img = bytearray(open("build/cn.bin", "rb").read())   # 或 stock.bin
-rom = open("ipxe/src/bin/14e4:16a7.pxe", "rb").read()
+rom = open("ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom", "rb").read()
 
 info = optrom.validate_rom(rom)
 optrom.place_rom(img, rom, optrom.DEFAULT_SLOT)      # 0x224F8
@@ -172,6 +175,35 @@ open("build/CPQP2901.92F.ipxe", "wb").write(cpqrom.pack(chunks))
 PY
 ```
 
+### 4.1 推荐路径：Actions 构建 + 自动打包（已落地）
+
+沙箱里没有 `nasm/mtools` 时不要勉强本地构建 iPXE——仓库已经有
+`.github/workflows/build-ipxe-bios.yml`，用 iPXE 官方 builder 容器按
+**pinned commit** 构建 `14e4:16a7.rom`（同时构建 `.pxe/.lkrn` 供预检），
+再调用 `tools/package_ipxe_bios.py` 完成插入与打包。手动等价命令：
+
+```bash
+python3 tools/package_ipxe_bios.py \
+  --rom ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom \
+  --ipxe-commit <构建用的 iPXE commit> \
+  --outdir build/ipxe-bios-package
+```
+
+输出目录包含：修改后的 ROMPaq 容器 `CPQP2901.92F.ipxe`、扁平镜像
+`ipxe-bios.bin`、插入的 ROM 原件、`CPQP2901.92F.stock` 回滚容器、
+`manifest.json`（哈希/尺寸/差异范围）与 `SHA256SUMS.txt`。
+打包工具在写入前强制检查：ROM 必须有 `55AA`、头部 PCIR 指针、精确的
+`14E4:16A7` + Ethernet class、声明尺寸 ≤ 86 KB 空槽；写入后强制检查：
+与原厂镜像的差异只能落在空槽和 `0xDCBE9` 两条立即数内、原 PXE
+（`0x7A000`）逐字节未动、槽尾仍是 `0xFF`、容器解包往返字节级一致。
+
+**真正刷机前的安全门槛（不可跳过）**：先用同一构建的
+`ipxe-14e4-16a7.pxe` 经原厂 PXE **链式加载**实际跑一遍——拿到 DHCP、
+能 HTTP 启动脚本、两个板载口（`.0/.1`）都试过。链式预检证明的是
+“这份 iPXE 代码在 BCM5703X 上能活”；打包证明的是“这次写进去的字节
+就是被校验过的那一份”。两者都过才谈刷 Flash，且刷前必须留好
+机器当前 BIOS 的备份/回读件与电源不中断条件（见 `docs/RECOVERY.md`）。
+
 **改完之后 `0xDCBE9` 处应该是**：
 
 ```
@@ -191,6 +223,7 @@ FC
 | 风险 | 说明 | 缓解 |
 |---|---|---|
 | iPXE ROM 不是合法 option ROM | 缺 `55AA`、校验和不对 | `validate_rom` 在写入前就拒绝 |
+| 误把 `.pxe` NBP 当 ROM 插入 | `.pxe` 没有 `55AA/PCIR`，BIOS 不会执行 | 插入只认 `.rom`；`.pxe` 只用于链式预检 |
 | 放了但 BIOS 不认 | PCI ID 不匹配，或 class 不对 | 必须用 `14e4:16a7` 编译，或用 `--pci-id` 改 PCIR |
 | 覆盖了 64 KB 但 ROM 只有 32 KB | 剩余部分是旧数据，可能被扫到 | 先用 `0xFF` 填满槽，再放 ROM |
 | 想回退 | 原 ROM 就在 `0x7A000`，没被动过 | `restore_nic_copy()` 一条命令还原 |

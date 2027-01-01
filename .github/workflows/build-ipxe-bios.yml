@@ -1,0 +1,97 @@
+name: Build DL380 G3 iPXE BIOS package
+
+# Builds a tg3 (14e4:16a7) iPXE PCI ROM with the iPXE project's own builder
+# image, then uses tools/package_ipxe_bios.py to insert it into the verified
+# free hole of the stock P29 BIOS and repack the ROMPaq container.
+# The resulting workflow artifact is a *test-machine* package: chainload-test
+# the same iPXE build before flashing anything (see docs/PXE.md).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-ipxe-bios.yml"
+      - "tools/package_ipxe_bios.py"
+      - "tools/test_package_ipxe_bios.py"
+      - "tools/optrom.py"
+      - "tools/cpqrom.py"
+      - "tools/flashtbl.py"
+      - "tools/pkware_dcl.py"
+
+permissions:
+  contents: read
+
+env:
+  # Pinned for reproducibility; bump deliberately together with a test build.
+  IPXE_COMMIT: "280c195e4c592a4445d3f5d96b6465da7b5d03a4"
+  BINDIR: "bin-x86_64-pcbios"
+
+jobs:
+  build:
+    name: iPXE tg3 ROM + BIOS package
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ipxe/ipxe-builder-x86_64
+    steps:
+      - name: Check out DL380 tools
+        uses: actions/checkout@v4
+        with:
+          path: dl380
+
+      - name: Check out iPXE at pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ipxe/ipxe
+          ref: ${{ env.IPXE_COMMIT }}
+          path: ipxe-src
+
+      - name: Trim features the G3 tg3 ROM does not need
+        working-directory: ipxe-src/src
+        run: |
+          cat > config/local/general.h <<'EOF'
+          /* DL380 G3: keep IPv4/HTTP/TFTP/script/iSCSI; drop FC/IB/wireless. */
+          #undef SANBOOT_PROTO_FCP
+          #undef SANBOOT_PROTO_IB_SRP
+          #undef FCMGMT_CMD
+          #undef IBMGMT_CMD
+          #undef IWMGMT_CMD
+          #undef PEERMGMT_CMD
+          EOF
+          cat config/local/general.h
+
+      - name: Build tg3 ROMs
+        working-directory: ipxe-src/src
+        run: |
+          make -j"$(nproc)" \
+            ${{ env.BINDIR }}/14e4:16a7.rom \
+            ${{ env.BINDIR }}/14e4:16a7.pxe \
+            ${{ env.BINDIR }}/14e4:16a7.lkrn
+          ls -l ${{ env.BINDIR }}/14e4:16a7.*
+
+      - name: Package into stock BIOS (validated, original ROM kept)
+        working-directory: dl380
+        run: |
+          python3 tools/package_ipxe_bios.py \
+            --rom "../ipxe-src/src/${BINDIR}/14e4:16a7.rom" \
+            --ipxe-commit "${IPXE_COMMIT}" \
+            --outdir build/ipxe-bios-package \
+            --force
+          # Pre-flash chainload-test images (NOT for insertion into BIOS).
+          cp "../ipxe-src/src/${BINDIR}/14e4:16a7.pxe" build/ipxe-bios-package/ipxe-14e4-16a7.pxe
+          cp "../ipxe-src/src/${BINDIR}/14e4:16a7.lkrn" build/ipxe-bios-package/ipxe-14e4-16a7.lkrn
+          (cd build/ipxe-bios-package && for f in *; do [ "$f" = SHA256SUMS.txt ] || sha256sum "$f"; done > SHA256SUMS.txt)
+          ls -l build/ipxe-bios-package
+          cat build/ipxe-bios-package/manifest.json
+
+      - name: Run packaging tests
+        working-directory: dl380
+        run: |
+          python3 -m unittest tools.test_package_ipxe_bios tools.test_optrom tools.test_rompak -v
+
+      - name: Upload BIOS package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dl380-g3-ipxe-bios-package
+          path: dl380/build/ipxe-bios-package
+          if-no-files-found: error
+          retention-days: 90
