@@ -15,6 +15,10 @@ This tool rebuilds that exact format with one entry replaced -- the
 ``CPQP2901.92F`` ROMPaq container produced by
 ``tools/package_ipxe_bios.py``.  Entry order, names, timestamps and
 attributes are preserved; every other entry is copied byte-for-byte.
+Like the factory writer, ZIP offsets are stored file-absolute (the
+stub's own unzipper seeks to them verbatim; ZIP-relative offsets make
+it abort with "A package definition file was not found.  The file is
+not a valid Package.").
 
 Because the payload changes, the factory Authenticode signature no longer
 matches.  The patched stub therefore has its security directory cleared
@@ -300,6 +304,79 @@ def patch_os_gates(name: str, data: bytes) -> bytes:
     return bytes(buf)
 
 
+def _zip_central_offsets(zip_bytes: bytes):
+    """Yield (central_dir_pos, header_offset) plus EOCD facts for a ZIP.
+
+    Returns (eocd_pos, cd_size, cd_off, [(pos, header_offset), ...]).
+    Offsets are whatever is stored in the file (relative or absolute);
+    callers decide.  Raises ValueError on structural surprises.
+    """
+    eocd = zip_bytes.rfind(b"PK\x05\x06")
+    if eocd < 0:
+        raise ValueError("ZIP: end-of-central-directory not found")
+    if eocd + 22 > len(zip_bytes):
+        raise ValueError("ZIP: truncated end-of-central-directory")
+    (disk, cd_disk, n_disk, n_total, cd_size, cd_off,
+     comment_len) = struct.unpack_from("<HHHHIIH", zip_bytes, eocd + 4)
+    if disk or cd_disk or n_disk != n_total:
+        raise ValueError("ZIP: multi-disk archives are not supported")
+    if eocd + 22 + comment_len != len(zip_bytes):
+        raise ValueError("ZIP: unexpected trailing bytes after EOCD")
+    entries = []
+    pos = cd_off
+    end = cd_off + cd_size
+    if end > len(zip_bytes):
+        raise ValueError("ZIP: central directory runs past end of file")
+    while pos < end:
+        if zip_bytes[pos:pos + 4] != b"PK\x01\x02":
+            raise ValueError(f"ZIP: bad central signature at {pos:#x}")
+        nlen, xlen, clen = struct.unpack_from("<HHH", zip_bytes, pos + 28)
+        hoff = struct.unpack_from("<I", zip_bytes, pos + 42)[0]
+        entries.append((pos, hoff))
+        pos += 46 + nlen + xlen + clen
+    if pos != end:
+        raise ValueError("ZIP: central directory size mismatch")
+    if len(entries) != n_total:
+        raise ValueError("ZIP: entry count mismatch")
+    return eocd, cd_size, cd_off, entries
+
+
+def _absolutize_zip_offsets(zip_bytes: bytes, stub_len: int) -> bytes:
+    """Shift ZIP offsets by ``stub_len`` so they are file-absolute.
+
+    The factory SoftPaq writer stores *absolute* offsets (including the
+    cpqstub size): in stock ``cp005041.exe`` the first entry's local
+    header offset is ``0x1F000``, not 0, and the EOCD central-directory
+    offset likewise counts from byte 0 of the .exe.  Python's zipfile
+    silently compensates for either convention when reading, but the
+    2004-era cpqstub unzipper inside the stub seeks to the stored
+    values verbatim -- with ZIP-relative offsets it lands in the middle
+    of compressed data, finds no entries, and the stub aborts with
+    "A package definition file was not found.  The file is not a valid
+    Package."  Rewriting the offsets to the factory convention makes
+    the rebuilt file readable by the original stub (and still by
+    zipfile, which then sees a zero concat adjustment).
+    """
+    _eocd, _cd_size, _cd_off, entries = _zip_central_offsets(zip_bytes)
+    out = bytearray(zip_bytes)
+    for pos, hoff in entries:
+        struct.pack_into("<I", out, pos + 42, hoff + stub_len)
+    eocd, _s, cd_off, _e = _zip_central_offsets(bytes(out))
+    struct.pack_into("<I", out, eocd + 16, cd_off + stub_len)
+    return bytes(out)
+
+
+def _check_absolute_offsets(exe: bytes, stub_len: int) -> None:
+    """Require factory-style absolute ZIP offsets in the finished .exe."""
+    eocd, cd_size, cd_off, entries = _zip_central_offsets(exe)
+    if cd_off != stub_len + (eocd - cd_size - stub_len):
+        raise ValueError("central directory offset is not file-absolute")
+    for _pos, hoff in entries:
+        if hoff < stub_len or exe[hoff:hoff + 4] != b"PK\x03\x04":
+            raise ValueError(
+                f"entry local-header offset {hoff:#x} is not file-absolute")
+
+
 def build_softpaq(stock_exe: bytes, replacement: bytes, *,
                   entry: str = DEFAULT_ENTRY,
                   xml_entry: str = DEFAULT_XML_ENTRY,
@@ -362,7 +439,8 @@ def build_softpaq(stock_exe: bytes, replacement: bytes, *,
             ni.header_offset = 0
             zout.writestr(ni, payloads[info.filename])
 
-    out = bytearray(_patched_stub(stock_exe) + buf.getvalue())
+    zip_bytes = _absolutize_zip_offsets(buf.getvalue(), stub_end)
+    out = bytearray(_patched_stub(stock_exe) + zip_bytes)
     struct.pack_into("<I", out, lay["checksum_off"], pe_checksum(bytes(out)))
     result = bytes(out)
 
@@ -407,6 +485,9 @@ def _verify(new_exe: bytes, stock_exe: bytes, replacement: bytes, entry: str,
     sec_va, sec_sz = struct.unpack_from("<II", new_exe, lay["security_dir_off"])
     if (sec_va, sec_sz) != (0, 0):
         raise ValueError("security directory was not cleared")
+    # Factory ZIP offsets are file-absolute; Python's zipfile would
+    # tolerate relative ones, but cpqstub's own unzipper would not.
+    _check_absolute_offsets(new_exe, lay["stub_end"])
     try:
         znew = zipfile.ZipFile(io.BytesIO(new_exe))
         zold = zipfile.ZipFile(io.BytesIO(stock_exe))

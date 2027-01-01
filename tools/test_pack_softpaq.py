@@ -63,6 +63,28 @@ class BuildSoftpaqTests(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<I", new, lay["checksum_off"])[0],
                          pack_softpaq.pe_checksum(new))
 
+    def test_zip_offsets_are_file_absolute_like_factory(self):
+        # Regression test: cpqstub's unzipper seeks to the stored offsets
+        # verbatim.  The factory file stores file-absolute offsets (first
+        # local header at 0x1F000, right after the stub); ZIP-relative
+        # offsets make the stub report "A package definition file was
+        # not found.  The file is not a valid Package."
+        stock = stock_exe()
+        result = pack_softpaq.build_softpaq(stock, modified_container())
+        new = result["exe"]
+        lay = pack_softpaq._pe_layout(stock)
+        stub_len = lay["stub_end"]
+        self.assertEqual(new[stub_len:stub_len + 4], b"PK\x03\x04")
+        eocd, cd_size, cd_off, entries = pack_softpaq._zip_central_offsets(new)
+        self.assertEqual(cd_off, eocd - cd_size)
+        self.assertEqual(entries[0][1], stub_len)
+        for _pos, hoff in entries:
+            self.assertEqual(new[hoff:hoff + 4], b"PK\x03\x04")
+        # And the stock file itself uses the same convention.
+        s_end = stock.rfind(b"PK\x05\x06") + 22
+        _se, _ss, _so, s_entries = pack_softpaq._zip_central_offsets(stock[:s_end])
+        self.assertEqual(s_entries[0][1], stub_len)
+
     def test_pe_checksum_matches_factory_file(self):
         # The algorithm was verified against the untouched factory exe.
         stock = stock_exe()
