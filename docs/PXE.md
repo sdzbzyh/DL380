@@ -270,8 +270,14 @@ Vista/7 x86 的版本行与门补丁已放行，但驱动兼容性未经实测�
 | 修改后容器 | `CPQP2901.92F.ipxe`，551,708 B，sha256 `cb64c375733ac8cf43acb72e80a7cc525245a1963c8a307900a22c02fe362369` |
 | 扁平镜像 sha256 | `7450a2d6c63b5f1b44ab5e4d95cfc4099513e385848622db67fd84698002766f` |
 | 与原厂差异 | 87,178 字节，全部落在空槽与 `0xDCBE9` 立即数内；原 PXE 未动 |
-| 原厂格式 exe | `cp005041-ipxe.exe`，782,864 B，sha256 `6149baceb31ff8bf89b9f9442c791f6a66a4d29d523cc7efa2a8c7bdcac073e5`（run 53091409712 生成；无签名，负载与上表容器一致；run 53092373681 复现同一哈希） |
-| 放宽 OS 版 exe | `cp005041-ipxe-relax.exe`，782,916 B，sha256 `6819e94721944df5f44662c3e1316711a4486fa5551062095bdc840a1b3ca1b2`（run 53092373681；同 ROM，`--relax-os`：3 处跳转补丁 + XML 补 NT 6.0/6.1 行） |
+| 原厂格式 exe | `cp005041-ipxe.exe`，782,864 B，sha256 `ac400175e1399a40fe46f2f7b715d30c3bdc6de9fd45378fec6323e6aced832a`（run 53095087793；无签名，负载与上表容器一致） |
+| 放宽 OS 版 exe | `cp005041-ipxe-relax.exe`，782,916 B，sha256 `eaa7b100c5f9ae26babcf694a6fd4286b608deb0f782f87fd595d1c42b0bb16a`（run 53095087793；同 ROM，`--relax-os`：3 处跳转补丁 + XML 补 NT 6.0/6.1 行） |
+
+> 注意：run 53092373681 及更早的 exe（标准版 `6149bace…`、放宽版
+> `6819e947…`）**不要再用**——那时打包器写的是 ZIP 相对偏移，
+> cpqstub 按绝对偏移寻址会报 “A package definition file was not
+> found. The file is not a valid Package.”。run 53095087793 已按
+> 原厂约定改成文件绝对偏移，请用新构建并以 `SHA256SUMS.txt` 核对。
 
 下载后先用 `sha256sum -c SHA256SUMS.txt` 核对，再做链式预检，
 不要直接刷机。
