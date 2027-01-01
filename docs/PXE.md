@@ -216,6 +216,37 @@ python3 tools/pack_softpaq.py \
   --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
   --out build/ipxe-bios-package/cp005041-ipxe.exe
 ```
+
+#### 放宽操作系统限制（`--relax-os`，新增）
+
+上面那个默认 exe 走原厂安装路径时只认原厂的年代。调查
+`cpqsetup.exe`/`cqsfbase.dll` 的反汇编后确认：真正的硬门槛在二进制里，
+不在机器型号（型号检查仍原样保留）：
+
+- `cpqsetup.exe` 函数 `0x4071f1`：`GetVersionExA` 后判断
+  `wProductType==2`（NT）且 `dwMajorVersion>=5` 才返回“可安装”
+  （VA `0x407247`/`0x407250`，短跳转 `jb` 在文件偏移 `0x7257`）。
+- `cpqsetup.exe` 函数 `0x40d026`：只问 `wProductType==2`
+  （VA `0x40d04a`，文件偏移 `0xd051` 的 `jne`）。
+- `cqsfbase.dll` 函数 `0x100057c0`：`GetVersion` 后 `cmp $5,%al`，
+  主版本 ≥5 才报告“NT≥5”（文件偏移 `0x57d0` 的 `jae`）。
+
+有趣的是 XML 的 `prerequisites` 里 5.1（XP 客户端）本来就有，只是
+没有 6.0/6.1。`--relax-os` 因此做三件可审计的事：把上面三处条件跳转
+改成无条件跳转（`0x7x→0xEB`，逐字节核对原厂字节才敢改，对不上就
+整包拒打）、给 XML 的 `<prerequisites>` 补 `nt`/`nt_x86-64` 的
+6.1 与 6.0 行、给顶层 `<operating_systems>` 补两个有据可查的
+NT 6.0 目录行（key/label 照抄 `cp023366.xml`：1134=
+Server 2008 W32、1136=Server 2008 x64；Vista/7 的目录 key 在本仓库
+无出处，**不编造**）。产物名 `cp005041-ipxe-relax.exe`，仍是无签名
+原厂格式，ROM 与标准版同源。
+
+范围说明（别过度解读）：包内 `cpqftbl.sys`/`cpqpsmi.sys` 仍是
+32 位 NT5 时代驱动，所以**推荐目标是 XP x86 客户端**（这补的正是
+“装系统那台机器是 XP 工作站却被服务器年代限制挡住”的场景）；
+Vista/7 x86 的版本行与门补丁已放行，但驱动兼容性未经实测，
+64 位客户端不要指望。手头只有 Linux 时仍优先 ROMPaq 恢复路径。
+
 打包工具在写入前强制检查：ROM 必须有 `55AA`、头部 PCIR 指针、精确的
 `14E4:16A7` + Ethernet class、声明尺寸 ≤ 86 KB 空槽；写入后强制检查：
 与原厂镜像的差异只能落在空槽和 `0xDCBE9` 两条立即数内、原 PXE

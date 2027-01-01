@@ -59,6 +59,9 @@ python3 tools/package_ipxe_bios.py --rom ipxe/src/bin-x86_64-pcbios/14e416a7.rom
 # 再封回原厂 SoftPaq exe（同 cpqstub + ZIP 负载，只换 ROMPaq 容器；无签名）
 python3 tools/pack_softpaq.py --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
     --out build/ipxe-bios-package/cp005041-ipxe.exe
+# 放宽 OS 版：抬掉安装器硬版本门 + XML 补 NT 6.0/6.1 行（XP 客户端可走原厂 exe）
+python3 tools/pack_softpaq.py --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
+    --out build/ipxe-bios-package/cp005041-ipxe-relax.exe --relax-os
 
 # 许可证：校验形状（离线）/ 查设备状态 / 生成安装脚本
 python3 tools/ilo_license.py check 247RH-ZPJ8S-7B17D-FCE55-DDD17

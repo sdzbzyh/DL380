@@ -83,6 +83,98 @@ class BuildSoftpaqTests(unittest.TestCase):
         self.assertTrue(result["entry_identical_to_stock"])
         self.assertTrue(result["unsigned"])
 
+    # -- --relax-os -----------------------------------------------------
+    def test_relax_os_xml_gains_nt6_rows_and_keeps_stock_rows(self):
+        stock = stock_exe()
+        repl = modified_container()
+        result = pack_softpaq.build_softpaq(stock, repl, relax_os=True)
+        self.assertTrue(result["relax_os"])
+        self.assertTrue(result["xml_changed"])
+        self.assertEqual(set(result["os_patched_entries"]),
+                         {"cpqsetup.exe", "cqsfbase.dll"})
+
+        zold = zipfile.ZipFile(io.BytesIO(stock))
+        znew = zipfile.ZipFile(io.BytesIO(result["exe"]))
+        self.assertEqual(znew.namelist(), zold.namelist())
+        self.assertEqual(znew.read("CPQP2901.92F"), repl)
+
+        xml_old = zold.read("cp005041.xml")
+        xml_new = znew.read("cp005041.xml")
+        # Stock XML starts with "<?xml" (no BOM); relax_xml preserves that.
+        self.assertEqual(xml_new[:5], xml_old[:5])
+        text = xml_new.decode("utf-8-sig")
+        # Top-level display list still has the stock rows, plus the two
+        # attested NT 6.0 rows (keys/labels verbatim from cp023366.xml).
+        for name in ("Microsoft Windows 2000",
+                     "Microsoft Windows Server 2003",
+                     "Microsoft Windows NT 4.0",
+                     "Microsoft Windows Server 2008 W32",
+                     "Microsoft Windows Server 2008 x64"):
+            self.assertIn(name, text)
+        self.assertIn('<operating_system key="1134">', text)
+        self.assertIn('<operating_system key="1136">', text)
+        # Prerequisites gain nt / nt_x86-64 6.1 (and 6.0) alongside stock 5.1.
+        for frag in ('major="6" minor="1"', 'major="6" minor="0"',
+                     'major="5" minor="1"'):
+            self.assertIn(frag, text)
+        self.assertEqual(text.count('major="6" minor="1"'), 2)  # nt + x64
+        # Every stock prerequisite row is still present verbatim.
+        for frag in ('major="5" minor="2"', 'major="5" minor="0"',
+                     'major="4" minor="0"'):
+            self.assertIn(frag, text)
+
+    def test_relax_os_patches_only_the_gate_bytes(self):
+        stock = stock_exe()
+        result = pack_softpaq.build_softpaq(stock, modified_container(),
+                                             relax_os=True)
+        zold = zipfile.ZipFile(io.BytesIO(stock))
+        znew = zipfile.ZipFile(io.BytesIO(result["exe"]))
+        for name, rows in pack_softpaq.OS_PATCHES.items():
+            old = zold.read(name)
+            new = znew.read(name)
+            diffs = [i for i in range(len(old)) if old[i] != new[i]]
+            want = sorted({off for off, _w, _r, _why in rows})
+            self.assertEqual(diffs, want, name)
+            for off, stock_b, repl_b, _why in rows:
+                self.assertEqual(old[off:off + 2], stock_b, name)
+                self.assertEqual(new[off:off + 2], repl_b, name)
+        # Entries we must not touch stay byte-identical.
+        for name in ("cpqftbl.sys", "cpqpsmi.sys", "CPQSFP29.CFG",
+                     "readme.txt"):
+            self.assertEqual(znew.read(name), zold.read(name), name)
+
+    def test_relax_xml_is_idempotent_and_keeps_stock_rows(self):
+        zold = zipfile.ZipFile(io.BytesIO(stock_exe()))
+        xml = zold.read("cp005041.xml")
+        once = pack_softpaq.relax_xml(xml)
+        twice = pack_softpaq.relax_xml(once)
+        self.assertEqual(once, twice)
+        self.assertNotEqual(once, xml)
+        text = once.decode("utf-8-sig")
+        for name in ("Microsoft Windows Server 2003",
+                     "Microsoft Windows 2000"):
+            self.assertIn(name, text)
+
+    def test_relax_os_rejects_unknown_binary(self):
+        # Corrupt one expected gate byte: the pack must fail, not "fix" it.
+        stock = bytearray(stock_exe())
+        z = zipfile.ZipFile(io.BytesIO(bytes(stock)))
+        setup = bytearray(z.read("cpqsetup.exe"))
+        setup[0x7257] = 0x90
+        with self.assertRaises(ValueError):
+            pack_softpaq.patch_os_gates("cpqsetup.exe", bytes(setup))
+
+    def test_without_relax_os_binaries_and_xml_are_stock(self):
+        stock = stock_exe()
+        result = pack_softpaq.build_softpaq(stock, modified_container())
+        self.assertFalse(result["relax_os"])
+        self.assertEqual(result["os_patched_entries"], [])
+        self.assertFalse(result["xml_changed"])
+        zold = zipfile.ZipFile(io.BytesIO(stock))
+        znew = zipfile.ZipFile(io.BytesIO(result["exe"]))
+        for name in ("cpqsetup.exe", "cqsfbase.dll", "cp005041.xml"):
+            self.assertEqual(znew.read(name), zold.read(name), name)
+
 
 if __name__ == "__main__":
     unittest.main()

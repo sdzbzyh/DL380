@@ -106,6 +106,14 @@ jobs:
             --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
             --out build/ipxe-bios-package/cp005041-ipxe.exe \
             --force
+          # OS-relaxed variant: same ROM, but the installer's hard OS gates
+          # are lifted and the XML gains NT 6.0/6.1 rows, so a stock
+          # Windows XP client (and Vista/7 x86) can also drive the flash.
+          # See docs/PXE.md "放宽操作系统限制（--relax-os）".
+          python3 tools/pack_softpaq.py \
+            --container build/ipxe-bios-package/CPQP2901.92F.ipxe \
+            --out build/ipxe-bios-package/cp005041-ipxe-relax.exe \
+            --force --relax-os
           (cd build/ipxe-bios-package && for f in *; do [ "$f" = SHA256SUMS.txt ] || sha256sum "$f"; done > SHA256SUMS.txt)
           ls -l build/ipxe-bios-package
           cat build/ipxe-bios-package/manifest.json

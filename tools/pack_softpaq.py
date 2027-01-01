@@ -27,6 +27,14 @@ Scope note: the rebuilt .exe drives the original Windows installer path
 (cpqsetup + cpqftbl.sys under NT/2000/2003).  Where that path is
 unavailable, flash the same ``CPQP2901.92F`` container through the ROMPAQ
 recovery path instead (see ``docs/RECOVERY.md``).
+
+``--relax-os`` additionally lifts the installer's built-in OS version
+gates (two short conditional jumps in ``cpqsetup.exe`` and one in
+``cqsfbase.dll``; see :data:`OS_PATCHES`) and adds NT 6.0/6.1 rows to the
+SoftPaq XML, so a stock Windows XP client (5.1, already listed in the
+XML prerequisites but rejected by the hard binary gates) and Vista/7
+x86 are also accepted.  The bundled kernel drivers remain 32-bit
+NT5-era drivers; see ``docs/PXE.md`` for the evidence and limits.
 """
 
 from __future__ import annotations
@@ -35,6 +43,7 @@ import argparse
 import copy
 import hashlib
 import io
+import re
 import struct
 import sys
 import zipfile
@@ -47,6 +56,43 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DEFAULT_STOCK_EXE = ROOT / "cp005041.exe"
 DEFAULT_ENTRY = "CPQP2901.92F"
+DEFAULT_XML_ENTRY = "cp005041.xml"
+
+# Operating-system rows used by the relaxed XML (see relax_xml()).
+# Top-level display-list keys are HP-internal catalogue IDs; the two rows
+# below are taken verbatim (key + label, NT 6.0) from cp023366.xml /
+# cp024810.xml in this repository -- no Vista/7 key is attested anywhere
+# in the repo, so none is invented.  Client acceptance instead comes
+# from the <prerequisites> version rows (platform/major/minor tuples,
+# which need no key) plus the binary gate patches in OS_PATCHES.
+RELAX_OS_ROWS = [
+    ("1134", "Microsoft Windows Server 2008 W32"),
+    ("1136", "Microsoft Windows Server 2008 x64"),
+]
+PREREQ_ROWS = [(6, 1, "nt"), (6, 1, "nt_x86-64"),
+               (6, 0, "nt"), (6, 0, "nt_x86-64")]
+
+# Binary OS-gate patches for --relax-os.  Each entry pins the exact stock
+# bytes of one conditional jump; replacing 0x7x with 0xEB turns it into an
+# unconditional jump of the same length.  The offsets are file offsets
+# inside the named ZIP entry; a stock binary that does not match the
+# expected bytes makes the tool fail loudly instead of corrupting it.
+# See docs/PXE.md for the disassembly evidence.
+OS_PATCHES = {
+    "cpqsetup.exe": [
+        # file 0x7257 (VA 0x407257): jb 0x407261 -> jmp 0x407261
+        (0x7257, bytes.fromhex("7208"), bytes.fromhex("eb08"),
+         "accept Windows >= 5 when platform==NT (0x407257 jb -> jmp)"),
+        # file 0xd051 (VA 0x40d04a..0x40d051): jne 0x40d058 -> jmp 0x40d058
+        (0xD051, bytes.fromhex("7505"), bytes.fromhex("eb05"),
+         "accept platform==NT helper (0x40d051 jne -> jmp)"),
+    ],
+    "cqsfbase.dll": [
+        # file 0x57d0 (VA 0x100057d0): jae -> jmp (always report NT >= 5)
+        (0x57D0, bytes.fromhex("7302"), bytes.fromhex("eb02"),
+         "flash DLL always reports NT>=5 (0x100057d0 jae -> jmp)"),
+    ],
+}
 
 
 def _sha256(data: bytes) -> str:
@@ -130,9 +176,142 @@ def validate_container(data: bytes, what: str = "container") -> bytes:
     return img
 
 
+_OS_LIST_START = re.compile(r"<operating_systems>")
+_OS_LIST_END = re.compile(r"</operating_systems>")
+_OS_KEY_ATTR_RE = re.compile(r'<operating_system\s+key="(\d+)"')
+_SUP_ROW_RE = re.compile(r"<supported_operating_system\s[^>]*/>")
+_ATTR_RE = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
+
+
+def _newline_of(text: str) -> str:
+    return "\r\n" if "\r\n" in text else "\n"
+
+
+def _relax_os_list(text: str) -> str:
+    """Add the attested NT 6.0 rows to the top-level <operating_systems>.
+
+    Stock style (see cp005041.xml lines 11-21)::
+
+        <operating_system key="69">
+          <operating_system_xlate>Microsoft Windows Server 2003</operating_system_xlate>
+        </operating_system>
+
+    Idempotent: if both keys are already present the text is returned
+    unchanged.
+    """
+    m_start = _OS_LIST_START.search(text)
+    m_end = _OS_LIST_END.search(text, m_start.end() if m_start else 0)
+    if not (m_start and m_end):
+        raise ValueError("xml: operating_systems block not found")
+    block = text[m_start.end():m_end.start()]
+    existing = set(_OS_KEY_ATTR_RE.findall(block))
+    if all(k in existing for k, _n in RELAX_OS_ROWS):
+        return text
+    nl = _newline_of(text)
+    add = "".join(
+        f'    <operating_system key="{key}">{nl}'
+        f'      <operating_system_xlate>{name}</operating_system_xlate>{nl}'
+        f'    </operating_system>{nl}'
+        for key, name in RELAX_OS_ROWS if key not in existing)
+    # Insert just before the closing tag, i.e. after the last stock entry
+    # (block ends with the newline+indent preceding </operating_systems>;
+    # backtrack over that indent so the new entries align with the stock).
+    pos = m_end.start()
+    while pos > 0 and text[pos - 1] in " \t":
+        pos -= 1
+    return text[:pos] + add + text[pos:]
+
+
+def _relax_prerequisites(text: str) -> str:
+    """Add NT 6.0/6.1 supported_operating_system rows (idempotent).
+
+    Stock rows look like::
+
+        <supported_operating_system platform="nt" major="5" minor="1" sr="OEM" />
+
+    The 5.1 (XP) row is already there; we append 6.1/6.0 for both nt
+    and nt_x86-64, matching the stock attribute order and spacing.
+    """
+    m_start = re.search(r"<prerequisites>", text)
+    m_end = re.search(r"</prerequisites>", text)
+    if not (m_start and m_end):
+        raise ValueError("xml: prerequisites block not found")
+    block = text[m_start.end():m_end.start()]
+
+    have = set()
+    for row in _SUP_ROW_RE.finditer(block):
+        attrs = dict(_ATTR_RE.findall(row.group(0)))
+        try:
+            have.add((int(attrs["major"]), int(attrs["minor"]),
+                      attrs.get("platform", "")))
+        except (KeyError, ValueError):
+            continue
+    missing = [r for r in PREREQ_ROWS if r not in have]
+    if not missing:
+        return text
+
+    rows = list(_SUP_ROW_RE.finditer(block))
+    if not rows:
+        raise ValueError("xml: no supported_operating_system rows in "
+                         "prerequisites")
+    nl = _newline_of(text)
+    lines = "".join(
+        f'      <supported_operating_system platform="{plat}" '
+        f'major="{maj}" minor="{min_}" sr="OEM" />{nl}'
+        for maj, min_, plat in missing)
+    ins_at = m_start.end() + rows[-1].end()
+    # rows[-1].end() is followed by the stock newline; put our lines after
+    # that newline is wrong (we would strand it), so insert before it and
+    # let each added line carry its own terminator.
+    return text[:ins_at] + nl + lines.rstrip("\r\n") + text[ins_at:]
+
+
+def relax_xml(xml_bytes: bytes) -> bytes:
+    """Relax the SoftPaq XML: add NT 6.0/6.1 rows; encode as UTF-8.
+
+    Stock cp005041.xml is UTF-8 with a BOM (EF BB BF) and CRLF line
+    endings.  The rewrite preserves the BOM and the CRLF style: text is
+    edited with ``splitlines()``-friendly handling and re-encoded UTF-8,
+    then a BOM is prepended if the stock file had one.  Idempotent: a
+    second call returns the input unchanged.
+    """
+    bom = xml_bytes.startswith(b"\xef\xbb\xbf")
+    body = xml_bytes[3:] if bom else xml_bytes
+    text = body.decode("utf-8")
+    text = _relax_os_list(text)
+    text = _relax_prerequisites(text)
+    out = text.encode("utf-8")
+    return (b"\xef\xbb\xbf" + out) if bom else out
+
+
+def patch_os_gates(name: str, data: bytes) -> bytes:
+    """Apply the OS_PATCHES rows for one ZIP entry; fail if bytes differ."""
+    rows = OS_PATCHES.get(name)
+    if not rows:
+        return data
+    buf = bytearray(data)
+    for off, want, repl, _why in rows:
+        got = bytes(buf[off:off + len(want)])
+        if got != want:
+            raise ValueError(
+                f"{name}: expected stock bytes {want.hex()} at {off:#x}, "
+                f"found {got.hex()}; refusing to patch an unknown binary")
+        buf[off:off + len(repl)] = repl
+    return bytes(buf)
+
+
 def build_softpaq(stock_exe: bytes, replacement: bytes, *,
-                  entry: str = DEFAULT_ENTRY) -> dict:
-    """Return the rebuilt SoftPaq .exe bytes plus a manifest dict."""
+                  entry: str = DEFAULT_ENTRY,
+                  xml_entry: str = DEFAULT_XML_ENTRY,
+                  relax_os: bool = False) -> dict:
+    """Return the rebuilt SoftPaq .exe bytes plus a manifest dict.
+
+    With ``relax_os=True`` the built-in installer's hard OS gates are
+    lifted (see :data:`OS_PATCHES`), the XML is relaxed with NT 6.0/6.1
+    rows, and the resulting file differs from stock in a few additional,
+    audited places (still every ZIP entry other than the ROM, the XML
+    and the two patched binaries is byte-identical to stock).
+    """
     lay = _pe_layout(stock_exe)
     stub_end = lay["stub_end"]
     if stub_end <= 0 or stub_end >= len(stock_exe):
@@ -153,10 +332,24 @@ def build_softpaq(stock_exe: bytes, replacement: bytes, *,
     new_flat = validate_container(replacement, "replacement container")
     identical = (new_flat == stock_flat)
 
+    os_patched = []
+    xml_changed = False
     payloads = {}
     for info in infos:
-        payloads[info.filename] = replacement if info.filename == entry \
-            else zin.read(info.filename)
+        raw = zin.read(info.filename)
+        if info.filename == entry:
+            payloads[info.filename] = replacement
+        elif relax_os and info.filename == xml_entry:
+            new_xml = relax_xml(raw)
+            xml_changed = (new_xml != raw)
+            payloads[info.filename] = new_xml
+        elif relax_os and info.filename in OS_PATCHES:
+            new_raw = patch_os_gates(info.filename, raw)
+            if new_raw != raw:
+                os_patched.append(info.filename)
+            payloads[info.filename] = new_raw
+        else:
+            payloads[info.filename] = raw
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED,
@@ -173,8 +366,9 @@ def build_softpaq(stock_exe: bytes, replacement: bytes, *,
     struct.pack_into("<I", out, lay["checksum_off"], pe_checksum(bytes(out)))
     result = bytes(out)
 
-    _verify(result, stock_exe, replacement, entry, infos)
-    return {
+    manifest_extra = _verify(result, stock_exe, replacement, entry, infos,
+                             relax_os=relax_os, xml_entry=xml_entry)
+    manifest = {
         "exe": result,
         "sha256": _sha256(result),
         "size": len(result),
@@ -187,11 +381,26 @@ def build_softpaq(stock_exe: bytes, replacement: bytes, *,
         "stub_size": stub_end,
         "zip_size": len(result) - stub_end,
         "unsigned": True,
+        "relax_os": bool(relax_os),
     }
+    manifest.update(manifest_extra or {})
+    return manifest
+
+
+def _expected_entry_bytes(stock_raw: bytes, name: str, replacement: bytes,
+                          entry: str, xml_entry: str, relax_os: bool) -> bytes:
+    if name == entry:
+        return replacement
+    if relax_os and name == xml_entry:
+        return relax_xml(stock_raw)
+    if relax_os and name in OS_PATCHES:
+        return patch_os_gates(name, stock_raw)
+    return stock_raw
 
 
 def _verify(new_exe: bytes, stock_exe: bytes, replacement: bytes, entry: str,
-            stock_infos) -> None:
+            stock_infos, *, relax_os: bool = False,
+            xml_entry: str = DEFAULT_XML_ENTRY) -> dict:
     lay = _pe_layout(new_exe)
     if struct.unpack_from("<I", new_exe, lay["checksum_off"])[0] != pe_checksum(new_exe):
         raise ValueError("rebuilt exe PE checksum does not verify")
@@ -205,10 +414,24 @@ def _verify(new_exe: bytes, stock_exe: bytes, replacement: bytes, entry: str,
         raise ValueError(f"rebuilt exe ZIP payload unreadable: {exc}") from exc
     if znew.namelist() != [i.filename for i in stock_infos]:
         raise ValueError("entry order changed during repack")
+
+    patched_entries = []
+    xml_changed = False
     for info in znew.infolist():
-        want = replacement if info.filename == entry else zold.read(info.filename)
-        if znew.read(info.filename) != want:
+        stock_raw = zold.read(info.filename)
+        want = _expected_entry_bytes(stock_raw, info.filename, replacement,
+                                     entry, xml_entry, relax_os)
+        got = znew.read(info.filename)
+        if got != want:
             raise ValueError(f"entry {info.filename!r} corrupted during repack")
+        if info.filename in OS_PATCHES and relax_os and got != stock_raw:
+            patched_entries.append(info.filename)
+        if relax_os and info.filename == xml_entry:
+            xml_changed = (got != stock_raw)
+    return {
+        "os_patched_entries": patched_entries,
+        "xml_changed": bool(relax_os and xml_changed),
+    }
 
 
 def main(argv=None) -> int:
@@ -223,6 +446,12 @@ def main(argv=None) -> int:
                     help="output exe (default: build/cp005041-ipxe.exe)")
     ap.add_argument("--force", action="store_true",
                     help="overwrite the output file if it exists")
+    ap.add_argument("--relax-os", action="store_true",
+                    help="lift the installer's hard OS version gates and add "
+                         "NT 6.0/6.1 rows to the SoftPaq XML (Windows XP "
+                         "client / Vista / 7 x86 also accepted)")
+    ap.add_argument("--xml-entry", default=DEFAULT_XML_ENTRY,
+                    help=f"XML entry to relax (default: {DEFAULT_XML_ENTRY})")
     args = ap.parse_args(argv)
 
     out_path = Path(args.out)
@@ -232,7 +461,8 @@ def main(argv=None) -> int:
     try:
         result = build_softpaq(Path(args.stock_exe).read_bytes(),
                                Path(args.container).read_bytes(),
-                               entry=args.entry)
+                               entry=args.entry, xml_entry=args.xml_entry,
+                               relax_os=args.relax_os)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -245,6 +475,9 @@ def main(argv=None) -> int:
     if result["entry_identical_to_stock"]:
         print("warning: replacement container is identical to stock "
               "(no iPXE placement inside?)", file=sys.stderr)
+    if result.get("relax_os"):
+        print(f"relax-os: xml_changed={result.get('xml_changed')} "
+              f"patched={result.get('os_patched_entries')}")
     print("note: rebuilt SoftPaq is unsigned (factory signature cleared, "
           "PE checksum recomputed)")
     return 0
