@@ -66,6 +66,22 @@ class InspectRomTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pkg.inspect_rom(make_rom(device=0x1645))
 
+    def _mutated(self, offset, value):
+        rom = bytearray(make_rom())
+        rom[offset] = value
+        rom[-1] = (-sum(rom[:-1])) & 0xFF
+        return bytes(rom)
+
+    def test_rejects_non_x86_code_type(self):
+        # PCIR at 0x40; code type byte at +0x14 = 0x54.
+        with self.assertRaises(ValueError):
+            pkg.inspect_rom(self._mutated(0x54, 0x01))
+
+    def test_rejects_missing_last_image_indicator(self):
+        # Indicator byte at PCIR+0x15 = 0x55; bit 7 must be set.
+        with self.assertRaises(ValueError):
+            pkg.inspect_rom(self._mutated(0x55, 0x00))
+
     def test_rejects_non_ethernet_class(self):
         with self.assertRaises(ValueError):
             pkg.inspect_rom(make_rom(cls=b"\x03\x00\x00"))

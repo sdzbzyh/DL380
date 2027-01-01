@@ -102,6 +102,17 @@ def inspect_rom(rom: bytes, source: str = "<memory>") -> dict:
     ds_len = struct.unpack_from("<H", rom, info["pcir"] + 10)[0]
     if ds_len < 0x18:
         raise ValueError(f"{source}: PCIR structure length {ds_len:#x} < 0x18")
+    # Code type 0 = legacy x86 real-mode image (all this BIOS can run);
+    # indicator bit 7 must be set on the (single) last image, or some
+    # BIOSes keep scanning past our ROM for a follow-on image.
+    code_type = rom[info["pcir"] + 0x14]
+    indicator = rom[info["pcir"] + 0x15]
+    if code_type != 0:
+        raise ValueError(f"{source}: PCIR code type {code_type:#x} is not "
+                         "legacy x86 (0)")
+    if not indicator & 0x80:
+        raise ValueError(f"{source}: PCIR indicator {indicator:#08x} does "
+                         "not mark the last image (bit 7 clear)")
 
     info = dict(info)
     info.update({
@@ -112,6 +123,8 @@ def inspect_rom(rom: bytes, source: str = "<memory>") -> dict:
         "inserted_sha256": _sha256(rom[:declared]),
         "header_pcir_ptr": header_ptr,
         "pcir_length": ds_len,
+        "pcir_code_type": code_type,
+        "pcir_indicator": indicator,
         "checksum_ok": (sum(rom[:declared]) & 0xFF) == 0,
     })
     return info

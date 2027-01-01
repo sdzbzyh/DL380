@@ -18,6 +18,7 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 | `docs/MODERNIZATION.md` | 现代化改造的思路、可行性与执行顺序 |
 | `docs/RECOVERY.md` | **无显示机器的刷写方案**：BIOS 自带 ROMPAQ 恢复模式、flash 表解码、自建刷写器 |
 | `docs/PXE.md` | **iPXE 替换**：注入点、空闲槽、体积约束、回退方式 |
+| `docs/AUDIT.md` | **第三方审查报告**：zip 偏移事故复盘 + 全链路多轮隐患审查（构建→刷机→回退） |
 | `docs/HOWTO-ILO.md` | **iLO 完整操作手册**：不用 XP 的管理通道、虚拟介质为什么失败、许可证、端到端流程 |
 | `docs/ILO-LICENSE.md` | **iLO 1 许可证**：为什么网上密钥不能用、官方 90 天评估许可怎么申请、装不上怎么办 |
 | `docs/NIC-CP024810.md` | **网卡固件 CP024810 全解**：G3 的 BCM5703X（NC7781）只对应 BC 2.43 + IPMI 2.36、没有 PXE 更新，五种镜像格式与刷机风险 |
