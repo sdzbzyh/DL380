@@ -158,10 +158,12 @@ def validate_rom(rom: bytes) -> dict:
         vendor = struct.unpack_from("<H", rom, nxt + 4)[0]
         length = struct.unpack_from("<H", rom, nxt + 10)[0]
         cls = rom[nxt + 13:nxt + 16]
-        # PCI Data Structure length is 0x18 (24) for both PCI 2.x and 3.0.
-        # The stray "PCIR" at 0x32 in the stock NIC ROM has 0x008D here, which is
-        # how it is told apart from the real descriptor.
-        if vendor and length == 0x18 and cls != b"\x00\x00\x00":
+        # PCI Data Structure length is 0x18 (24) in the stock Intel ROM and
+        # 0x1C (28) in iPXE ROMs (which carry config/CLP fields after the
+        # runtime length).  Accept the plausible range; the stray "PCIR" at
+        # 0x32 in the stock NIC ROM has 0x008D here, which is how it is told
+        # apart from the real descriptor.
+        if vendor and 0x18 <= length <= 0x40 and cls != b"\x00\x00\x00":
             pcir = nxt
             break
         start = nxt + 4

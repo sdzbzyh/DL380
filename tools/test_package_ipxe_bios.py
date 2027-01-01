@@ -25,7 +25,8 @@ def stock_blob():
         return fh.read()
 
 
-def make_rom(size=0x8000, vendor=0x14E4, device=0x16A7, cls=b"\x00\x00\x02"):
+def make_rom(size=0x8000, vendor=0x14E4, device=0x16A7, cls=b"\x00\x00\x02",
+             pcir_len=0x18):
     """Synthetic PCI ROM mimicking iPXE layout (PCIR pointer at +0x18)."""
     rom = bytearray(size)
     rom[0:2] = b"\x55\xaa"
@@ -34,7 +35,7 @@ def make_rom(size=0x8000, vendor=0x14E4, device=0x16A7, cls=b"\x00\x00\x02"):
     struct.pack_into("<H", rom, 0x18, 0x40)          # PCIR pointer
     rom[0x40:0x44] = b"PCIR"
     struct.pack_into("<HH", rom, 0x44, vendor, device)
-    struct.pack_into("<H", rom, 0x4A, 0x18)          # PCIR length
+    struct.pack_into("<H", rom, 0x4A, pcir_len)      # PCIR length
     rom[0x4D:0x50] = cls
     struct.pack_into("<H", rom, 0x50, size // 512)   # PCIR image length
     struct.pack_into("<H", rom, 0x54, 0x8000)        # last-image indicator
@@ -54,6 +55,12 @@ class InspectRomTests(unittest.TestCase):
 
     def test_accepts_stock_class_byte_order(self):
         pkg.inspect_rom(make_rom(cls=b"\x02\x00\x00"))
+
+    def test_accepts_ipxe_0x1c_pcir(self):
+        # iPXE ROMs carry a 0x1C-byte PCIR (config/CLP fields after runtime
+        # length), unlike the stock Intel ROM's 0x18.
+        info = pkg.inspect_rom(make_rom(pcir_len=0x1C))
+        self.assertEqual(info["pcir_length"], 0x1C)
 
     def test_rejects_wrong_device(self):
         with self.assertRaises(ValueError):

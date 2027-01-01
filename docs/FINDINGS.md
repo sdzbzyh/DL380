@@ -401,7 +401,7 @@ FC                  cld
 | `PCIR` | `0x7A040`（**不是** `0x7A032` 那个垃圾） |
 
 `0x7A032` 处另有一个 `PCIR`，vendor `0xA48D`、length `0x008D`，
-是干扰项。判据：**vendor 非零 + length == 0x18 + class 非零**。
+是干扰项。判据：**vendor 非零 + length 在 0x18..0x40 + class 非零**。
 
 网卡 NVRAM 侧（CP024810，2026 年补）：这份 BIOS PXE 就是 G3 的**唯一** PXE——
 官方固件包对板载网卡（NC7781，`14E4:16A7/0E11:00CB`）从不提供 NVRAM PXE，只有

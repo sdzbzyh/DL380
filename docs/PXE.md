@@ -43,7 +43,7 @@ a7 16     device  0x16A7
 
 > **注意**：这个 ROM 里有 **两个** `PCIR`。一个在 `0x7A032`，字段是垃圾
 > （vendor `0xA48D`、length `0x008D`）；真正的描述符在 `0x7A040`。
-> `tools/optrom.validate_rom` 用「vendor 非零 + length == 0x18 + class 非零」
+> `tools/optrom.validate_rom` 用「vendor 非零 + length 在 0x18..0x40 + class 非零」
 > 来区分，已验证能正确选中 `0x7A040`。
 
 **为什么它不好用**：PXE 2.1 只支持 TFTP。现代部署栈（HTTP Boot、
