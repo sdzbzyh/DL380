@@ -9,6 +9,7 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 |---|---|
 | `cp005041.exe` / `cp005041/` | BIOS SoftPaq **CP005041**：System ROM **P29**（2004-09-15），`CPQP2901.92F` |
 | `cp023366.exe` / `cp023366/` | iLO SoftPaq **CP023366**：iLO **1.96**（2014-04-30），`ilo196.bin` |
+| `cp024810.exe` / `cp024810/` | 网卡 SoftPaq **CP024810**：NC-Series Broadcom 固件升级 v2.1.5.9D（2014-10-09），81 个固件镜像 |
 | `build.sh` | 一键构建中文化 BIOS + 自检 + 预览图 |
 | `tools/` | 纯 Python 解析/解包/重打包/中文化工具 + 回归测试 |
 | `cjk/` | 中文化词表与 `MESSAGES` 对照（可直接改） |
@@ -19,6 +20,7 @@ HP ProLiant **DL380 G3** 最后一个官方固件包的逆向分析结果 + 现�
 | `docs/PXE.md` | **iPXE 替换**：注入点、空闲槽、体积约束、回退方式 |
 | `docs/HOWTO-ILO.md` | **iLO 完整操作手册**：不用 XP 的管理通道、虚拟介质为什么失败、许可证、端到端流程 |
 | `docs/ILO-LICENSE.md` | **iLO 1 许可证**：为什么网上密钥不能用、官方 90 天评估许可怎么申请、装不上怎么办 |
+| `docs/NIC-CP024810.md` | **网卡固件 CP024810 全解**：G3 的 BCM5703X（NC7781）只对应 BC 2.43 + IPMI 2.36、没有 PXE 更新，五种镜像格式与刷机风险 |
 | `NOTICE.md` | 第三方素材与字体许可（GNU Unifont，含字体例外） |
 
 ## 快速开始
@@ -47,6 +49,10 @@ python3 tools/ilo_image.py cp023366/ilo196.bin
 # 生成 iLO 的 CLP / XML 配置脚本
 python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
 
+# 网卡固件 CP024810：离线校验 / 按 PCI ID 解析 G3 应刷的文件 / 提取计划
+python3 tools/nic_fw.py verify
+python3 tools/nic_fw.py match   # 默认 DL380 G3 板载 NC7781 (14E4:16A7 / 0E11:00CB)
+
 # 许可证：校验形状（离线）/ 查设备状态 / 生成安装脚本
 python3 tools/ilo_license.py check 247RH-ZPJ8S-7B17D-FCE55-DDD17
 python3 tools/ilo_license.py detect --host <ilo-ip>
@@ -70,7 +76,7 @@ python3 tools/selftest.py
 
 ![中文 POST 预览](docs/img/chinese-post-preview.png)
 
-## 六个核心结论
+## 七个核心结论
 
 1. **BIOS 不是加密的**，是 PKWARE Data Compression Library 压缩的 16 × 64 KB
    容器（证据：`cqsfbase.dll` 里的 PKWARE 版权字符串）。已完整解出并可
@@ -92,6 +98,10 @@ python3 tools/selftest.py
    BIOS 用 `0xDCBE9` 处的 `rep movsd` 把它拷进 ROM 窗口，源地址和长度都是
    硬编码立即数。空闲槽 `0x224F8`（86 KB）零重叠，回退是免费的。
    详见 `docs/PXE.md`。
+7. **网卡 NVRAM 里没有 PXE，G3 的 PXE 在 BIOS 里**。CP024810 全解后确认：
+   板载 NC7781（BCM5703X，`14E4:16A7/0E11:00CB`）在该包里只有 Boot Code 2.43
+   和 ASF/IPMI 2.36 两个文件，没有 PXE 镜像。网卡侧固件默认不刷（Linux `tg3`
+   驱动不需要它），PXE 现代化走结论 6 的 BIOS 路线。详见 `docs/NIC-CP024810.md`。
 
 ## 中文化实现一览
 

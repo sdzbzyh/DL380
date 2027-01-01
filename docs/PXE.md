@@ -268,3 +268,19 @@ python3 -m unittest tools.test_flashtbl tools.test_rompak -v
 **注入点是一条 `rep movsd` 的两条立即数，落点是 86 KB 的空闲槽，
 回退是免费的。** 技术上已经完全打通；唯一的前置条件是把
 `docs/RECOVERY.md` 里的刷写通道先修好。
+
+---
+
+## 9. 别去找网卡侧的 PXE 更新（CP024810 结论）
+
+自然会有人问：能不能直接升级网卡 NVRAM 里的 PXE，而不是动 BIOS？
+对 DL380 G3 而言答案是**没有这回事**。CP024810（最后一个同时覆盖 G3 的
+Broadcom 固件包）全解后确认：板载 NC7781（`14E4:16A7` 子系统 `0E11:00CB`）
+在包里只有 Boot Code 2.43 和 ASF/IPMI 2.36 两个文件，官方版本表里 PXE 一栏
+是 `n/a`，`PXE.config` 里也没有 16A7 的条目。G3 的 PXE 自始至终就是本节
+上面那份 **BIOS 里的 Intel Boot Agent v6.2.11**——网卡 NVRAM 里从来没有
+一份 PXE 可供更新。包里名字最像的 `PXE_SR_v3.2.2.bin` 是给 BCM5701 的
+NC6770/NC7770 的（PCIR `14E4:1645`），不要错配。
+
+所以 PXE 现代化只有本文件这条 BIOS 路线。网卡固件的完整证据链与刷写
+风险见 `docs/NIC-CP024810.md`，文件级解析/提取用 `tools/nic_fw.py`。
