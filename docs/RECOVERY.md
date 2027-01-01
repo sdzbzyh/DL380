@@ -194,6 +194,67 @@ dd if=/dev/mem bs=65536 count=16 skip=$((0xFFF00000/65536)) | sha256sum
 
 这也是**第三台机器唯一可能的救法**（见第 6 节）。
 
+### 路径 D — 只读全片读出（先读原片，再谈刷写）
+
+先回答一个问题：**原厂工具能把当前 BIOS 全片读成文件吗？不能。**
+
+- BIOS 侧（Online ROM Flash / ROMPaq）：冗余 ROM 机型（G3）的备份
+  形式是**另一块 ROM 银行**（RBSU `Advanced Options → ROM
+  Selection` 可切换查看两银行版本），刷写时新镜像先写备份银行、
+  成功后接管；官方说明里“把当前 ROM 备份到
+  `\CPQSYSTEM\FWBACKUP\SYSTEM`”只适用于**没有冗余 ROM**的系统，
+  而且那是刷写过程中的副产物，没有“只读不刷”的导出模式。灾难恢复
+  模式的 ROMPaq 更是明确不写软盘保存原镜像。
+- iLO 1 侧：只有固件**上传刷写**和版本显示，没有把当前固件（主机
+  BIOS 或 iLO 自身）下载成文件的功能。iLO 的角色是通道——**虚拟
+  软驱**，不是读出器。
+
+所以补一个只读读出器，原理是 FWH 窗口在 `0xFFF00000`（1 MiB）本就
+可读，写保护锁的只是擦除/编程。`tools/BIOSDUMP.COM`（源码
+`tools/dosreader.S`）是为此写的小程序：DOS 下自己切一次保护模式，
+每块读 16 KiB 回实模式写盘，循环 64 块出 1 MiB 的 `BIOSDUMP.BIN`。
+**构造上只读**：没有解锁序列、从不向 ROM 窗口写；最坏是死机复位，
+伤不了 Flash。已在 Unicorn 里对已知模式全片验证（`tools/
+emulate_dosreader.py`，同时抓出两个真机必崩的 bug 并修复），但未在
+真机跑过，第一次运行请在能复位到场的情况下做。
+
+**目标机上不需要 Python**，全部用系统自带的东西：
+
+第一步（Windows 里，什么都不刷）：管理员 cmd 运行
+`tools/collect_info.bat`（纯批处理，仓库里取），它收集
+`C:\CPQSYSTEM` 目录清单、已往的 `CPQSETUP.LOG`（如果有）、
+`FWBACKUP` 内容（G3 大概率没有）到 `C:\DL380INFO`；另外记下两处
+显示信息：RBSU 里主/备份 ROM 的日期版本、以及已跑通的新 exe 安装器
+对话框顶部的当前 ROM 日期（**不要点 Install**）。把 `C:\DL380INFO`
+拷到 iLO 虚拟软驱 A: 或网络共享带回。
+
+第二步（DOS 读出）：在正常机上用 `tools/mkflash.py` 把读出器做进
+FreeDOS 启动盘镜像：
+
+```bash
+python3 tools/mkflash.py --freedos <FreeDOS启动盘>.img \
+    --payload BIOSDUMP.COM tools/BIOSDUMP.COM \
+    --flasher "BIOSDUMP.COM" --out build/dump.img
+```
+
+把 `build/dump.img` 挂到 iLO 虚拟软驱，冷启动第二台（RBSU 里把
+软盘设为第一启动项），DOS 会自动运行读出器，屏幕上每块一个点，
+64 个点后显示 `DONE: BIOSDUMP.BIN`。然后从 iLO 断开虚拟软驱，
+检查镜像文件里多出 `BIOSDUMP.BIN`（1,048,576 字节）——iLO 1 的
+虚拟软驱写回镜像文件，断开后应已落盘。把这个文件带回正常机，用
+`tools/preflight_bios.py BIOSDUMP.BIN` 核对布局假设（A5）；它接受
+裸 1 MiB 镜像或 `.92F` 容器。
+
+判读要点：读出后能回答三件事——这台机器的 BIOS 到底是哪个日期版本
+（P29 就 `09/15/2004`，若更晚则包的母版不对，要以它的镜像为母版重
+打包）；关键立即数位置和空槽是否还是原厂布局；两张 flash 表是否
+自洽。这正是“能开机但写不进去”的机器最该先拿到的数据——写不进去
+的原因（签名区差异、银行状态、版本不符）多半在片子里看得见。
+
+> 注意：读出的是**当前活动银行**映射到的 1 MiB 窗口。若第一步查到
+> 主/备份银行版本不同，需要第二份内容，在 RBSU 里切到另一银行再读
+> 一次（切换本身只读、可逆），两份都带回。
+
 ---
 
 ## 3. Flash 描述符表：完整解码结果
@@ -396,7 +457,7 @@ PXE 替换的机制已经验证通过（见 `docs/PXE.md`）：
 
 ```
 准备（在正常机上）
-  [ ] 备份当前 ROM：cpqrom.py 解包 → 存 sha256
+  [ ] 备份当前 ROM：collect_info.bat 先收（若有 FWBACKUP/LOG），再用 BIOSDUMP.COM 路径 D 全片读出 → 存 sha256
   [ ] 构建目标镜像：./build.sh → build/CPQP2901.92F.cn
   [ ] 校验：flashtbl.verify_image(img) 必须返回 []
   [ ] 制造恢复盘：mkflash.py → build/recovery.img

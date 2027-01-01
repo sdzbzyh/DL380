@@ -14,7 +14,9 @@ the stock P29 image from ``cp005041`` (2004-09-15):
 If the test machine runs a different BIOS revision, any of these can
 differ silently, and flashing a container built for another layout is
 how machines get hurt.  Dump the machine's current BIOS first (see
-``docs/RECOVERY.md`` -- ROMPaq backup / ``\\cpqsystem\\fwbackup``), then:
+``docs/RECOVERY.md`` path D: the read-only DOS reader
+``tools/BIOSDUMP.COM`` via iLO virtual floppy, or a factory
+``\\cpqsystem\\fwbackup`` file if the machine has one), then:
 
     python3 tools/preflight_bios.py <dump.bin|.92F>
 
