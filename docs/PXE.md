@@ -211,6 +211,21 @@ python3 tools/package_ipxe_bios.py \
 就是被校验过的那一份”。两者都过才谈刷 Flash，且刷前必须留好
 机器当前 BIOS 的备份/回读件与电源不中断条件（见 `docs/RECOVERY.md`）。
 
+**已成功构建的产物（Actions run 53090646334，artifact
+`dl380-g3-ipxe-bios-package`，保留 90 天）**：
+
+| 项 | 值 |
+|---|---|
+| iPXE commit | `280c195e4c592a4445d3f5d96b6465da7b5d03a4`（精简 profile） |
+| ROM 声明尺寸 | 88,064 B（`0x15800`），距空槽上限还剩 776 B |
+| ROM sha256 | `7dee5292bb9c232d1b89bcf7622d41873aaf8bc298bcad76a40dbef4eb9bb1c7` |
+| 修改后容器 | `CPQP2901.92F.ipxe`，551,708 B，sha256 `cb64c375733ac8cf43acb72e80a7cc525245a1963c8a307900a22c02fe362369` |
+| 扁平镜像 sha256 | `7450a2d6c63b5f1b44ab5e4d95cfc4099513e385848622db67fd84698002766f` |
+| 与原厂差异 | 87,178 字节，全部落在空槽与 `0xDCBE9` 立即数内；原 PXE 未动 |
+
+下载后先用 `sha256sum -c SHA256SUMS.txt` 核对，再做链式预检，
+不要直接刷机。
+
 **改完之后 `0xDCBE9` 处应该是**：
 
 ```
