@@ -1,0 +1,82 @@
+[OPTIONS]
+Compiled file=NICFWUPG.chm
+Contents file=toc.hhc
+Default Window=BODY
+Default topic=64344.htm
+Display compile progress=Yes
+Full-text search=Yes
+Index file=Index.hhk
+Language=0x411 “ú–{Œê
+Title=HP NC-Series Brcm Online Firmware Upgrade Utility
+
+[WINDOWS]
+BODY=,"toc.hhc","index.hhk","64344.htm",,,,,,0x22520,,0x3006,,,,,0,,,0
+
+
+[FILES]
+topic.gif
+contents1.gif
+contents2.gif
+index1.gif
+index2.gif
+minus.gif
+obook.gif
+plus.gif
+space.gif
+tab_index.htm
+tab_toc.htm
+tail.gif
+cbook.gif
+64344.htm
+99957.htm
+13684.htm
+100072.htm
+90225.htm
+100021.htm
+36494.htm
+100022.htm
+90565.htm
+90569.htm
+90605.htm
+100077.htm
+5590.htm
+77431.htm
+92096.htm
+90.htm
+
+[ALIAS]
+O64344=64344.htm ;Standard Title Page_HTML_No PartNumber
+O99957=99957.htm ;Broadcom NICFWUPG_Notices--NCDE 9.60_HLP
+O13684=13684.htm ;Overview
+O100072=100072.htm ;When to update firmware_NCDE 9.60
+O90225=90225.htm ;Supported operating systems_NCDE 9.30
+O100021=100021.htm ;Supported adapters_Firmware_NCDE 9.60
+O36494=36494.htm ;Firmware upgrade utility
+O100022=100022.htm ;Overview of the HP NC-Series Broadcom Online Firmware Upgrade Utility_NCDE 9.60
+O90565=90565.htm ;Upgrade boot code or firmware version_NCDE 9.30
+O90569=90569.htm ;Downgrade to a previous firmware version_NCDE 9.30
+O90605=90605.htm ;Install alternative firmware types_NCDE 9.30
+O100077=100077.htm ;Upgrade firmware on multiple adapters_NCDE 9.60
+O5590=5590.htm ;Technical support
+O77431=77431.htm ;Before you contact HP_Standards_Rev1
+O92096=92096.htm ;HP contact information_Standards_Rev5
+
+[MAP]
+#define O64344 64344  ;Standard Title Page_HTML_No PartNumber
+#define O99957 36558  ;Broadcom NICFWUPG_Notices--NCDE 9.60_HLP
+#define O13684 13684  ;Overview
+#define O100072 100072  ;When to update firmware_NCDE 9.60
+#define O90225 90225  ;Supported operating systems_NCDE 9.30
+#define O100021 100021  ;Supported adapters_Firmware_NCDE 9.60
+#define O36494 36494  ;Firmware upgrade utility
+#define O100022 100022  ;Overview of the HP NC-Series Broadcom Online Firmware Upgrade Utility_NCDE 9.60
+#define O90565 90565  ;Upgrade boot code or firmware version_NCDE 9.30
+#define O90569 90569  ;Downgrade to a previous firmware version_NCDE 9.30
+#define O90605 90605  ;Install alternative firmware types_NCDE 9.30
+#define O100077 100077  ;Upgrade firmware on multiple adapters_NCDE 9.60
+#define O5590 5590  ;Technical support
+#define O77431 77431  ;Before you contact HP_Standards_Rev1
+#define O92096 92096  ;HP contact information_Standards_Rev5
+
+[INFOTYPES]
+

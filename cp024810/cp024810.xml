@@ -1,0 +1,1763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cpq_package version="2.0.1.0">
+  <filename>cp024810.exe</filename>
+  <divisions>
+    <division key="65">
+      <division_xlate lang="en">Networking</division_xlate>
+      <division_xlate lang="ja">ネットワーク</division_xlate>
+    </division>
+    <division key="6">
+      <division_xlate lang="en">Server</division_xlate>
+      <division_xlate lang="ja">サーバ</division_xlate>
+    </division>
+  </divisions>
+  <operating_systems>
+    <operating_system key="69">
+      <operating_system_xlate>Microsoft Windows Server 2003</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1098">
+      <operating_system_xlate>Microsoft Windows Storage Server 2003</operating_system_xlate>
+    </operating_system>
+    <operating_system key="1134">
+      <operating_system_xlate>Microsoft Windows Server 2008 W32</operating_system_xlate>
+    </operating_system>
+  </operating_systems>
+  <products>
+    <product rom="I10"/>
+    <product rom="O01"/>
+    <product rom="D15"/>
+    <product rom="I04"/>
+    <product rom="I01"/>
+    <product rom="D11"/>
+    <product rom="P46"/>
+    <product rom="P44"/>
+    <product rom="P47"/>
+    <product rom="A01"/>
+    <product rom="P38"/>
+    <product rom="P27"/>
+    <product rom="P20"/>
+    <product rom="P30"/>
+    <product rom="P51"/>
+    <product rom="P29"/>
+    <product rom="P24"/>
+    <product rom="D04"/>
+    <product rom="P51"/>
+    <product rom="P29"/>
+    <product rom="P29"/>
+    <product rom="P24"/>
+    <product rom="P50"/>
+    <product rom="P31"/>
+    <product rom="P26"/>
+    <product rom="P21"/>
+    <product rom="D13"/>
+    <product rom="D05"/>
+    <product rom="DL140"/>
+    <product rom="P45"/>
+    <product rom="P37"/>
+    <product rom="P32"/>
+    <product rom="P20"/>
+    <product rom="P22"/>
+    <product rom="P19"/>
+    <product rom="P28"/>
+    <product rom="P25"/>
+    <product rom="P17"/>
+    <product rom="D17"/>
+    <product rom="D14"/>
+    <product rom="D06"/>
+    <product rom="D10"/>
+    <product rom="D03"/>
+    <product rom="D12"/>
+    <product rom="ML150"/>
+    <product rom="ML110"/>
+    <product rom="D18"/>
+    <product rom="A05"/>
+    <product rom="A02"/>
+    <product rom="A03"/>
+    <product rom="P51"/>
+    <product rom="W02"/>
+    <product rom="P17"/>
+    <product rom="I02"/>
+    <product rom="P52"/>
+    <product rom="A02"/>
+    <product rom="O02"/>
+    <product rom="O03"/>
+    <product rom="O04"/>
+    <product rom="O06"/>
+    <product rom="O05"/>
+    <product rom="D20"/>
+    <product rom="P27"/>
+    <product rom="A01"/>
+    <product rom="O03"/>
+    <product rom="P51"/>
+    <product rom="D17"/>
+    <product rom="P50"/>
+    <product rom="P56"/>
+    <product rom="I13"/>
+    <product rom="W02"/>
+    <product rom="I08"/>
+    <product rom="P57"/>
+    <product rom="P58"/>
+    <product rom="D21"/>
+    <product rom="P59"/>
+    <product rom="P60"/>
+    <product rom="I14"/>
+    <product rom="I15"/>
+    <product rom="W02"/>
+    <product rom="O08"/>
+    <product rom="O07"/>
+    <product rom="D19"/>
+    <product rom="P54"/>
+    <product rom="D19"/>
+    <product rom="A08"/>
+    <product rom="A11"/>
+    <product rom="A12"/>
+    <product rom="A10"/>
+    <product rom="A07"/>
+    <product rom="A09"/>
+    <product rom="A05"/>
+    <product rom="O09"/>
+    <product rom="W03"/>
+    <product rom="O10"/>
+    <product rom="A13"/>
+    <product rom="W04"/>
+    <product rom="W04"/>
+    <product rom="D21"/>
+    <product rom="P56"/>
+    <product rom="P56"/>
+    <product rom="W03"/>
+    <product rom="W02"/>
+    <product rom="O11"/>
+    <product rom="P51"/>
+    <product rom="W04"/>
+    <product rom="A07"/>
+    <product rom="I17"/>
+    <product rom="P61"/>
+    <product rom="W05"/>
+    <product rom="W05"/>
+    <product rom="O14"/>
+    <product rom="O12"/>
+    <product rom="O16"/>
+    <product rom="O16"/>
+    <product rom="A15"/>
+    <product rom="A09"/>
+    <product rom="A13"/>
+    <product rom="A08"/>
+    <product rom="A07"/>
+    <product rom="A10"/>
+    <product rom="I19"/>
+    <product rom="I20"/>
+    <product rom="O16"/>
+    <product rom="O15"/>
+    <product rom="O15"/>
+    <product rom="O19"/>
+    <product rom="O18"/>
+    <product rom="O17"/>
+    <product rom="A14"/>
+    <product rom="O33"/>
+    <product rom="I21"/>
+    <product rom="I22"/>
+    <product rom="O12"/>
+    <product rom="P64"/>
+    <product rom="P62"/>
+    <product rom="P63"/>
+    <product rom="I24"/>
+    <product rom="D22"/>
+    <product rom="P63"/>
+    <product rom="O20"/>
+    <product rom="O22"/>
+    <product rom="O26"/>
+    <product rom="A22"/>
+    <product rom="W07"/>
+    <product rom="W07"/>
+    <product rom="A17"/>
+    <product rom="O28"/>
+    <product rom="A07"/>
+    <product rom="P65"/>
+    <product rom="I23"/>
+    <product rom="O29"/>
+    <product rom="W08"/>
+    <product rom="O21"/>
+    <product rom="O33"/>
+    <product rom="A22"/>
+    <product rom="O33"/>
+    <product rom="O20"/>
+    <product rom="A13"/>
+    <product rom="O34"/>
+    <product rom="A14"/>
+    <product rom="A15"/>
+    <product rom="P66"/>
+    <product rom="O33"/>
+    <product rom="O34"/>
+    <product rom="O34"/>
+    <product rom="I26"/>
+    <product rom="O13"/>
+    <product rom="O29"/>
+    <product rom="R02"/>
+    <product rom="A18"/>
+    <product rom="A19"/>
+    <product rom="A20"/>
+    <product rom="P67"/>
+    <product rom="O34 "/>
+    <product rom="O34"/>
+    <product rom="O27"/>
+    <product rom="A16"/>
+    <product rom="I25"/>
+    <product rom="I25"/>
+    <product rom="P68"/>
+    <product rom="O37"/>
+    <product rom="O37"/>
+    <product rom="I27"/>
+    <product rom="I28"/>
+    <product rom="I29"/>
+    <product rom="P69"/>
+    <product rom="O40"/>
+    <product rom="A24"/>
+    <product rom="O37"/>
+    <product rom="O33"/>
+    <product rom="O34"/>
+    <product rom="O41"/>
+  </products>
+  <category key="2900095">
+    <category_xlate lang="en">Firmware - Network</category_xlate>
+    <category_xlate lang="ja">ファームウェア - ネットワーク</category_xlate>
+  </category>
+  <id product="8201" version="439a177281304aa3b4b9d75ea53de46f"/>
+  <name>
+    <name_xlate lang="en">HP NC-Series Broadcom Online Firmware Upgrade Utility for Windows Server 2003/2008</name_xlate>
+    <name_xlate lang="ja">HP NCシリーズBroadcomオンライン ファームウェア アップグレード ユーティリティ for Windows Server 2003/2008</name_xlate>
+  </name>
+  <alt_name>
+    <alt_name_xlate lang="en">HP NC-Series Broadcom Online Firmware Upgrade Utility for Windows Server 2003/2008</alt_name_xlate>
+    <alt_name_xlate lang="ja">HP NCシリーズBroadcomオンライン ファームウェア アップグレード ユーティリティ for Windows Server 2003/2008</alt_name_xlate>
+  </alt_name>
+  <version value="2.1.5.9" revision="D" type_of_change="0"/>
+  <manufacturer_name>
+    <manufacturer_name_xlate lang="en">Hewlett-Packard Development Company, L.P.</manufacturer_name_xlate>
+    <manufacturer_name_xlate lang="ja">Hewlett-Packard Development Company, L.P.</manufacturer_name_xlate>
+  </manufacturer_name>
+  <languages langlist="en, ja">
+    <languages_xlate lang="en">English (US), Japanese</languages_xlate>
+    <languages_xlate lang="ja">英語（US）, 日本語</languages_xlate>
+  </languages>
+  <release_date year="2014" month="10" day="9" hour="9" minute="42" second="28"/>
+  <description>
+    <description_xlate lang="en">
+<![CDATA[This component contains utilities for the online upgrade of HP NC-Series Broadcom NIC boot, PXE, UMP and iSCSI code running under Microsoft Windows Server 2003 and Microsoft Windows Server 2008.]]>
+</description_xlate>
+    <description_xlate lang="ja">
+<![CDATA[このコンポーネントは、Microsoft Windows Server 2003およびMicrosoft Windows Server 2008で動作するHP NCシリーズBroadcom NICブート、PXE、UMP、およびiSCSI コードをオンラインでアップグレードするためのユーティリティが含まれています。]]>
+</description_xlate>
+  </description>
+  <prerequisite_notes/>
+  <installation_notes>
+    <installation_notes_xlate lang="en">
+      <installation_notes_xlate_part>
+<![CDATA[Download the Smart Component to a directory on your hard drive and change to that directory. The downloaded file is a self-extracting executable with a filename based on the Smart Component Number. 
+<P>From that drive and directory, execute the downloaded file. 
+<P>Click the "Install" button to proceed with the installation. </P>
+<P>Network connectivity may stop during the upgrade process and may need to be restarted after completion.</P>
+<P>A reboot is not required for the upgrade to take effect.</P>]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+    <installation_notes_xlate lang="ja">
+      <installation_notes_xlate_part>
+<![CDATA[Smartコンポーネントをハードディスク ドライブにダウンロードし、そのディレクトリに移動します。 ダウンロードしたファイルは、Smartコンポーネント番号に基づくファイル名を持つ、自己解凍型の実行ファイルです。 
+<P>そのドライブのディレクトリから、ダウンロードしたファイルを実行します。 
+<P>[インストール]ボタンをクリックして、インストールを開始します。 </P>
+<P>アップグレード中はネットワーク接続が停止し、完了後は再起動が必要になります。</P>
+<P>アップグレードを有効にするために再起動は必要ありません。</P>]]>
+</installation_notes_xlate_part>
+    </installation_notes_xlate>
+  </installation_notes>
+  <availability_notes/>
+  <documentation_notes>
+    <documentation_notes_xlate lang="en">
+      <documentation_notes_xlate_part>
+<![CDATA[<P>This software package contains the following firmware versions:</P>
+<TABLE cellPadding=2 border=1>
+<TBODY>
+<TR>
+<TD><B>NIC<B></B></B></TD>
+<TD><B>Boot Code Version<B></B></B></TD>
+<TD><B>PXE Version<B></B></B></TD>
+<TD><B>CLP Version<B></B></B></TD>
+<TD><B>iSCSI Version<B></B></B></TD>
+<TD><B>IPMI Version<B></B></B></TD>
+<TD><B>UMP Version<B></B></B></TD>
+<TD><B>NCSI Version<B></B></B></TD></TR>
+<TR>
+<TD>HP NC6770 Gigabit Server Adapter</TD>
+<TD>2.19</TD>
+<TD>3.2.2</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7770 Gigabit Server Adapter</TD>
+<TD>2.19</TD>
+<TD>3.2.2</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7780 Gigabit Server Adapter</TD>
+<TD>2.19</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7760 Gigabit Server Adapter</TD>
+<TD>2.37</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7771 Gigabit Server Adapter</TD>
+<TD>2.35</TD>
+<TD>7.7.8</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7781 Gigabit Server Adapter</TD>
+<TD>2.43</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7781 Gigabit Server Adapter</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7782 Gigabit Server Adapter</TD>
+<TD>3.41</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7782 Gigabit Server Adapter</TD>
+<TD>3.41</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.50</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7761 Gigabit Server Adapter</TD>
+<TD>3.18</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC1020 Gigabit Server Adapter</TD>
+<TD>3.18</TD>
+<TD>7.7.8</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>NC150T PCI 4-port Gigabit Combo Switch and Adapter</TD>
+<TD>3.18</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370T Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370F Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC380T PCIe DP Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370i Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>1.3.5</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC371i Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>1.1.8</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373T PCIe Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373F PCIe Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373i Multifunction Gigabit Server Adapter</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>1.1.8</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC374m PCIe Multifunction Adapter</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373i Multifunction Gigabit Server Adapter</TD>
+<TD>4.4.1</TD>
+<TD>n/a</TD>
+<TD>1.3.5</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373m Multifunction Gigabit Server Adapter</TD>
+<TD>4.4.1</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC324i PCIe Dual Port Gigabit Server Adapter</TD>
+<TD>3.25</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.15</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326i PCIe Dual Port Gigabit Server Adapter</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326i PCIe Dual Port Gigabit Server Adapter</TD>
+<TD>3.29</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.23</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326m PCIe Dual Port Adapter</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC325m PCIe Quad Port Gigabit Server Adapter</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320T PCIe Gigabit Server Adapter</TD>
+<TD>3.55</TD>
+<TD>8.3.9</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320i PCIe Gigabit Server Adapter</TD>
+<TD>3.58</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>6.21</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320m PCIe Adapter</TD>
+<TD>3.58</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC382i DP Multifunction Gigabit Server Adapter</TD>
+<TD>5.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.0.6</TD></TR>
+<TR>
+<TD>HP NC382T PCIe DP Multifunction Gigabit Server Adapter</TD>
+<TD>5.2.3</TD>
+<TD>5.2.4</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC382m DP 1GbE Multifunction BL-c Adapter</TD>
+<TD>5.2.3</TD>
+<TD>4.6.10</TD>
+<TD>n/a</TD>
+<TD>3.1.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC532m Dual Port 10GbE Multifunction BL-c Adapter</TD>
+<TD>5.2.7</TD>
+<TD>5.0.17</TD>
+<TD>n/a</TD>
+<TD>3.1.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC532i Dual Port 10GbE Multifunction BL-c Adapter</TD>
+<TD>5.2.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC105i PCIe Gigabit Server Adapte</TD>
+<TD>3.09</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>8.02</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC107i PCIe Gigabit Server Adapte</TD>
+<TD>3.35</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>8.07</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR></TBODY></TABLE>]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+    <documentation_notes_xlate lang="ja">
+      <documentation_notes_xlate_part>
+<![CDATA[<P>このソフトウェア パッケージは、以下のファームウェア バージョンが含まれています。</P>
+<TABLE cellPadding=2 border=1>
+<TBODY>
+<TR>
+<TD><B>NIC<B></B></B></TD>
+<TD><B>ブート コード バージョン<B></B></B></TD>
+<TD><B>PXEバージョン<B></B></B></TD>
+<TD><B>CLPバージョン<B></B></B></TD>
+<TD><B>iSCSIバージョン<B></B></B></TD>
+<TD><B>IPMIバージョン<B></B></B></TD>
+<TD><B>UMPバージョン<B></B></B></TD>
+<TD><B>NCSIバージョン<B></B></B></TD></TR>
+<TR>
+<TD>HP NC6770 Gigabitサーバー アダプター</TD>
+<TD>2.19</TD>
+<TD>3.2.2</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7770 Gigabitサーバー アダプター</TD>
+<TD>2.19</TD>
+<TD>3.2.2</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7780 Gigabitサーバー アダプター</TD>
+<TD>2.19</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7760 Gigabitサーバー アダプター</TD>
+<TD>2.37</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7771 Gigabitサーバー アダプター</TD>
+<TD>2.35</TD>
+<TD>7.7.8</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>Compaq NC7781 Gigabitサーバー アダプター</TD>
+<TD>2.43</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7781 Gigabitサーバー アダプター</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7782 Gigabitサーバー アダプター</TD>
+<TD>3.41</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.36</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7782 Gigabitサーバー アダプター</TD>
+<TD>3.41</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.50</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC7761 Gigabitサーバー アダプター</TD>
+<TD>3.18</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC1020 Gigabitサーバー アダプター</TD>
+<TD>3.18</TD>
+<TD>7.7.8</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>NC150T PCI 4ポートGigabit Comboスイッチおよびアダプター</TD>
+<TD>3.18</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370T マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370F マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC380T PCIe DP マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC370i マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>1.3.5</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC371i マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>1.1.8</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373T PCIe マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373F PCIe マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>2.8.5</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373i マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>1.1.8</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC374m PCIe マルチファンクション アダプター</TD>
+<TD>1.9.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373i マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>4.4.1</TD>
+<TD>n/a</TD>
+<TD>1.3.5</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC373m マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>4.4.1</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC324i PCIe デュアルポート Gigabitサーバー アダプター</TD>
+<TD>3.25</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.15</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326i PCIe デュアルポート Gigabitサーバー アダプター</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326i PCIe デュアルポート Gigabitサーバー アダプター</TD>
+<TD>3.29</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>1.23</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC326m PCIe デュアルポート アダプター</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC325m PCIe 4ポートGigabitサーバー アダプター</TD>
+<TD>3.28</TD>
+<TD>n/a</TD>
+<TD>1.3.6</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320T PCIe Gigabitサーバー アダプター</TD>
+<TD>3.55</TD>
+<TD>8.3.9</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320i PCIe Gigabitサーバー アダプター</TD>
+<TD>3.58</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>6.21</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC320m PCIeアダプター</TD>
+<TD>3.58</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC382i DP マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>5.2.3</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>2.0.6</TD></TR>
+<TR>
+<TD>HP NC382T PCIe DP マルチファンクション Gigabitサーバー アダプター</TD>
+<TD>5.2.3</TD>
+<TD>5.2.4</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC382m DP 1GbE マルチファンクション BL-cアダプター</TD>
+<TD>5.2.3</TD>
+<TD>4.6.10</TD>
+<TD>n/a</TD>
+<TD>3.1.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC532m デュアルポート 10GbE マルチファンクション BL-cアダプター</TD>
+<TD>5.2.7</TD>
+<TD>5.0.17</TD>
+<TD>n/a</TD>
+<TD>3.1.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC532i デュアルポート 10GbE マルチファンクション BL-cアダプター</TD>
+<TD>5.2.7</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>4.2.10</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC105i PCIe Gigabitサーバー アダプター</TD>
+<TD>3.09</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>8.02</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR>
+<TR>
+<TD>HP NC107i PCIe Gigabitサーバー アダプター</TD>
+<TD>3.35</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>n/a</TD>
+<TD>8.07</TD>
+<TD>n/a</TD>
+<TD>n/a</TD></TR></TBODY></TABLE>]]>
+</documentation_notes_xlate_part>
+    </documentation_notes_xlate>
+  </documentation_notes>
+  <revision_history>
+    <revision>
+      <version value="2.1.5.9" revision="D" type_of_change="0"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Component packaging has been updated; no impact to product’s functionality.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[Component packaging has been updated; no impact to product’s functionality.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.9" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This component contains updated bootcode for the NC382i/T/m. </P>
+<P>This component includes new management firmware the NC326i.</P>
+<P>This tool can now downgrade the firmware in silent mode when the "force" switch is used.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このコンポーネントには、NC382i/T/mのアップデートされたブートコードが含まれています。 </P>
+<P>このコンポーネントは、NC326iの新しいマネジメント ファームウェアを含んでいます。</P>
+<P>このツールは、&quot;focrce&quot;スイッチが使われている場合、サイレント モードでファームウェアをアップグレードすることが可能です。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This tool now loads/unloads the bnx2x driver, which fixes an upgrade issue.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このツールは、アップグレードの問題が修正された、bnx2xドライバーをロード/アンロードします。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.7" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P><STRONG>Update Requirements:<BR></STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recommended: HP recommends that users should update to this firmware version at their earliest convenience.<BR><BR><B>Problems Fixed:</B><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• This component contains updated NCSI firmware for the NC382i to resolve an issue where VLAN tagged packets were being dropped when run with latest OEM router. This component also contains updated bootcode for the NC382i, NC382m, and NC382T. This bootcode is require for the new NCSI code. <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• This component contains updated bootcode for the NC532m and NC532i. This firmware will resolve an issue where some NC532 devices may not enumerate correctly.<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P><STRONG>アップデート要件：<BR></STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; なるべく早めにこのファームウェア バージョンにアップデートすることをおすすめします。<BR><BR><B>修正された問題点：</B><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- このコンポーネントは、タグ付きVLANのパケットが最新のOEMルーターでドロップする問題を解決するために、NC382iのNCSIファームウェアのアップデートを含んでいます。 このコンポーネントには、NC382i、NC382m、およびNC382Tのアップデートされたブートコードが含まれています。 このブートコードは新しいNCSIコードが必要です。 <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- このコンポーネントには、NC532iおよびNC532mのアップデートされたブートコードが含まれています。 このファームウェアは、NC532デバイスが正しく認識されない問題を解決します。<BR></P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.5" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>This component contains updated IPMI firmware for the NC107i network adapter to resolve OS installation issues using PXE.</P>
+<P>This component contains updated firmware that resolves an issue on the NC532m where PXE boot would fail when connected to certain switches using the priority field in the VLAN ID.</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>このコンポーネントには、PXEを使用したOSインストールの問題を解決するための、NC107iネットワーク アダプターのアップデートされたIPMIファームウェアが含まれています。</P>
+<P>このコンポーネントには、VLAN IDの優先フィールドを使用して特定のスイッチに接続したときにPXEブートに失敗する、NC532mでの問題を解決するためのアップデートされたファームウェアが含まれています。</P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.5.1" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[Enhanced component-level logging has been implemented in the smart component installer. The generated log file will be located on the target system in %SYSTEMROOT%\cpqsystem\log directory under the name CPQSETUP.LOG.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[Smart Componentインストーラーに拡張コンポーネント レベル ログが実装されました。 生成されるログ ファイルは、ターゲット システムの%SYSTEMROOT%\cpqsystem\logディレクトリのCPQSETUP.LOGという名前です。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains updated bootcode for the NC382T network adapter to resolve a boot issue on some servers.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントには、特定のサーバーの起動時の問題を解決するための、NC382Tネットワーク アダプターのアップデートされたブートコードが含まれています。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.4.8" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains updated firmware images for the NC325m, NC326m and NC373m network adapters. The updated firmware images resolve an issue with enabling PXE. ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントは、NC325m, NC326mおよびNC373mネットワーク アダプタ用のアップデートされたファームウェア イメージを含みます。 アップデートされたファームウェア イメージはPXEの有効に関する問題を解決します。 ]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.4.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now supports firmware updates for the following network adapters:</P>
+<UL>
+<LI>HP NC105i Integrated PCI Express Gigabit Server Adapter 
+<LI>HP NC107i Integrated PCI Express Gigabit Server Adapter 
+<LI>HP NC382i Integrated Dual Port Multifunction Gigabit Server Adapter
+<LI>HP NC382m Dual Port 1GbE Multifunction BL-c Adapter 
+<LI>HP NC382T PCI Express Dual Port Gigabit Server Adapter 
+<LI>HP NC532i Dual Port 10GbE Multifunction BL-c Adapter 
+<LI>HP NC532m Dual Port 10GbE Multifunction BL-c Adapter</LI></UL>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、以下のネットワーク アダプタのファームウェア アップデートをサポートします。</P>
+<UL>
+<LI>HP NC105i内蔵PCI Express Gigabitサーバ アダプタ 
+<LI>HP NC107i内蔵PCI Express Gigabitサーバ アダプタ 
+<LI>HP NC382i内蔵デュアル ポート マルチファンクションGigabitサーバ アダプタ
+<LI>HP NC382mデュアル ポート1GbEマルチファンクションBL-cアダプタ 
+<LI>HP NC382T PCI Expressデュアル ポートGigabitサーバ アダプタ 
+<LI>HP NC532iデュアル ポート10GbEマルチファンクションBL-cアダプタ 
+<LI>HP NC532mデュアル ポート10GbEマルチファンクションBL-cアダプタ</LI></UL>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.3.1" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This component now supports the detection of TPM - Trusted Platform Module - prior to firmware installation. </P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このコンポーネントは、ファームウェアのインストールの前にTPM - Trusted Platform Module - の検出をサポートします。 </P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.3.1" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now enables 2.5Gb support on c-class LOMs and mezzanine network adapters.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、c-class LOMおよびメザニン ネットワーク アダプタで2.5Gbのサポートを有効にします。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.2.0" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software now supports Windows Server 2008. </P>
+<P>This software contains the latest available firmware for the supported NICs.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは、Windows Server 2008をサポートします。 </P>
+<P>このソフトウェアには、サポートされているNIC用の利用可能な最新のファームウェアが含まれています。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.8" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Updated the installation of the option ROM on C-Class adapters so the option ROM executes correctly after being updated. </P>
+<P>Updated UMP firmware for HP NC373i Multifunction Adapters. With this firmware, UMP traffic no longer ceases when system is powered up from Vaux, eliminating the need to use the dedicated iLO port. </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>c-ClassアダプタへのオプションROMのインストールをアップデートして、アップデート後もオプションROMが正常に実行されるようになりました。 </P>
+<P>HP NC373iマルチファンクション アダプタ用UMPファームウェアをアップデートしました。 このファームウェアにより、システムが専用iLOポートを使用する必要性をなくしたVauxから電源が投入されたときに、UMPトラフィックが中断しなくなりました。 </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>Updated iSCSI Boot option ROM with iSCSI Boot Firmware Table to support Windows iSCSI boot with crash dump.</P>
+<P>Updated iSCSI Boot option ROM to support connecting to an MPX100 target.</P>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>クラッシュ ダンプ付きWindows iSCSI bootをサポートするために、iSCSI Bootファームウェア テーブル付きiSCSI BootオプションROMをアップデートしました。</P>
+<P>MPX100ターゲットへの接続をサポートするためにiSCSI BootオプションROMをアップデートしました。</P>
+]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.6" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>Updated UMP firmware for HP NC371i Multifunction Adapters. With this firmware, UMP traffic no longer ceases when system is powered up from Vaux, eliminating the need to use the dedicated iLO port. </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[<P>HP NC371iマルチファンクション アダプタ用UMPファームウェアをアップデートしました。 このファームウェアにより、システムが専用iLOポートを使用する必要性をなくしたVauxから電源が投入されたときに、UMPトラフィックが中断しなくなりました。 </P>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.5" revision="B" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+<P>This software provides support for firmware updates using HP Smart Update Manager.</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[
+<P>このソフトウェアは、HP Smart Update Managerを使用したファームウェア アップデートのサポートを提供します。</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.1.0.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>This software provides the following new features:</P>
+<P>- Updated graphical user interface</P>
+<P>- Support for saved images on multi-function adapters</P>
+<P>- Support for iSCSI firmare installation</P>
+<P>- UMP upgrade</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[<P>このソフトウェアは次の新しい機能を提供します。</P>
+<P>- アップデートされたグラフィカル ユーザ インタフェース</P>
+<P>- マルチファンクション アダプタの保存されたイメージのサポート</P>
+<P>- iSCSIファームウェア インストールのサポート</P>
+<P>- UMPアップグレード</P>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.10" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="2.0.0.5" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains the latest available firmware for the supported NICs.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、サポートされたNIC用の利用可能な最新のファームウェアが含まれています。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.13" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[Resolved an issue where the component was always indicating that the software was not installed.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[コンポーネントが常にソフトウェアがインストールされていないと表示する問題を解決しました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.12" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[The IPMI for the NC7781 and NC7782 NICs has been updated to version 2.36.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[IPMI for NC7781およびNC7782 NICはバージョン 2.36にアップデートされました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.11" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This component contains verison 7.7.8 PXE code for all supported NICs except the NC7770 and NC6770.<p>This component contains the indicated firmware and boot code versions for the following NICs:<br><p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>Boot code<br> version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXE version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>IPMI version</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.7.8<td>n/a</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7760</td><td>2.37</td><td>n/a<td>n/a</td></tr><tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.7.8<td>n/a</td></tr><tr><td>NC7780</td><td>2.19<td>n/a<td>n/a</td></tr><tr><td>NC7781</td><td>2.35</td><td>n/a<td>2.25</td></tr><tr><td>NC7782</td><td>3.27b<td>n/a<td>2.25</td></tr><tr><td>NC150T</td><td>3.18</td><td>n/a<td>n/a</td></tr><tr><td>NC320T</td><td>3.29a<td>7.7.8<td>n/a</td></tr></table>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このコンポーネントは、NC7770およびNC6770を除くサポートされるすべてのNICのバージョン7.7.8PXEコードを含んでいます。<p>このコンポーネントには、次のNIC用のファームウェアおよびブート コード  バージョンが含まれています。<br><p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>ブート コード<br> バージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXEバージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>IPMIバージョン</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.7.8<td>n/a</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7760</td><td>2.37</td><td>n/a<td>n/a</td></tr><tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2<td>n/a</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.7.8<td>n/a</td></tr><tr><td>NC7780</td><td>2.19<td>n/a<td>n/a</td></tr><tr><td>NC7781</td><td>2.35</td><td>n/a<td>2.25</td></tr><tr><td>NC7782</td><td>3.27b<td>n/a<td>2.25</td></tr><tr><td>NC150T</td><td>3.18</td><td>n/a<td>n/a</td></tr><tr><td>NC320T</td><td>3.29a<td>7.7.8<td>n/a</td></tr></table>]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.9" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[The Japanese version of this utility no longer shows the English help file.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このユーティリティの日本語版は、英語のヘルプが表示されなくなりました。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.7" revision="" type_of_change="0"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This driver now supports the NC 320T PCI Express Gigabit Server Adapter.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このドライバは、NC 320T PCI Express Gigabitサーバ アダプタをサポートします。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.6" revision="" type_of_change="1"/>
+      <revision_enhancements_xlate lang="en">
+        <revision_enhancements_xlate_part>
+<![CDATA[This utility now provides a graphical user interface, which provides for easier maintenance of firmware.]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_enhancements_xlate lang="ja">
+        <revision_enhancements_xlate_part>
+<![CDATA[このユーティリティは、ファームウェアのメンテナンスを容易に行うことができるように、グラフィカル ユーザ インタフェースをサポートするようになりました。]]>
+</revision_enhancements_xlate_part>
+      </revision_enhancements_xlate>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This utility now prevents users from updating boot code when a minimum version of PXE is not already installed, which prevents system lockups.]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このユーティリティは、PXEの最小バージョンがインストールされていない場合、システムをロックアップしてしまう起動コードをアップデートすることができません。]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+    <revision>
+      <version value="1.0.0.5" revision="" type_of_change="1"/>
+      <revision_fixes_xlate lang="en">
+        <revision_fixes_xlate_part>
+<![CDATA[This component contains the indicated firmware and boot code versions for the following NICs:<p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NIC Device</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>Boot code version</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXE version</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.0.3</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7760</td><td>2.37</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7761</td><td>3.18</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.0.3</td></tr><tr><td>NC7780</td><td>2.19</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7781</td><td>2.35</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr><tr><td>NC7782</td><td>3.26</td><td>A ROM BIOS update is required to update PXE for this NIC.</td></tr></table><p>The boot code and PXE versions contained in this softpack include the following updates.<p><b>Boot Code Version 2.19</b><br><ul><li>Resolved an issue with the WOL intermittently not working at cold start.</li><br><li>Resolved an issue with the WOL blasting magic packets that caused the system to hang.</li><br><li>Resolved an issue in which NULL MAC address packets were not accepted.</li><br><li>Resolved an issue of the WOL intermittently not working when the NC7770 was set to ignore the PME status on power-up-reset at cold start.</li></ul><b>Boot Code Version 2.35</b><br><ul>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</ul><b>Boot Code Version 2.37</b><ul>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</ul><b>Boot Code Version 3.18</b><ul><li>This is the initial release for the NC1020.</li><br><li>Resolved a WOL issue for NC7761 in which WOL did not work in the following scenario: using the restart option in Windows, restarting to DOS, and turning off the power.</li></ul><b>Boot Code Version 3.26</b><br><ul>Resolved a revision identification issue, so the chip revision is correctly identified.</ul><br><b>PXE version 3.2.2</b><br><ul><li>Resolved the issue of the NIC/LOM using a zero MAC address with older versions of boot code. This problem caused PXE to fail during a network boot.</li><br><li>Previous Fixes:<br><ul><li>Resolved the issue of DHCP timeout not adhering to the PXE specification. The original timeouts are 2s,4s,8s,16s. The new timeouts are 4s,8s,16s,32s.</li><br><li>Resolved the issue where PXE/RPL client waits for a long time if the cable is not attached.</li><br><li>Resolved the issue where PXE cannot establish link when it is connected to a Gigabit-only switch and ASF is enabled.</li><br><li>Resolved the issue where PXE doesn't work with RIS.</li><br><li>Resolved the issue where multicast packets are not filtered correctly.</li><br><li>Resolved the issue where UDP_READ API routine doesn't receive packets correctly if there is other UDP traffic on the network.</li><br><li>Enhanced so that PXE download is exited immediately if no link is detected.</li></ul></li></ul><b>PXE version 7.0.3</b><br><ul><li>Resolved the issue of incorrect filtering of the multicast MAC address when the most significant bit (bit 7) of any byte is set in the multicast address.</li><br><li>This version now allows the BIOS to call the Universal Network Driver Interface (UNDI) to query the MAC address and not to call the UNDI to initialize the interface on the network.</li><br><li>Previous fixes:<br><ul><li>Added support for BCM5705F-based NICs/LOMs.</li><br><li>Resolved the issue of NIC/LOM PXE using a zero MAC address when used with older version of boot code. This issue caused PXE to fail in a network boot.</li><br><li>Resolved the issue of initialization not detecting the presence of base code if the BIOS did not load base code into 2K-boundary of UMB. This issue occurred when a split image was used.</li><br><li>Resolved the issue of the LOM not being awakened after shutdown from DOS during PXE boot. This issue only occurred on systems that didn't issue a PCI reset to the LOM device during DOS shutdown.</li><br><li>Improved bit error performance of NICs used with long cable lengths.</li></ul></li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+      <revision_fixes_xlate lang="ja">
+        <revision_fixes_xlate_part>
+<![CDATA[このコンポーネントには、次のNIC用のファームウェアおよびブート コード  バージョンが含まれています。<p><table width="80%" bordercolorlight="#CCCCCC" bordercolordark="#CCCCCC" bordercolor="#CCCCCC" border="1" dwcopytype="CopyTableRow"><tr bordercolor="#CCCCCC"><td bgcolor="#FFCC66"><div align="left"><b>NICデバイス</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>ブート コード バージョン</b></div></td><td bgcolor="#FFCC66"><div align="left"><b>PXEバージョン</b></div></td></tr><tr bordercolor="#CCCCCC"><td>NC1020<td>3.18<td>7.0.3</td></tr><tr><td>NC6770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7760</td><td>2.37</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7761</td><td>3.18</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7770</td><td>2.19</td><td>3.2.2</td></tr><tr><td>NC7771</td><td>2.35</td><td>7.0.3</td></tr><tr><td>NC7780</td><td>2.19</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7781</td><td>2.35</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr><tr><td>NC7782</td><td>3.26</td><td>ROM BIOSアップデートはこのNIC用のPXEアップデートが必要です。</td></tr></table><p>このSoftPaqの中のブートコードおよびPXEバージョンには、次の変更が含まれています。<p><b>ブート コード バージョン 2.19</b><br><ul><li>コールド スタート時にWOLがすぐに動作しない問題を解決しました。</li><br><li>WOL起動マジック パケットがシステムをハングさせる問題を解決しました。</li><br><li>NULL MACアドレスのパケットを受け付けない問題を解決しました。</li><br><li>NC7770がコールド スタート時にPMEステータスを無視する設定のとき、WOLがすぐに動作しない問題を解決しました。</li></ul><b>ブート コード バージョン 2.35</b><br><ul>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</ul><b>ブート コード バージョン 2.37</b><ul>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</ul><b>ブート コード バージョン 3.18</b><ul><li>NC1020の最初のリリースです。</li><br><li>NC7761のWOLが次の場合に動作しなかった問題を解決しました。 Windowsの再起動オプションで、DOSを再起動させ、電源をOFFにした場合。</li></ul><b>ブート コード バージョン 3.26</b><br><ul>リビジョン確認の問題が解決され、チップのリビジョンが正しく確認されるようになりました。</ul><br><b>PXEバージョン 3.2.2</b><br><ul><li>古いバージョンのブート コードでゼロMACアドレスを使用している際、NIC/LOMでの問題を解決しました。 この問題は、PXEがネットワークインストール中に障害を起こすことがありました。 </li><br><li>以前の修正:<br><ul><li>PXE仕様へ沿わないDHCPタイムアウトの問題を解決しました。 オリジナルのタイムアウトは、2,4,8,16秒です。 新しいタイムアウトは、4,8,16,32秒です。</li><br><li>ケーブルが接続されていない場合、PXE/RPLクライアントが長時間ウェイトしてしまう問題を解決しました。</li><br><li>Gigabitのみのスイッチに接続しASFが有効な場合、PXEがリンクできない問題を解決しました。</li><br><li>PXEがRISで動作しない問題を解決しました。</li><br><li>マルチキャスト パケットが正しくフィルタされない問題を解決しました。</li><br><li>ネットワーク上に別のUDPトラフィックが存在する場合、UDP_READ APIルーチンが正しいパケットを受信しない問題を解決しました。</li><br><li>リンク無しを検出した場合、すぐにPXEを終了するように変更しました。</li></ul></li></ul><b>PXEバージョン 7.0.3</b><br><ul><li>バイト中の多くの重要なビット（ビット7）がマルチキャスト アドレスに設定された場合、マルチキャスト アドレスのフィルタの誤りを解決しました。</li><br><li>このバージョンからBIOSがMACアドレス クエリのためのユニバーサル ネットワーク ドライバ インタフェース（UNDI）を呼び出すようになり、ネットワーク上のインタフェースを初期化するUNDI呼び出さなくなりました。</li><br><li>以前の修正:<br><ul><li>BCM5705FベースNIC/LOMのサポートを追加しました。</li><br><li>古いバージョンのブート コードを使用している場合、ゼロMACアドレスを使用したNIC/LOM PXEの問題を解決しました。 この問題は、PXEがネットワークインストール中に障害を起こすことがありました。 </li><br><li>BIOSがUMBの2Kの境界にベース コードをロードしない場合、現在のベース コードを検出しない初期化の問題を解決しました。 この問題はスプリット イメージを使用した場合に発生します。</li><br><li>PXEブート時にDOSからシャットダウンした後LOMが再開しない問題を解決しました。 この問題は、DOSシャットダウン中にLOMデバイスにPCI resetを発行しないシステムで発生します。</li><br><li>長いケーブルを使用したNICのビット エラー パフォーマンスを向上しました。</li></ul></li></ul>]]>
+</revision_fixes_xlate_part>
+      </revision_fixes_xlate>
+    </revision>
+  </revision_history>
+  <sw_keys>
+    <sw_keys_and>
+      <sw_key name="NICFWUpg_mf.exe">
+        <sw_key_expectedpath>firmware:nic</sw_key_expectedpath>
+      </sw_key>
+    </sw_keys_and>
+  </sw_keys>
+  <prerequisites>
+    <supported_operating_systems>
+      <supported_operating_system platform="nt" major="5" minor="2" sr="OEM" name="Microsoft Windows Server 2003"/>
+      <supported_operating_system platform="nt" major="6" minor="0" sr="OEM" name="Microsoft Windows Server 2008 W32"/>
+      <supported_operating_system platform="nt" major="5" minor="2" sr="OEM" name="Microsoft Windows Storage Server 2003"/>
+    </supported_operating_systems>
+    <supported_devices>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1679</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">703C</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16C7</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00CB</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3106</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1668</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7039</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">166A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7035</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164C</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7038</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1645</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00C1</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16a6</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00BB</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1645</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">007C</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16C7</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00CA</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1645</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">0085</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16A7</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00CB</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1648</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00D0</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1654</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3100</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1654</supported_device_data>
+          <supported_device_data name="subven">0E11</supported_device_data>
+          <supported_device_data name="subdev">00E3</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14e4</supported_device_data>
+          <supported_device_data name="dev">1654</supported_device_data>
+          <supported_device_data name="subven">103c</supported_device_data>
+          <supported_device_data name="subdev">3226</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14e4</supported_device_data>
+          <supported_device_data name="dev">1659</supported_device_data>
+          <supported_device_data name="subven">103c</supported_device_data>
+          <supported_device_data name="subdev">7031</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3101</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16AA</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3102</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16AA</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">310C</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1669</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">703A</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">166B</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7036</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1678</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">703E</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">3070</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1659</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7032</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16AC</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">703B</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">1709</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16AC</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">1706</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16AC</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">703D</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164C</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7045</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1659</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">170B</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1679</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">170C</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1679</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">1707</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">164C</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7037</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">165A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7051</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">16C7</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">310E</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1648</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">310F</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1650</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">171C</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1639</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7055</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">165B</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">705D</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1639</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7059</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">163A</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">171D</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+      <supported_devices_and>
+        <supported_device type="pci">
+          <supported_device_data name="ven">14E4</supported_device_data>
+          <supported_device_data name="dev">1650</supported_device_data>
+          <supported_device_data name="subven">103C</supported_device_data>
+          <supported_device_data name="subdev">7058</supported_device_data>
+        </supported_device>
+      </supported_devices_and>
+    </supported_devices>
+    <required_diskspace size_kb="1000"/>
+  </prerequisites>
+  <installation>
+    <install>
+      <install_caps silent="yes" needuseracct="no"/>
+      <command>cpqsetup.exe</command>
+      <command_params></command_params>
+      <reboot_required value="yes"/>
+    </install>
+    <uninstall>
+      <uninstall_caps silent="no"/>
+      <command></command>
+      <command_params></command_params>
+      <reboot_required value="no"/>
+    </uninstall>
+  </installation>
+</cpq_package>
