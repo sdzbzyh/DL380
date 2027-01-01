@@ -239,6 +239,7 @@ python3 tools/pack_softpaq.py \
 | 修改后容器 | `CPQP2901.92F.ipxe`，551,708 B，sha256 `cb64c375733ac8cf43acb72e80a7cc525245a1963c8a307900a22c02fe362369` |
 | 扁平镜像 sha256 | `7450a2d6c63b5f1b44ab5e4d95cfc4099513e385848622db67fd84698002766f` |
 | 与原厂差异 | 87,178 字节，全部落在空槽与 `0xDCBE9` 立即数内；原 PXE 未动 |
+| 原厂格式 exe | `cp005041-ipxe.exe`，782,864 B，sha256 `6149baceb31ff8bf89b9f9442c791f6a66a4d29d523cc7efa2a8c7bdcac073e5`（run 53091409712 生成；无签名，负载与上表容器一致） |
 
 下载后先用 `sha256sum -c SHA256SUMS.txt` 核对，再做链式预检，
 不要直接刷机。
