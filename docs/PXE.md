@@ -132,15 +132,15 @@ option ROM 零重叠。iPXE 的 `tg3` ROM 通常 50–70 KB（压缩后），
 #    .pxe 是没有 ROM 头的 NBP，只能被原厂 PXE 链式加载，千万别放进空槽。
 git clone https://github.com/ipxe/ipxe.git
 cd ipxe/src
-make bin-x86_64-pcbios/14e4:16a7.rom
-make bin-x86_64-pcbios/14e4:16a7.pxe   # 仅供刷机前链式预检，不要插入 BIOS
+make bin-x86_64-pcbios/14e416a7.rom
+make bin-x86_64-pcbios/14e416a7.pxe   # 仅供刷机前链式预检，不要插入 BIOS
 
 # 2. 校验它是不是合法的 option ROM
 cd -
 python3 - <<'PY'
 import sys; sys.path.insert(0, "tools")
 import optrom
-rom = open("ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom", "rb").read()
+rom = open("ipxe/src/bin-x86_64-pcbios/14e416a7.rom", "rb").read()
 info = optrom.validate_rom(rom)
 print(info)
 PY
@@ -152,7 +152,7 @@ import sys; sys.path.insert(0, "tools")
 import optrom, cpqrom
 
 img = bytearray(open("build/cn.bin", "rb").read())   # 或 stock.bin
-rom = open("ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom", "rb").read()
+rom = open("ipxe/src/bin-x86_64-pcbios/14e416a7.rom", "rb").read()
 
 info = optrom.validate_rom(rom)
 optrom.place_rom(img, rom, optrom.DEFAULT_SLOT)      # 0x224F8
@@ -179,12 +179,12 @@ PY
 
 沙箱里没有 `nasm/mtools` 时不要勉强本地构建 iPXE——仓库已经有
 `.github/workflows/build-ipxe-bios.yml`，用 iPXE 官方 builder 容器按
-**pinned commit** 构建 `14e4:16a7.rom`（同时构建 `.pxe/.lkrn` 供预检），
+**pinned commit** 构建 `14e416a7.rom`（同时构建 `.pxe/.lkrn` 供预检），
 再调用 `tools/package_ipxe_bios.py` 完成插入与打包。手动等价命令：
 
 ```bash
 python3 tools/package_ipxe_bios.py \
-  --rom ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom \
+  --rom ipxe/src/bin-x86_64-pcbios/14e416a7.rom \
   --ipxe-commit <构建用的 iPXE commit> \
   --outdir build/ipxe-bios-package
 ```

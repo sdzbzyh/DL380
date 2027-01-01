@@ -62,23 +62,25 @@ jobs:
       - name: Build tg3 ROMs
         working-directory: ipxe-src/src
         run: |
+          # iPXE ROM target names concatenate vendor+device (no colon):
+          # 14e416a7.rom.  A colon in the name breaks ld --defsym symbols.
           make -j"$(nproc)" \
-            ${{ env.BINDIR }}/14e4:16a7.rom \
-            ${{ env.BINDIR }}/14e4:16a7.pxe \
-            ${{ env.BINDIR }}/14e4:16a7.lkrn
-          ls -l ${{ env.BINDIR }}/14e4:16a7.*
+            ${{ env.BINDIR }}/14e416a7.rom \
+            ${{ env.BINDIR }}/14e416a7.pxe \
+            ${{ env.BINDIR }}/14e416a7.lkrn
+          ls -l ${{ env.BINDIR }}/14e416a7.*
 
       - name: Package into stock BIOS (validated, original ROM kept)
         working-directory: dl380
         run: |
           python3 tools/package_ipxe_bios.py \
-            --rom "../ipxe-src/src/${BINDIR}/14e4:16a7.rom" \
+            --rom "../ipxe-src/src/${BINDIR}/14e416a7.rom" \
             --ipxe-commit "${IPXE_COMMIT}" \
             --outdir build/ipxe-bios-package \
             --force
           # Pre-flash chainload-test images (NOT for insertion into BIOS).
-          cp "../ipxe-src/src/${BINDIR}/14e4:16a7.pxe" build/ipxe-bios-package/ipxe-14e4-16a7.pxe
-          cp "../ipxe-src/src/${BINDIR}/14e4:16a7.lkrn" build/ipxe-bios-package/ipxe-14e4-16a7.lkrn
+          cp "../ipxe-src/src/${BINDIR}/14e416a7.pxe" build/ipxe-bios-package/ipxe-14e4-16a7.pxe
+          cp "../ipxe-src/src/${BINDIR}/14e416a7.lkrn" build/ipxe-bios-package/ipxe-14e4-16a7.lkrn
           (cd build/ipxe-bios-package && for f in *; do [ "$f" = SHA256SUMS.txt ] || sha256sum "$f"; done > SHA256SUMS.txt)
           ls -l build/ipxe-bios-package
           cat build/ipxe-bios-package/manifest.json

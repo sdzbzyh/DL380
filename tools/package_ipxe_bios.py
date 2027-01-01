@@ -18,7 +18,7 @@ This tool never overwrites the stock PXE ROM at flash ``0x7A000``.  It:
 5. repacks the ROMPaq container and re-unpacks it, requiring a byte-exact
    round trip with all chunk CRCs valid.
 
-The input ROM must be a PCI option ROM (iPXE ``14e4:16a7.rom``).  An iPXE
+The input ROM must be a PCI option ROM (iPXE ``14e416a7.rom``).  An iPXE
 ``.pxe`` NBP image is deliberately rejected: it has no ``55AA``/PCIR header
 and is meant to be chainloaded by an existing PXE stack, not executed as a
 BIOS option ROM.
@@ -363,7 +363,7 @@ def write_package(outdir: Path, stock_blob: bytes, rom: bytes, *,
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--rom", required=True, help="iPXE PCI ROM, e.g. bin-x86_64-pcbios/14e4:16a7.rom")
+    ap.add_argument("--rom", required=True, help="iPXE PCI ROM, e.g. bin-x86_64-pcbios/14e416a7.rom")
     ap.add_argument("--stock", default=str(DEFAULT_STOCK),
                     help="stock ROMPaq container (default: cp005041/CPQP2901.92F)")
     ap.add_argument("--outdir", default="build/ipxe-bios-package",

@@ -53,8 +53,8 @@ python3 tools/ilo_config.py examples/ilo.ini --outdir build/ilo
 python3 tools/nic_fw.py verify
 python3 tools/nic_fw.py match   # 默认 DL380 G3 板载 NC7781 (14E4:16A7 / 0E11:00CB)
 
-# iPXE 进 BIOS 打包：Actions 按 pinned commit 构建 14e4:16a7.rom 后等价于
-python3 tools/package_ipxe_bios.py --rom ipxe/src/bin-x86_64-pcbios/14e4:16a7.rom \
+# iPXE 进 BIOS 打包：Actions 按 pinned commit 构建 14e416a7.rom 后等价于
+python3 tools/package_ipxe_bios.py --rom ipxe/src/bin-x86_64-pcbios/14e416a7.rom \
     --ipxe-commit <commit> --outdir build/ipxe-bios-package
 
 # 许可证：校验形状（离线）/ 查设备状态 / 生成安装脚本
